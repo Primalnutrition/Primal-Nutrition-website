@@ -53,7 +53,9 @@ function ComplianceBlock({ product, onBack }) {
         {/* Product name */}
         <div className="border border-amber/20 bg-amber/5 rounded-2xl p-4">
           <div className="text-[10px] font-bold uppercase tracking-widest text-amber mb-2">Selected Product</div>
-          <div className="text-bone font-semibold text-base leading-snug">{product.name}</div>
+          {/* h1, not a div: this page is the regulatory landing surface for the
+              QR code printed on the label, so it needs a real document heading. */}
+          <h1 className="text-bone font-semibold text-base leading-snug">{product.name}</h1>
           <div className="text-bone/45 text-xs mt-1">{product.pack}</div>
         </div>
 

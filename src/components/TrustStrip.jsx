@@ -1,8 +1,8 @@
 const badges = [
-  { label: 'FSSAI Licensed', sub: 'Lic. 10024XXXXXXXX' },
+  { label: 'FSSAI Licensed', sub: 'Lic. 13326998000382' },
   { label: 'GMP Certified', sub: 'WHO standards' },
   { label: 'ISO 22000', sub: 'Food safety' },
-  { label: '3rd Party Tested', sub: 'Independent lab' },
+  { label: 'Lab Tested', sub: 'Every batch' },
   { label: '100% Vegetarian', sub: 'Plant-derived' },
   { label: 'No Steroids', sub: 'Hormone-free' },
   { label: 'Heavy Metals', sub: 'Under LOQ' },

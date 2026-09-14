@@ -3,7 +3,7 @@ import { track } from '../lib/metaPixel.js'
 
 const RouterContext = createContext(null)
 
-const PAGES = new Set(['home', 'shop', 'stacks', 'dealer', 'shilajit-guide', 'label', 'product-info'])
+const PAGES = new Set(['home', 'shop', 'stacks', 'dealer', 'shilajit-guide', 'label', 'product-info', 'policies'])
 
 function readRoute() {
   if (typeof window === 'undefined') return { page: 'home' }
@@ -39,7 +39,7 @@ export function RouterProvider({ children }) {
   useEffect(() => {
     if (firstRun.current) { firstRun.current = false; return }
     track('PageView')
-  }, [route])
+  }, [route.page, route.productId])
 
   const navigate = useCallback((next, params = {}, { scroll = true } = {}) => {
     let route

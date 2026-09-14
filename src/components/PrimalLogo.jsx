@@ -1,7 +1,11 @@
 /* Primal Nutrition logo mark — two hexagons forming an infinity symbol.
    Inline SVG with blue → purple → red gradient.
    Transparent background — works on any surface without blend-mode hacks. */
+import { useId } from 'react'
+
 export default function PrimalLogo({ className = 'h-11 w-auto' }) {
+  // Unique per instance — the logo appears twice per page (header + footer).
+  const gradientId = `pn-hx-${useId()}`
   return (
     <svg
       viewBox="0 0 700 440"
@@ -13,7 +17,7 @@ export default function PrimalLogo({ className = 'h-11 w-auto' }) {
     >
       <defs>
         <linearGradient
-          id="pn-hx"
+          id={gradientId}
           x1="0" y1="0" x2="700" y2="0"
           gradientUnits="userSpaceOnUse"
         >
@@ -29,7 +33,7 @@ export default function PrimalLogo({ className = 'h-11 w-auto' }) {
       <polygon
         points="337,220 421,74.5 589,74.5 673,220 589,365.5 421,365.5"
         fill="none"
-        stroke="url(#pn-hx)"
+        stroke={`url(#${gradientId})`}
         strokeWidth="50"
         strokeLinejoin="round"
       />
@@ -38,7 +42,7 @@ export default function PrimalLogo({ className = 'h-11 w-auto' }) {
       <polygon
         points="27,220 111,74.5 279,74.5 363,220 279,365.5 111,365.5"
         fill="none"
-        stroke="url(#pn-hx)"
+        stroke={`url(#${gradientId})`}
         strokeWidth="50"
         strokeLinejoin="round"
       />
@@ -48,7 +52,7 @@ export default function PrimalLogo({ className = 'h-11 w-auto' }) {
            at the bottom crossing point (~350, 243).               ── */}
       <line
         x1="337" y1="220" x2="421" y2="365.5"
-        stroke="url(#pn-hx)"
+        stroke={`url(#${gradientId})`}
         strokeWidth="50"
         strokeLinecap="butt"
       />

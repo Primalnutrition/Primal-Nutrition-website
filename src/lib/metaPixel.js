@@ -13,6 +13,16 @@ export function track(event, params, options) {
   else window.fbq('track', event)
 }
 
+// Custom (non-standard) events. Meta requires `trackCustom` for any event
+// name outside its fixed standard list — calling `track` with e.g. "Scroll50"
+// is silently dropped. Used by useScrollDepth.
+export function trackCustom(event, params) {
+  if (typeof window === 'undefined') return
+  if (typeof window.fbq !== 'function') return
+  if (params) window.fbq('trackCustom', event, params)
+  else window.fbq('trackCustom', event)
+}
+
 // Read a cookie value (used for Meta's _fbp / _fbc click cookies, which we
 // forward to the server so the Conversions API can match the same browser).
 export function getCookie(name) {

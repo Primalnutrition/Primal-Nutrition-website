@@ -106,7 +106,6 @@ const NO_AVIF = new Set([
   '/products/trex-liver-new-07.jpeg',
   '/products/trex-liver-new-08.jpeg',
   // v2 product images — no AVIF generated (also no WebP — see NO_WEBP below)
-  '/products/trex-v2-01.png',
   '/products/trex-v2-02.png',
   '/products/trex-v2-03.png',
   '/products/trex-v2-04.png',
@@ -166,7 +165,6 @@ const NO_AVIF = new Set([
 
 // v2 product images have no WebP generated either — skip the <source type="image/webp"> for these.
 const NO_WEBP = new Set([
-  '/products/trex-v2-01.png',
   '/products/trex-v2-02.png',
   '/products/trex-v2-03.png',
   '/products/trex-v2-04.png',

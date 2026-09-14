@@ -11,6 +11,7 @@ import Footer from './Footer.jsx'
 import StickyProductCTA from './StickyProductCTA.jsx'
 import LabTested from './LabTested.jsx'
 import { track } from '../lib/metaPixel.js'
+import useScrollDepth from '../hooks/useScrollDepth.js'
 
 // "50 servings" / "30 days" → per-day price string, e.g. "₹40/day"
 function perDay(variant) {
@@ -27,6 +28,14 @@ export default function ProductDetail({ productId }) {
   const { navigate } = usePage()
   const [variantId, setVariantId] = useState(product?.variants[0]?.id)
   const [adding, setAdding] = useState(false)
+
+  // Scroll depth — the paid ads land here, so this is the page whose
+  // landing → add-to-cart drop-off needs explaining.
+  useScrollDepth(product ? productId : null, {
+    content_ids: [productId],
+    content_name: product?.name,
+    content_type: 'product',
+  })
 
   // Scroll to top when product changes
   useEffect(() => {
@@ -78,7 +87,13 @@ export default function ProductDetail({ productId }) {
   }
 
   const pdp = product.pdp
-  const variant = product.variants.find((v) => v.id === variantId)
+  // `variantId` is component state, so on an IN-APP product switch (shop → product,
+  // or product → related product) it still holds the PREVIOUS product's variant id
+  // for one render — the reset effect above runs only after paint. find() then
+  // returned undefined and the `variant.label` read below threw, blanking the whole
+  // page behind "Something broke.". Falling back to the entry variant keeps render
+  // safe; the effect still corrects the selection immediately after.
+  const variant = product.variants.find((v) => v.id === variantId) || product.variants[0]
   const stackProducts = (pdp?.stackWith || [])
     .map((id) => productById(id))
     .filter(Boolean)
@@ -96,7 +111,7 @@ export default function ProductDetail({ productId }) {
 
   const handleAdd = () => {
     setAdding(true)
-    addToCart(product.id, variantId, 1, true)   // open the cart so checkout is one tap away
+    addToCart(product.id, variant.id, 1, true)  // open the cart so checkout is one tap away
     setTimeout(() => setAdding(false), 900)
   }
 
@@ -177,7 +192,7 @@ export default function ProductDetail({ productId }) {
                 <div className="space-y-2 mb-6">
                   <div className="eyebrow text-[10px]">Choose size</div>
                   {product.variants.map((v) => {
-                    const active = v.id === variantId
+                    const active = v.id === variant.id
                     return (
                       <button
                         key={v.id}

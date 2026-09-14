@@ -42,7 +42,7 @@ const bundles = [
 export default function Bundle() {
   const { addToCart } = useCart()
   return (
-    <section id="bundle" className="py-28 relative">
+    <section id="bundle" className="py-20 lg:py-28 relative">
       <div className="container-x">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="eyebrow mb-5 font-brand tracking-[0.28em]">Pick Your Pace</div>

@@ -1,379 +1,194 @@
 import { useEffect, useRef, useState } from 'react'
-import CountUp from './CountUp.jsx'
 import Picture from './Picture.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { PROOF, OFFER } from '../data/proof.js'
 
-const SLIDE_COUNT = 2
+/* Homepage hero.
+   First screen answers the three questions cold traffic has:
+   what is it, how much is it, why should I trust you.
+   The manifesto headline stays — it is the brand — but it now sits next to
+   the product name, the price and the proof instead of replacing them.
 
-// Cinematic film behind the hero copy — the primal athlete montage
-// (volcano → ski → swim → lift → climb), graded to the brand palette.
-// Set HERO_BG_VIDEO to null to fall back to the static amber gradient.
-const HERO_BG_VIDEO = '/brand/primal-montage.mp4'
-const HERO_BG_POSTER = '/brand/primal-montage-poster.webp'
+   Background film only loads on large screens (most Indian paid traffic is
+   4G Android, and a 5MB mp4 before the CTA is a leak, not a feature). */
+const FILM_POSTER = '/brand/primal-montage-poster.webp'
+const FILM_SRC = '/brand/primal-montage.mp4'
+const REEL_SRC = '/brand/trex-reel-final.mp4'
 
 export default function Hero() {
-  const [slide, setSlide] = useState(0)
-  const [muted, setMuted] = useState(true)
-  const videoRef = useRef(null)
+  const { addToCart } = useCart()
+  const [showFilm, setShowFilm] = useState(false)
+  const [reelOpen, setReelOpen] = useState(false)
 
-  const next = () => setSlide((s) => (s + 1) % SLIDE_COUNT)
-  const prev = () => setSlide((s) => (s - 1 + SLIDE_COUNT) % SLIDE_COUNT)
-
-  // Pause/play video when slide changes + lock body scroll on full-page video
   useEffect(() => {
-    const v = videoRef.current
-    if (v) {
-      if (slide === 1) v.play().catch(() => {})
-      else v.pause()
-    }
-    document.body.style.overflow = slide === 1 ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [slide])
+    const mq = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
+    const apply = () => setShowFilm(mq.matches)
+    apply()
+    mq.addEventListener?.('change', apply)
+    return () => mq.removeEventListener?.('change', apply)
+  }, [])
 
-  // ESC closes the full-page video
-  useEffect(() => {
-    if (slide !== 1) return
-    const onKey = (e) => { if (e.key === 'Escape') setSlide(0) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [slide])
-
-  const toggleMute = (e) => {
-    e.stopPropagation()
-    const v = videoRef.current
-    if (!v) return
-    v.muted = !v.muted
-    setMuted(v.muted)
-    if (!v.muted) v.play().catch(() => {})
-  }
+  const rupee = (n) => `₹${n.toLocaleString('en-IN')}`
 
   return (
-    <section className="relative min-h-screen pt-28 pb-20 overflow-hidden gradient-amber grain">
-      {/* Cinematic background film + primal gradient (slide 1 only) */}
-      {HERO_BG_VIDEO && slide === 0 && (
-        <>
+    <section className="relative overflow-hidden bg-ink pt-24 lg:pt-32 pb-14 lg:pb-20">
+      {/* Backdrop — poster everywhere, film on desktop */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <img src={FILM_POSTER} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40 lg:opacity-60" loading="eager" decoding="async" />
+        {showFilm && (
           <video
-            src={HERO_BG_VIDEO}
-            poster={HERO_BG_POSTER}
+            src={FILM_SRC}
+            poster={FILM_POSTER}
             autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-90"
+            preload="none"
+            className="absolute inset-0 w-full h-full object-cover opacity-70"
           />
-          {/* Primal gradient stack — keeps copy legible, ties to brand heat */}
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/80" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent" />
-          <div className="absolute inset-0 mix-blend-overlay bg-gradient-to-br from-amber/25 via-transparent to-rust/20" />
-        </>
-      )}
-
-      {/* Ambient glow */}
-      <div className="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full bg-amber/10 blur-[140px] pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-rust/10 blur-[120px] pointer-events-none" />
-
-      {/* Carousel stage */}
-      <div className="relative">
-        {/* Slide 1 — Hero copy + bottle */}
-        <div
-          className={`transition-opacity duration-500 ${
-            slide === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'
-          }`}
-        >
-          <div className="container-x relative grid lg:grid-cols-12 gap-12 items-center min-h-[80vh]">
-            {/* Left: copy */}
-            <div className="lg:col-span-7 z-10">
-              <div className="eyebrow mb-6 animate-fade-up font-brand tracking-[0.28em]">
-                <span className="inline-block w-2 h-2 rounded-full bg-gradient-primal mr-3 align-middle animate-shimmer" />
-                India's First 7-in-1 Natural Performance Liquid
-              </div>
-
-              <h1 className="font-display text-6xl sm:text-7xl lg:text-[8rem] leading-[0.88] tracking-tight mb-6 animate-fade-up uppercase">
-                BUILT FOR THE<br />
-                MEN INDIA<br />
-                <span className="text-shimmer">FORGOT TO MAKE.</span>
-              </h1>
-
-              <p className="text-lg lg:text-xl text-bone/70 max-w-xl mb-8 leading-relaxed animate-fade-up">
-                <span className="text-bone">Himalayan Shilajit + 6 Ayurvedic herbs</span> in liquid form. The way our ancestors made it. Built for the man who walks the rough road — and refuses chemicals, stimulants, or shortcuts.
-              </p>
-
-              {/* CTA cluster */}
-              <div className="flex flex-col sm:flex-row gap-4 mb-6 animate-fade-up">
-                <a href="#bundle" className="btn-primary text-base">
-                  Buy T-Rex — ₹1,999
-                  <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
-                </a>
-                <a href="#science" className="btn-ghost text-base">See the science</a>
-              </div>
-
-              {/* Price anchor strip */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-10 text-[12px] uppercase tracking-widest text-bone/55 font-brand animate-fade-up">
-                <span className="text-bone/85">₹1,999 <span className="line-through text-bone/35 ml-1">₹2,200</span></span>
-                <span className="w-1 h-1 rounded-full bg-bone/20" />
-                <span>Hazelnut · 500ml</span>
-                <span className="w-1 h-1 rounded-full bg-bone/20" />
-                <span>COD available</span>
-                <span className="w-1 h-1 rounded-full bg-bone/20" />
-                <span>Free shipping</span>
-              </div>
-
-              {/* Trust micro-stats */}
-              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-bone/60 animate-fade-up pb-6">
-                <Stat label="Verified buyers" valueNode={<><CountUp end={12400} duration={2200} />+</>} />
-                <Stat label="Avg. rating" valueNode={<><CountUp end={4.8} decimals={1} duration={1600} /> ★</>} />
-                <Stat label="Lab-tested" value="3rd Party" />
-                <Stat label="Made in" value="India" />
-              </div>
-            </div>
-
-            {/* Right: product showcase */}
-            <div className="lg:col-span-5 relative z-10 flex justify-center lg:justify-end lg:translate-x-12 animate-fade-up">
-              <Bottle3D />
-            </div>
-          </div>
-        </div>
-
-        {/* Slide 2 — Full-page video overlay */}
-        {slide === 1 && (
-          <div className="fixed inset-0 z-[60] bg-ink animate-fade-up">
-            <video
-              ref={videoRef}
-              src="/brand/trex-reel-final.mp4"
-              autoPlay
-              loop
-              muted={muted}
-              playsInline
-              preload="auto"
-              poster="/products/trex-liquid-01.webp"
-              className="w-full h-full object-cover"
-            />
-
-            {/* Close — returns to hero */}
-            <button
-              onClick={prev}
-              aria-label="Close video"
-              className="absolute top-6 left-6 w-12 h-12 rounded-full bg-ink/70 backdrop-blur-md border border-bone/20 flex items-center justify-center text-bone hover:bg-amber hover:text-ink transition"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            {/* Mute toggle */}
-            <button
-              onClick={toggleMute}
-              aria-label={muted ? 'Unmute' : 'Mute'}
-              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-ink/70 backdrop-blur-md border border-amber/30 flex items-center justify-center text-bone hover:bg-amber hover:text-ink transition"
-            >
-              {muted ? (
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.786L4.586 14H3a1 1 0 01-1-1V7a1 1 0 011-1h1.586l3.797-2.924zM15.293 4.293a1 1 0 011.414 0L18 5.586l1.293-1.293a1 1 0 011.414 1.414L19.414 7l1.293 1.293a1 1 0 01-1.414 1.414L18 8.414l-1.293 1.293a1 1 0 01-1.414-1.414L16.586 7l-1.293-1.293a1 1 0 010-1.414z"/></svg>
-              ) : (
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.617.786L4.586 14H3a1 1 0 01-1-1V7a1 1 0 011-1h1.586l3.797-2.924A1 1 0 019.383 3.076zM12.293 7.293a1 1 0 011.414 0 5 5 0 010 7.07 1 1 0 11-1.414-1.414 3 3 0 000-4.243 1 1 0 010-1.413zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z" clipRule="evenodd"/></svg>
-              )}
-            </button>
-
-            {/* Caption — bottom-left, low-key */}
-            <div className="absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md pointer-events-none">
-              <p className="font-brand uppercase tracking-[0.28em] text-[11px] text-bone/70 mb-1.5">
-                <span className="inline-block w-2 h-2 rounded-full bg-gradient-primal mr-3 align-middle animate-shimmer" />
-                The T-Rex Story
-              </p>
-              <p className="text-bone/80 text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                Watch how Himalayan Shilajit and 6 Ayurvedic herbs become India's first 7-in-1 performance liquid.
-              </p>
-            </div>
-          </div>
         )}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/70" />
+        <div className="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full bg-amber/15 blur-[160px]" />
+      </div>
 
-        {/* Carousel arrows */}
-        <button
-          onClick={prev}
-          aria-label="Previous slide"
-          className="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-ink/85 backdrop-blur-md border border-bone/15 hover:border-amber hover:text-amber items-center justify-center text-bone transition z-30"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button
-          onClick={next}
-          aria-label="Next slide"
-          className="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-ink/85 backdrop-blur-md border border-bone/15 hover:border-amber hover:text-amber items-center justify-center text-bone transition z-30"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
+      <div className="container-x relative">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Copy */}
+          <div className="lg:col-span-7">
+            <div className="eyebrow mb-5 font-brand tracking-[0.28em] flex items-center gap-3">
+              <span className="inline-block w-2 h-2 rounded-full bg-gradient-primal animate-shimmer" />
+              T-Rex · India's first 7-in-1 natural liquid
+            </div>
 
-        {/* Mobile next button (full width tap) */}
-        <button
-          onClick={next}
-          aria-label="Next slide"
-          className="sm:hidden absolute right-3 top-4 w-11 h-11 rounded-full bg-ink/85 backdrop-blur-md border border-amber/30 flex items-center justify-center text-bone transition z-30"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
+            <h1 className="font-display uppercase leading-[0.9] tracking-tight text-[3.6rem] sm:text-7xl lg:text-[6.75rem] mb-6">
+              Built for the<br />
+              men India<br />
+              <span className="text-shimmer">forgot to make.</span>
+            </h1>
 
-        {/* Dot indicators */}
-        <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30">
-          {Array.from({ length: SLIDE_COUNT }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setSlide(i)}
-              aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                i === slide ? 'w-10 bg-amber' : 'w-2 bg-bone/30 hover:bg-bone/50'
-              }`}
-            />
-          ))}
+            <p className="text-lg lg:text-xl text-bone/75 max-w-xl leading-relaxed mb-8">
+              <span className="text-bone font-semibold">Himalayan Shilajit + 6 Ayurvedic herbs</span> in one {OFFER.size} liquid.
+              Strength, testosterone and recovery support — a licensed Ayurvedic medicine, lab-tested every batch, no stimulants.
+            </p>
+
+            {/* Price + CTA */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+              <button
+                onClick={() => addToCart('trex-liquid', 'trex-1', 1, true)}
+                className="btn-primary text-base"
+              >
+                Buy T-Rex — {rupee(OFFER.price)}
+                <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+              </button>
+              <a href="#formula" className="btn-ghost text-base">See what's inside</a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] uppercase tracking-[0.18em] font-brand text-bone/55 mb-10">
+              <span className="text-bone/85">
+                {rupee(OFFER.price)} <span className="line-through text-bone/35 ml-1">{rupee(OFFER.compareAt)}</span>
+              </span>
+              <Dot />
+              <span>{OFFER.size} · {OFFER.servings} servings</span>
+              <Dot />
+              <span>COD available</span>
+              <Dot />
+              <span>Free shipping</span>
+            </div>
+
+            {/* Trust row */}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-6 border-t border-bone/10 pt-6 max-w-2xl">
+              <Trust value={PROOF.buyersLabel} label="Verified buyers" />
+              <Trust value={`${PROOF.rating} ★`} label="Average rating" />
+              <Trust value="3rd-party" label="Lab-tested batches" />
+              <Trust value={`Ayush ${PROOF.licence}`} label="Mfg. licence" />
+            </dl>
+          </div>
+
+          {/* Product */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative mx-auto max-w-[420px] lg:max-w-none">
+              <div className="absolute inset-x-6 top-10 bottom-0 rounded-[2rem] bg-amber/25 blur-3xl" aria-hidden="true" />
+              <div className="relative rounded-[1.75rem] overflow-hidden border border-bone/10 bg-ink-800/70 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                <Picture
+                  src="/products/trex-v2-01.png"
+                  alt="T-Rex 500ml liquid — Himalayan Shilajit + 6 Ayurvedic herbs"
+                  width={1122}
+                  height={1402}
+                  className="w-full h-auto block max-h-[440px] sm:max-h-[520px] lg:max-h-none object-cover"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  draggable={false}
+                />
+                <button
+                  onClick={() => setReelOpen(true)}
+                  className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-ink/80 backdrop-blur-md border border-bone/15 px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-brand font-semibold text-bone hover:border-amber hover:text-amber transition"
+                >
+                  <span className="w-5 h-5 rounded-full bg-amber text-ink flex items-center justify-center">
+                    <svg className="w-2.5 h-2.5 ml-0.5" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6z"/></svg>
+                  </span>
+                  Watch the film · 60s
+                </button>
+                <span className="absolute top-4 right-4 rounded-full bg-amber text-ink text-[10px] uppercase tracking-[0.2em] font-brand font-bold px-3 py-1.5">
+                  {OFFER.flavour} · {OFFER.size}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      {reelOpen && <ReelModal onClose={() => setReelOpen(false)} />}
     </section>
   )
 }
 
-function Stat({ label, value, valueNode }) {
+function Dot() {
+  return <span className="w-1 h-1 rounded-full bg-bone/25" aria-hidden="true" />
+}
+
+function Trust({ value, label }) {
   return (
-    <div className="flex items-baseline gap-2 whitespace-nowrap">
-      <span className="font-stencil text-gradient-primal text-2xl leading-none">{valueNode || value}</span>
-      <span className="text-[11px] uppercase tracking-widest text-bone/50">{label}</span>
+    <div>
+      <dt className="text-[10px] uppercase tracking-[0.22em] text-bone/45 font-brand mb-1">{label}</dt>
+      <dd className="font-display text-2xl leading-none text-bone">{value}</dd>
     </div>
   )
 }
 
-/* Clean product showcase — bottle rendered at native dimensions, no animations.
-   All motion lives in the three floating chips: orbital drift + shimmer sweep
-   + amber accent pulse + magnetic cursor attraction. */
-function Bottle3D() {
-  const wrapRef = useRef(null)
-  const rafRef = useRef(null)
-  const chipRefs = useRef({})
-  const [magnetic, setMagnetic] = useState({})
+/* Full-screen brand film. Opened on demand — never autoplays over the page. */
+function ReelModal({ onClose }) {
+  const videoRef = useRef(null)
+  const [muted, setMuted] = useState(false)
 
-  const handleMove = (e) => {
-    if (rafRef.current) return
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = null
-      const next = {}
-      for (const [key, el] of Object.entries(chipRefs.current)) {
-        if (!el) continue
-        const r = el.getBoundingClientRect()
-        const cx = r.left + r.width / 2
-        const cy = r.top + r.height / 2
-        const dx = e.clientX - cx
-        const dy = e.clientY - cy
-        const dist = Math.hypot(dx, dy)
-        const RANGE = 180
-        if (dist < RANGE) {
-          const pull = (RANGE - dist) / RANGE  // 0..1
-          next[key] = {
-            x: dx * pull * 0.25,
-            y: dy * pull * 0.25,
-            scale: 1 + pull * 0.08,
-            glow: 0.4 + pull * 0.6,
-          }
-        } else {
-          next[key] = { x: 0, y: 0, scale: 1, glow: 0.35 }
-        }
-      }
-      setMagnetic(next)
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    videoRef.current?.play().catch(() => {
+      // Autoplay with sound can be blocked — fall back to muted.
+      if (videoRef.current) { videoRef.current.muted = true; setMuted(true); videoRef.current.play().catch(() => {}) }
     })
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
+  }, [onClose])
+
+  const toggleMute = () => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = !v.muted
+    setMuted(v.muted)
   }
 
-  const handleLeave = () =>
-    setMagnetic((prev) => {
-      const reset = {}
-      for (const k of Object.keys(prev)) reset[k] = { x: 0, y: 0, scale: 1, glow: 0.35 }
-      return reset
-    })
-
   return (
-    <div
-      ref={wrapRef}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      className="relative w-full max-w-[520px]"
-    >
-      {/* Bottle — natural dimensions, no animations, just a soft drop shadow */}
-      <Picture
-        src="/products/trex-liquid-01.png"
-        alt="T-Rex 500ml"
-        className="w-full h-auto block select-none drop-shadow-[0_30px_40px_rgba(0,0,0,0.4)]"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        draggable={false}
-      />
-
-      {/* Floating labels — only these move */}
-      <FloatingLabel
-        positionClass="top-[6%] -left-4 sm:-left-6"
-        orbit="A"
-        chipKey="fssai"
-        chipRefs={chipRefs}
-        magnetic={magnetic.fssai}
-      >
-        ✓ FSSAI Licensed
-      </FloatingLabel>
-      <FloatingLabel
-        positionClass="top-[34%] -right-4 sm:-right-6"
-        orbit="B"
-        chipKey="natural"
-        chipRefs={chipRefs}
-        magnetic={magnetic.natural}
-      >
-        100% Natural
-      </FloatingLabel>
-      <FloatingLabel
-        positionClass="bottom-[18%] -left-6 sm:-left-10"
-        orbit="C"
-        chipKey="servings"
-        chipRefs={chipRefs}
-        magnetic={magnetic.servings}
-      >
-        50 Servings
-      </FloatingLabel>
-    </div>
-  )
-}
-
-/* Floating label — four layers of motion stacked, no animation on bottle itself.
-   - Outer: absolute positioning around the bottle
-   - Orbit: each chip drifts on its own elliptical path (CSS keyframes orbitA/B/C)
-   - Magnetic: when cursor is near, chip nudges toward it + scales up + border glows
-   - Inner pill: shimmer sweep across text, pulsing amber accent dot, border glow pulse */
-const ORBIT_DURATION = { A: '9s', B: '11s', C: '13s' }
-
-function FloatingLabel({ children, positionClass, orbit, chipKey, chipRefs, magnetic }) {
-  const m = magnetic ?? { x: 0, y: 0, scale: 1, glow: 0.35 }
-  return (
-    <div className={`absolute z-10 ${positionClass}`}>
-      {/* Orbital drift */}
-      <div
-        style={{
-          animation: `orbit${orbit} ${ORBIT_DURATION[orbit]} ease-in-out infinite`,
-        }}
-      >
-        {/* Magnetic cursor pull */}
-        <div
-          ref={(el) => {
-            chipRefs.current[chipKey] = el
-          }}
-          className="transition-transform duration-300 ease-out will-change-transform"
-          style={{
-            transform: `translate(${m.x}px, ${m.y}px) scale(${m.scale})`,
-          }}
-        >
-          {/* The pill itself */}
-          <div
-            className="hero-chip-pulse bg-ink-800/85 backdrop-blur-md rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-widest font-semibold flex items-center gap-2"
-            style={{
-              border: `1px solid rgba(214, 168, 90, ${m.glow})`,
-            }}
-          >
-            <span className="hero-chip-dot inline-block w-1.5 h-1.5 rounded-full bg-amber" />
-            <span className="hero-chip-text text-bone">{children}</span>
-          </div>
-        </div>
-      </div>
+    <div className="fixed inset-0 z-[60] bg-ink animate-fade-up" role="dialog" aria-label="T-Rex brand film">
+      <video ref={videoRef} src={REEL_SRC} loop playsInline muted={muted} preload="auto" poster="/products/trex-liquid-01.webp" className="w-full h-full object-cover" />
+      <button onClick={onClose} aria-label="Close video" className="absolute top-6 left-6 w-12 h-12 rounded-full bg-ink/70 backdrop-blur-md border border-bone/20 flex items-center justify-center text-bone hover:bg-amber hover:text-ink transition">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <button onClick={toggleMute} aria-label={muted ? 'Unmute' : 'Mute'} className="absolute top-6 right-6 px-4 h-12 rounded-full bg-ink/70 backdrop-blur-md border border-amber/30 flex items-center justify-center text-bone text-xs uppercase tracking-widest font-brand hover:bg-amber hover:text-ink transition">
+        {muted ? 'Unmute' : 'Mute'}
+      </button>
     </div>
   )
 }

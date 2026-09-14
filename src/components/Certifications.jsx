@@ -12,7 +12,7 @@ const certs = [
 
 export default function Certifications() {
   return (
-    <section className="py-24 bg-gradient-to-b from-ink-800/50 to-ink">
+    <section id="certifications" className="py-20 lg:py-24 bg-gradient-to-b from-ink-800/50 to-ink">
       <div className="container-x">
         <div className="max-w-3xl mb-12">
           <div className="eyebrow mb-5 font-brand tracking-[0.28em]">Government + Trade Certifications</div>
@@ -29,7 +29,7 @@ export default function Certifications() {
           {certs.map((c) => (
             <article key={c.id} className="card-lift group p-3 rounded-2xl border border-bone/10 bg-ink-800/50 flex flex-col">
               <div className="aspect-[3/4] rounded-lg overflow-hidden bg-bone/95 mb-3 flex items-center justify-center">
-                <Picture src={c.src} alt={c.label} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+                <Picture src={c.src} alt={c.label} loading="lazy" decoding="async" className="w-full h-full object-contain" />
               </div>
               <div className="px-2 pb-2">
                 <div className="font-display text-lg uppercase tracking-tight leading-tight">{c.label}</div>

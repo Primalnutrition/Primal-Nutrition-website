@@ -53,10 +53,11 @@ const faqs = [
   },
 ]
 
-export default function FAQ() {
+export default function FAQ({ limit }) {
   const [open, setOpen] = useState(0)
+  const items = limit ? faqs.slice(0, limit) : faqs
   return (
-    <section className="py-28 relative">
+    <section className="py-20 lg:py-28 relative">
       <div className="container-x">
         <div className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
@@ -78,7 +79,7 @@ export default function FAQ() {
 
           <div className="lg:col-span-8">
             <div className="border-t border-bone/10">
-              {faqs.map((f, i) => (
+              {items.map((f, i) => (
                 <div key={f.q} className="border-b border-bone/10">
                   <button
                     onClick={() => setOpen(open === i ? -1 : i)}

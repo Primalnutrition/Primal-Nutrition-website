@@ -1,0 +1,24 @@
+# Legacy Shopify URLs — still indexed by Google and referenced by old ads /
+# retargeting / backlinks. Everything here 301s onto the live SPA routes so
+# nobody lands on a 404. Order matters: first match wins.
+
+# T-Rex liquid product variants (shot packs, 500ml, bundles)
+/products/t-rex*                /#/product/trex-liquid   301
+/products/trex*                 /#/product/trex-liquid   301
+
+# Any other old product page → shop
+/products/*                     /#/shop                  301
+
+# Collections → shop
+/collections/t-rex              /#/product/trex-liquid   301
+/collections/*                  /#/shop                  301
+
+# Shopify utility paths → home / shop
+/cart                           /#/shop                  301
+/checkout                       /#/shop                  301
+/account                        /                        301
+/account/*                      /                        301
+/pages/*                        /                        301
+/blogs/*                        /#/shilajit-guide        301
+/search                         /#/shop                  301
+/policies/*                     /                        301

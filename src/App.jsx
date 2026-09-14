@@ -4,23 +4,21 @@ import { RouterProvider, usePage } from './context/RouterContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import BannerCarousel from './components/BannerCarousel.jsx'
 import TrustStrip from './components/TrustStrip.jsx'
-import Problem from './components/Problem.jsx'
-import ProductDeepDive from './components/ProductDeepDive.jsx'
-import Ingredients from './components/Ingredients.jsx'
+import Formula from './components/Formula.jsx'
+import WhyLiquid from './components/WhyLiquid.jsx'
 import LabTested from './components/LabTested.jsx'
-import Comparison from './components/Comparison.jsx'
-import Results from './components/Results.jsx'
-import Founder from './components/Founder.jsx'
+import Certifications from './components/Certifications.jsx'
+import Expect from './components/Expect.jsx'
 import Reviews from './components/Reviews.jsx'
-import RareHerbBanner from './components/RareHerbBanner.jsx'
-import PromoBanner from './components/PromoBanner.jsx'
 import Bundle from './components/Bundle.jsx'
+import FounderBand from './components/FounderBand.jsx'
+import RangeShowcase from './components/RangeShowcase.jsx'
 import FAQ from './components/FAQ.jsx'
 import StickyCTA from './components/StickyCTA.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
+import useScrollDepth from './hooks/useScrollDepth.js'
 import CursorOrb from './components/CursorOrb.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import Toast from './components/Toast.jsx'
@@ -32,49 +30,40 @@ const DealerPage = lazy(() => import('./components/DealerPage.jsx'))
 const ShilajitGuide = lazy(() => import('./components/ShilajitGuide.jsx'))
 const LabelPage = lazy(() => import('./components/LabelPage.jsx'))
 const ProductInfoPage = lazy(() => import('./components/ProductInfoPage.jsx'))
+const PoliciesPage = lazy(() => import('./components/PoliciesPage.jsx'))
 
 function HomePage() {
+  /* Homepage narrative, top to bottom:
+       1. Hero        — what it is, price, proof, CTA (manifesto headline kept)
+       2. TrustStrip  — certifications marquee
+       3. Formula     — every ingredient in mg, as on the label
+       4. WhyLiquid   — three verifiable reasons vs. capsules
+       5. LabTested   — the COA + real government/trade certifications
+       6. Expect      — first 30 days
+       7. Reviews     — social proof
+       8. Bundle      — the offer (1 / 2 / 3 bottles)
+       9. FounderBand — who makes it
+      10. RangeShowcase — Rare Herb banners → shop
+      11. FAQ
+     Promo banners, comparison table and the second manifesto hero are gone:
+     they repeated the hero three times and pushed the offer 15,000px down. */
+  useScrollDepth('home', { content_name: 'homepage' })
+
   return (
     <>
       <main>
-        <BannerCarousel />
         <Hero />
         <TrustStrip />
-        <PromoBanner
-          base="/brand/promo-hero"
-          href="#bundle"
-          ariaLabel="Buy T-Rex — India's first 7-in-1 natural liquid"
-          alt="T-Rex — India's First 7-in-1 Natural Liquid. Himalayan Shilajit + 6 Ayurvedic herbs. Buy now — ₹1,999."
-        />
-        <Problem />
-        <PromoBanner
-          base="/brand/promo-dangerous"
-          href="#/shop"
-          ariaLabel="Shop T-Rex — for men who choose to be dangerous"
-          alt="T-Rex — 7-in-1 Natural Liquid. For men who choose to be dangerous. 12,400+ verified buyers."
-        />
-        <ProductDeepDive />
-        <Ingredients />
-        <PromoBanner
-          base="/brand/promo-sourcing"
-          href="#/shilajit-guide"
-          ariaLabel="Read the Shilajit Purity Guide — sourced from the rarest corners of the earth"
-          alt="T-Rex — Sourced from the rarest corners of the earth."
-        />
-        <LabTested />
-        <Results />
-        <Comparison />
-        <Founder />
+        <Formula />
+        <WhyLiquid />
+        <LabTested showCertLink />
+        <Certifications />
+        <Expect />
         <Reviews />
-        <PromoBanner
-          base="/brand/promo-androgens"
-          href="#/shop"
-          ariaLabel="Explore the Rare Herb Series — Royal Jelly, Tongkat Ali, Black Maca"
-          alt="Nature's Most Potent Androgens — Royal Jelly, Tongkat Ali, Black Maca. Explore the Rare Herb Series."
-        />
-        <RareHerbBanner />
         <Bundle />
-        <FAQ />
+        <FounderBand />
+        <RangeShowcase />
+        <FAQ limit={8} />
       </main>
       <Footer />
     </>
@@ -140,6 +129,7 @@ function PageBody() {
   if (page === 'stacks') return guarded(<StacksPage />)
   if (page === 'dealer') return guarded(<DealerPage />)
   if (page === 'shilajit-guide') return guarded(<ShilajitGuide />)
+  if (page === 'policies') return guarded(<PoliciesPage />)
   if (page === 'label') return guarded(<LabelPage productId={productId} />)
   if (page === 'product-info') return guarded(<ProductInfoPage productId={productId} />)
   return <HomePage />

@@ -94,10 +94,10 @@ export default function Footer() {
             © {new Date().getFullYear()} Primal Nutrition · A unit of Jiyo Ayurveda Pvt. Ltd. All rights reserved.
           </div>
           <div className="flex items-center gap-5 text-[11px] text-bone/40">
-            <a href="#" className="hover:text-amber">Privacy</a>
-            <a href="#" className="hover:text-amber">Terms</a>
-            <a href="#" className="hover:text-amber">Shipping</a>
-            <a href="#" className="hover:text-amber">Refunds</a>
+            <a href="#/policies/privacy" className="hover:text-amber">Privacy</a>
+            <a href="#/policies/terms" className="hover:text-amber">Terms</a>
+            <a href="#/policies/shipping" className="hover:text-amber">Shipping</a>
+            <a href="#/policies/refunds" className="hover:text-amber">Refunds</a>
           </div>
         </div>
 
