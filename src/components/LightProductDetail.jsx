@@ -722,19 +722,39 @@ function Recipes({ recipes }) {
 
         {recipes.uses?.length > 0 && (
           <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {recipes.uses.map((u) => (
-              <div key={u.label} className="rounded-[22px] bg-white/85 border px-4 py-5 text-center" style={{ borderColor: C.line }}>
-                <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A)` }}>
-                  <RIcon name={u.icon} className="w-7 h-7" />
-                </span>
-                <div className="font-display text-[24px] leading-none mt-3">{u.label}</div>
-                <div className="text-[12.5px] mt-1.5" style={{ color: C.muted }}>{u.line}</div>
-              </div>
-            ))}
+            {recipes.uses.map((u) => <UseTile key={u.label} u={u} />)}
           </div>
         )}
         {recipes.note && <p className="text-center text-[12px] mt-8" style={{ color: C.muted }}>{recipes.note}</p>}
       </div>
     </section>
+  )
+}
+
+/* One tile in the "Clean carbs · Breakfast fuel · …" strip. With a mouse it
+   turns coral on hover; on touch screens (no hover) it lights up while it sits
+   in the middle of the screen as you scroll past it. */
+function UseTile({ u }) {
+  const ref = useRef(null)
+  const [lit, setLit] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !window.matchMedia?.('(hover: none)').matches || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setLit(e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div
+      ref={ref}
+      data-lit={lit || undefined}
+      className="group rounded-[22px] border px-4 py-5 text-center cursor-default transition-all duration-300 bg-white/85 border-[#E6DCD0] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.6)] hover:bg-gradient-to-br hover:from-[#EC7747] hover:via-[#E2683A] hover:to-[#C4501E] data-[lit]:-translate-y-1 data-[lit]:border-transparent data-[lit]:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.6)] data-[lit]:bg-gradient-to-br data-[lit]:from-[#EC7747] data-[lit]:via-[#E2683A] data-[lit]:to-[#C4501E]"
+    >
+      <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center text-white bg-gradient-to-br from-[#EC7747] to-[#D9592A] transition-all duration-300 group-hover:scale-110 group-hover:bg-none group-hover:bg-white group-hover:text-[#EC7747] group-data-[lit]:scale-110 group-data-[lit]:bg-none group-data-[lit]:bg-white group-data-[lit]:text-[#EC7747]">
+        <RIcon name={u.icon} className="w-7 h-7" />
+      </span>
+      <div className="font-display text-[24px] leading-none mt-3 transition-colors duration-300 group-hover:text-white group-data-[lit]:text-white">{u.label}</div>
+      <div className="text-[12.5px] mt-1.5 text-[#6B6259] transition-colors duration-300 group-hover:text-white/90 group-data-[lit]:text-white/90">{u.line}</div>
+    </div>
   )
 }
