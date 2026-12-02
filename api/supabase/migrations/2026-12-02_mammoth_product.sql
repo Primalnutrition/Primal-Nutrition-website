@@ -19,6 +19,7 @@ VALUES (
     '/products/mammoth/12-front-gradient.jpg',
     '/products/mammoth/14-pouring.jpg',
     '/products/mammoth/23-breakdown-square.jpg',
+    '/products/mammoth/24-why-it-works.jpg',
     '/products/mammoth/15-premium-hero.jpg',
     '/products/mammoth/16-floating.jpg',
     '/products/mammoth/17-how-to-prepare.jpg',
