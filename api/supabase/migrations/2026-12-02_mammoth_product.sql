@@ -17,7 +17,7 @@ VALUES (
   '/products/mammoth/12-front-gradient.jpg',
   ARRAY[
     '/products/mammoth/12-front-gradient.jpg',
-    '/products/mammoth/13-counter.jpg',
+    '/products/mammoth/22-kitchen-counter.jpg',
     '/products/mammoth/14-pouring.jpg',
     '/products/mammoth/21-breakdown.jpg',
     '/products/mammoth/15-premium-hero.jpg',

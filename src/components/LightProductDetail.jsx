@@ -527,24 +527,34 @@ function NutritionTable({ pdp }) {
 }
 
 /* ── Recipes ──────────────────────────────────────────────
-   Scrolling rows: a big image beside the recipe, alternating sides, each row
-   fades up as it enters the viewport. If a recipe photo is missing it falls
-   back to a branded tile, so the page never shows a broken image. */
-function useReveal() {
-  const ref = useRef(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (!('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setSeen(true)
-      return
-    }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.18 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, seen]
+   A left-right carousel: one card per recipe (photo beside the recipe), moved
+   by swipe, trackpad, the arrows or the dots. Scrolling is CSS scroll-snap, so
+   it keeps working without JS. If a recipe photo is missing the card shows a
+   branded tile instead of a broken image. */
+
+const svgProps = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }
+
+// Step icons (what you do) and use icons (what it is good for).
+const RECIPE_ICONS = {
+  scoop: <><path d="M3 10h10a5 5 0 0 1-10 0Z" /><path d="M13 10l7-4" /><path d="M6 19h.01M9 20h.01M11 18h.01" /></>,
+  pour: <><path d="M12 3s4 4.5 4 7.5a4 4 0 0 1-8 0C8 7.5 12 3 12 3Z" /><path d="M4 17h16a6 6 0 0 1-6 4h-4a6 6 0 0 1-6-4Z" /></>,
+  stir: <><path d="M3 12h18a9 9 0 0 1-18 0Z" /><path d="M13 12l6-9" /><path d="M8 16c1.5 1 3.5 1 5 0" /></>,
+  bowl: <><path d="M3 12h18a9 9 0 0 1-18 0Z" /><path d="M8 8c0-1 1-1.5 1-2.5M12 8c0-1 1-1.5 1-2.5M16 8c0-1 1-1.5 1-2.5" /></>,
+  blender: <><path d="M7 3h10l-1.5 11h-7L7 3Z" /><path d="M8 14h8v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4Z" /><path d="M16.6 6H19v4h-2.9" /></>,
+  freeze: <><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" /><path d="M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5" /></>,
+  shaker: <><path d="M7 7h10l-1.2 14H8.2L7 7Z" /><path d="M8 7l1-3h6l1 3" /><path d="M7.5 12h9" /></>,
+  fruit: <><path d="M12 8c-4-3-8 0-8 4.5C4 17 8 21 12 21s8-4 8-8.5C20 8 16 5 12 8Z" /><path d="M12 8V4M12 6c1-1.5 2.5-2 4-2" /></>,
+  crunch: <><circle cx="8" cy="9" r="3" /><circle cx="16" cy="9" r="3" /><circle cx="12" cy="16" r="3" /></>,
+  drizzle: <><path d="M3 6c2-2 4 2 6 0s4-2 6 0 4 2 6 0" /><path d="M7 10v5M12 9v10M17 10v4" /></>,
+  grain: <><path d="M12 21V9" /><path d="M12 9c0-3 2-6 2-6s2 3 2 6-2 4-4 4" /><path d="M12 13c0-3-2-6-2-6s-2 3-2 6 2 4 4 4" /><path d="M12 17c2 0 4-1 5-3M12 20c-2 0-4-1-5-3" /></>,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></>,
+  bolt: <path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z" />,
+  dumbbell: <path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" />,
+  dessert: <><path d="M6 11a6 6 0 0 1 12 0" /><path d="M5 11h14l-2.5 9h-9L5 11Z" /><path d="M12 5V3" /></>,
+}
+
+function RIcon({ name, className }) {
+  return <svg {...svgProps} className={className} aria-hidden="true">{RECIPE_ICONS[name] || RECIPE_ICONS.bowl}</svg>
 }
 
 function RecipeImage({ item }) {
@@ -552,7 +562,7 @@ function RecipeImage({ item }) {
   if (failed || !item.image) {
     return (
       <div
-        className="w-full aspect-[4/5] sm:aspect-square rounded-[28px] flex flex-col items-center justify-center text-center p-8"
+        className="w-full h-full min-h-[280px] flex flex-col items-center justify-center text-center p-8"
         style={{ background: 'linear-gradient(160deg, #FFFFFF 0%, #FCE0D4 40%, #F6AE8F 75%, #EC7747 100%)' }}
         role="img"
         aria-label={item.alt || item.name}
@@ -568,66 +578,162 @@ function RecipeImage({ item }) {
       alt={item.alt || item.name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="w-full aspect-[4/5] sm:aspect-square object-cover rounded-[28px] shadow-[0_30px_70px_-30px_rgba(120,40,10,0.5)]"
+      className="w-full h-full min-h-[280px] object-cover"
     />
   )
 }
 
-function RecipeRow({ item, flip }) {
-  const [ref, seen] = useReveal()
+function RecipeCard({ item, total, cardRef }) {
   return (
-    <div
-      ref={ref}
-      className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-center transition-all duration-700 ease-out ${seen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+    <article
+      ref={cardRef}
+      aria-label={`Recipe ${item.n} of ${String(total).padStart(2, '0')}: ${item.name}`}
+      className="snap-center shrink-0 w-[86vw] sm:w-[78vw] lg:w-[1080px] max-w-[1080px] rounded-[28px] overflow-hidden bg-white border grid lg:grid-cols-[1.12fr_1fr] shadow-[0_30px_70px_-35px_rgba(120,40,10,0.45)]"
+      style={{ borderColor: C.line }}
     >
-      <div className={flip ? 'lg:order-2' : ''}>
-        <RecipeImage item={item} />
+      <div className="relative aspect-square lg:aspect-auto">
+        <div className="absolute inset-0"><RecipeImage item={item} /></div>
+        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 text-[12px] font-brand font-bold bg-white/95 rounded-full px-3 py-1.5 shadow-sm">
+          <svg {...svgProps} className="w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          {item.time}
+        </span>
       </div>
-      <div className={flip ? 'lg:order-1' : ''}>
-        <div className="flex items-center gap-3">
-          <span className="font-display text-[56px] leading-none" style={{ color: C.coral }}>{item.n}</span>
-          <span className="text-[12px] font-brand font-bold uppercase tracking-[0.25em]" style={{ color: C.muted }}>{item.tag}</span>
-          <span className="ml-auto text-[12px] font-brand font-bold rounded-full px-3 py-1 bg-white border" style={{ borderColor: C.line }}>⏱ {item.time}</span>
-        </div>
-        <h3 className="font-display text-[40px] sm:text-[52px] leading-[0.95] mt-3">{item.name}</h3>
-        <p className="text-[17px] mt-3" style={{ color: '#3B3631' }}>{item.blurb}</p>
 
-        <div className="mt-6 rounded-2xl bg-white/80 border p-5" style={{ borderColor: C.line }}>
-          <div className="text-[12px] font-brand font-bold uppercase tracking-[0.2em]" style={{ color: C.muted }}>You need</div>
-          <ul className="mt-3 space-y-1.5">
+      <div className="p-6 sm:p-7">
+        <div className="flex items-center gap-3">
+          <span className="font-display text-[40px] leading-none" style={{ color: C.coral }}>{item.n}</span>
+          <span className="text-[12px] font-brand font-bold uppercase tracking-[0.25em]" style={{ color: C.muted }}>{item.tag}</span>
+        </div>
+        <h3 className="font-display text-[34px] sm:text-[40px] leading-[0.95] mt-1.5">{item.name}</h3>
+        <p className="text-[15px] mt-2" style={{ color: '#3B3631' }}>{item.blurb}</p>
+
+        <div className="mt-4 rounded-2xl px-4 py-3.5" style={{ background: C.page }}>
+          <div className="text-[11px] font-brand font-bold uppercase tracking-[0.2em]" style={{ color: C.muted }}>You need</div>
+          <ul className="mt-2 space-y-1">
             {item.ingredients.map((x) => (
-              <li key={x} className="flex gap-2.5 text-[15px]"><span style={{ color: C.coral }}>●</span>{x}</li>
+              <li key={x} className="flex gap-2.5 text-[14px]"><span style={{ color: C.coral }}>●</span>{x}</li>
             ))}
           </ul>
         </div>
 
-        <ol className="mt-5 space-y-2.5">
+        <ol className="mt-4 space-y-2">
           {item.steps.map((st, i) => (
-            <li key={st} className="flex items-start gap-3 text-[15px]">
-              <span className="shrink-0 w-7 h-7 rounded-lg bg-[#141414] text-white font-display text-[16px] flex items-center justify-center">{i + 1}</span>
-              <span className="pt-0.5">{st}</span>
+            <li key={st.text} className="flex items-center gap-3 text-[14px]">
+              <span className="relative shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-[#FDEDE4] text-[#EC7747]">
+                <RIcon name={st.icon} className="w-6 h-6" />
+                <span className="absolute -top-1.5 -left-1.5 w-[18px] h-[18px] rounded-full bg-[#141414] text-white text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
+              </span>
+              <span>{st.text}</span>
             </li>
           ))}
         </ol>
+
+        {item.tags?.length > 0 && (
+          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t" style={{ borderColor: C.line }}>
+            {item.tags.map((t) => (
+              <span key={t.label} className="inline-flex items-center gap-1.5 rounded-full bg-[#141414] text-white text-[12px] font-brand font-semibold px-3 py-1.5">
+                <RIcon name={t.icon} className="w-3.5 h-3.5 text-[#F6AE8F]" />
+                {t.label}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   )
 }
 
 function Recipes({ recipes }) {
+  const trackRef = useRef(null)
+  const cardRefs = useRef([])
+  const [active, setActive] = useState(0)
+  const n = recipes.items.length
+
+  const goTo = (i) => {
+    const k = Math.max(0, Math.min(i, n - 1))
+    const track = trackRef.current
+    const el = cardRefs.current[k]
+    if (!track || !el) return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const onScroll = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2
+      let best = 0
+      let bestD = Infinity
+      cardRefs.current.forEach((el, i) => {
+        if (!el) return
+        const d = Math.abs(el.offsetLeft + el.clientWidth / 2 - mid)
+        if (d < bestD) { bestD = d; best = i }
+      })
+      setActive(best)
+    }
+    onScroll()
+    track.addEventListener('scroll', onScroll, { passive: true })
+    return () => track.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const arrow = 'w-12 h-12 rounded-full bg-white border text-xl flex items-center justify-center transition hover:bg-[#141414] hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-inherit'
+
   return (
     <section
-      className="py-20 lg:py-28"
+      className="py-20 lg:py-28 overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF3EC 18%, #FCE0D4 100%)' }}
     >
       <div className="container-x">
         <SectionHead eyebrow={recipes.eyebrow} title={recipes.title?.join(' ')} sub={recipes.sub} />
-        <div className="mt-14 lg:mt-20 space-y-20 lg:space-y-32">
-          {recipes.items.map((item, i) => (
-            <RecipeRow key={item.name} item={item} flip={i % 2 === 1} />
-          ))}
+      </div>
+
+      <div
+        ref={trackRef}
+        role="region"
+        aria-label="Recipes"
+        tabIndex={0}
+        className="relative mt-12 flex gap-5 lg:gap-8 overflow-x-auto snap-x snap-mandatory pb-6 px-[7vw] lg:px-[max(24px,calc((100vw-1080px)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none"
+      >
+        {recipes.items.map((item, i) => (
+          <RecipeCard key={item.name} item={item} total={n} cardRef={(el) => { cardRefs.current[i] = el }} />
+        ))}
+      </div>
+
+      <div className="container-x">
+        <div className="flex items-center justify-center gap-5 mt-4">
+          <button onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous recipe" className={arrow} style={{ borderColor: C.line }}>←</button>
+          <div className="flex items-center gap-2">
+            {recipes.items.map((item, i) => (
+              <button
+                key={item.name}
+                onClick={() => goTo(i)}
+                aria-label={`Go to recipe ${i + 1}: ${item.name}`}
+                aria-current={i === active}
+                className={`h-2.5 rounded-full transition-all ${i === active ? 'w-8 bg-[#141414]' : 'w-2.5 bg-[#141414]/25 hover:bg-[#141414]/50'}`}
+              />
+            ))}
+          </div>
+          <button onClick={() => goTo(active + 1)} disabled={active === n - 1} aria-label="Next recipe" className={arrow} style={{ borderColor: C.line }}>→</button>
         </div>
-        {recipes.note && <p className="text-center text-[12px] mt-16" style={{ color: C.muted }}>{recipes.note}</p>}
+        <div className="text-center text-[12px] font-brand font-bold uppercase tracking-[0.2em] mt-3" style={{ color: C.muted }}>
+          {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')} · swipe for more
+        </div>
+
+        {recipes.uses?.length > 0 && (
+          <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {recipes.uses.map((u) => (
+              <div key={u.label} className="rounded-[22px] bg-white/85 border px-4 py-5 text-center" style={{ borderColor: C.line }}>
+                <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A)` }}>
+                  <RIcon name={u.icon} className="w-7 h-7" />
+                </span>
+                <div className="font-display text-[24px] leading-none mt-3">{u.label}</div>
+                <div className="text-[12.5px] mt-1.5" style={{ color: C.muted }}>{u.line}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        {recipes.note && <p className="text-center text-[12px] mt-8" style={{ color: C.muted }}>{recipes.note}</p>}
       </div>
     </section>
   )
