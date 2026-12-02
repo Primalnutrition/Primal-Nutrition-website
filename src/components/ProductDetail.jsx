@@ -382,8 +382,8 @@ export default function ProductDetail({ productId }) {
                   onClick={() => navigate('label', { id: product.id })}
                   className="p-3 border border-amber/30 rounded-xl hover:bg-amber/10 transition cursor-pointer"
                 >
-                  <div className="text-amber font-bold mb-1">3rd Party</div>
-                  Lab tested ↗
+                  <div className="text-amber font-bold mb-1">{pdp?.labBadge?.top || '3rd Party'}</div>
+                  {pdp?.labBadge?.sub || 'Lab tested ↗'}
                 </button>
               </div>
 
@@ -391,10 +391,10 @@ export default function ProductDetail({ productId }) {
                 onClick={() => navigate('label', { id: product.id })}
                 className="w-full mt-3 py-3 rounded-xl border border-bone/15 text-[11px] uppercase tracking-widest text-bone/70 hover:border-amber hover:text-amber transition font-brand"
               >
-                View full label, ingredients &amp; lab report →
+                {pdp?.labelLinkText || <>View full label, ingredients &amp; lab report →</>}
               </button>
               <p className="mt-3 text-center text-[10px] uppercase tracking-widest text-bone/40 font-brand">
-                FSSAI Licensed · AYUSH Certified · Mfg. Lic. AL946M · Ayurvedic Proprietary Medicine
+                {pdp?.trustLine || 'FSSAI Licensed · AYUSH Certified · Mfg. Lic. AL946M · Ayurvedic Proprietary Medicine'}
               </p>
             </div>
           </div>
@@ -878,7 +878,7 @@ export default function ProductDetail({ productId }) {
                 Start the {product.name} protocol.
               </h2>
               <p className="text-bone/70 text-lg mb-8 max-w-xl mx-auto">
-                {pdp?.protocol?.cycle || 'Cycle this with discipline. We refund if the bottle does not deliver.'}
+                {pdp?.ctaLine || pdp?.protocol?.cycle || 'Cycle this with discipline. We refund if the bottle does not deliver.'}
               </p>
               <button onClick={handleAdd} className="btn-primary text-base">
                 {adding ? '✓ Added' : `Add ${product.name} — ₹${variant.price.toLocaleString('en-IN')}`}
@@ -888,7 +888,7 @@ export default function ProductDetail({ productId }) {
                 <span>·</span>
                 <span>Pay online and save ₹200</span>
                 <span>·</span>
-                <span>3rd Party tested</span>
+                <span>{pdp?.ctaBadge || '3rd Party tested'}</span>
               </div>
             </div>
           </div>
@@ -930,6 +930,12 @@ const FORGE_BANDS = {
     eyebrow: 'Pure and simple',
     title: (<>Strength with<br /><span className="text-shimmer">the salts to match.</span></>),
     body: 'Creatine builds strength. Pink salt, coconut water and magnesium keep you hydrated through the session.',
+  },
+  'mammoth-cream-of-rice': {
+    image: '/products/mammoth/16-floating.jpg',
+    eyebrow: 'Smart carbs. Real fuel.',
+    title: (<>Refuel. Recharge.<br /><span className="text-shimmer">Repeat.</span></>),
+    body: 'Pre-cooked, finely milled rice. 22 g carbs per serve, zero added sugar, ready in a minute.',
   },
   'trex-ginseng': {
     image: '/products/forge/trex-ginseng.jpg',

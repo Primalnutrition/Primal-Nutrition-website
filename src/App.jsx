@@ -19,9 +19,11 @@ import Footer from './components/Footer.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import CartNudge from './components/CartNudge.jsx'
 import Toast from './components/Toast.jsx'
+import { productById } from './data/products.js'
 
 const ShopPage = lazy(() => import('./components/ShopPage.jsx'))
 const ProductDetail = lazy(() => import('./components/ProductDetail.jsx'))
+const LightProductDetail = lazy(() => import('./components/LightProductDetail.jsx'))
 const StacksPage = lazy(() => import('./components/StacksPage.jsx'))
 const DealerPage = lazy(() => import('./components/DealerPage.jsx'))
 const ShilajitGuide = lazy(() => import('./components/ShilajitGuide.jsx'))
@@ -114,7 +116,11 @@ function PageBody() {
       <Suspense fallback={fallback}>{node}</Suspense>
     </ChunkLoadBoundary>
   )
-  if (page === 'product') return guarded(<ProductDetail key={productId} productId={productId} />)
+  if (page === 'product') {
+    // Products flagged theme: 'light' (e.g. MAMMOTH) get the cream/white page.
+    if (productById(productId)?.theme === 'light') return guarded(<LightProductDetail key={productId} productId={productId} />)
+    return guarded(<ProductDetail key={productId} productId={productId} />)
+  }
   if (page === 'shop') return guarded(<ShopPage />)
   if (page === 'stacks') return guarded(<StacksPage />)
   if (page === 'dealer') return guarded(<DealerPage />)
