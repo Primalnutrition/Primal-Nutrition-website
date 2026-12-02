@@ -1522,7 +1522,7 @@ const allProducts = [
     bottleType: 'pouch',
     badge: 'New',
     description: 'Instant cream of rice in hazelnut praline tart flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
-    // Pack-of-2 / pack-of-3 prices are proposed deal prices (pending sign-off).
+    // Bundle deals (confirmed 2026-12-02): pack of 2 ₹2,999, pack of 3 ₹4,299.
     // `units` = pouches in the pack, used for the per-pouch price on the page.
     variants: [
       { id: 'mammoth-1kg', label: '1 kg pouch', sub: '33 servings · hazelnut praline tart', price: 1599, compareAt: 1800, save: 'Save ₹201', units: 1 },

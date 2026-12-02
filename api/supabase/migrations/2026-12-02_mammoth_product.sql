@@ -5,7 +5,7 @@
 -- matching row here or "Add to cart" cannot complete an order.
 -- Safe to re-run: existing rows are left untouched.
 --
--- Before running: confirm price / compare_at below (incl. the pack-of-2 and pack-of-3 deals), and set stock_qty to the
+-- Prices are confirmed. Before running: set stock_qty to the
 -- real units on hand (the column default of 999 is a placeholder).
 -- =============================================================================
 
@@ -38,7 +38,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO variants (id, product_id, label, sub, price, compare_at, save_label)
 VALUES
   ('mammoth-1kg', 'mammoth-cream-of-rice', '1 kg pouch', '33 servings · hazelnut praline tart', 1599, 1800, 'Save ₹201'),
-  -- Bundle deal prices are proposed, confirm before running.
+  -- Bundle deal prices confirmed 2026-12-02.
   ('mammoth-2pk', 'mammoth-cream-of-rice', 'Pack of 2',  '2 kg · 66 servings', 2999, 3600, 'Save ₹601'),
   ('mammoth-3pk', 'mammoth-cream-of-rice', 'Pack of 3',  '3 kg · 99 servings', 4299, 5400, 'Save ₹1,101')
 ON CONFLICT (id) DO NOTHING;
