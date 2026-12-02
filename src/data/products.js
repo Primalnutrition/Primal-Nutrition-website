@@ -1489,6 +1489,161 @@ export const products = [
       ],
     },
   },
+
+  /* ============================================================
+     FUEL LAYER · MAMMOTH Cream of Rice
+     All copy is taken from the printed pouch (front + back). No
+     reviews yet: it is a new launch, so none are shown.
+  ============================================================ */
+  {
+    id: 'mammoth-cream-of-rice',
+    // Renders with LightProductDetail (cream/white page) instead of the dark PDP.
+    theme: 'light',
+    image: '/products/mammoth/11-front-master.jpg',
+    gallery: [
+      '/products/mammoth/11-front-master.jpg',
+      '/products/mammoth/12-front-gradient.jpg',
+      '/products/mammoth/13-counter.jpg',
+      '/products/mammoth/14-pouring.jpg',
+      '/products/mammoth/15-premium-hero.jpg',
+      '/products/mammoth/16-floating.jpg',
+      '/products/mammoth/17-how-to-prepare.jpg',
+      '/products/mammoth/18-benefits.jpg',
+      '/products/mammoth/19-nutrition.jpg',
+      '/products/mammoth/20-back.jpg',
+    ],
+    name: 'MAMMOTH',
+    subtitle: 'Cream of Rice · Hazelnut Praline Tart',
+    tagline: '22 g fast carbs · 0 g added sugar',
+    category: 'fuel',
+    categoryLabel: 'Fuel',
+    tier: 'PERFORMANCE',
+    accent: 'from-amber-light to-rust',
+    bottleType: 'pouch',
+    badge: 'New',
+    description: 'Instant cream of rice in hazelnut praline tart flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
+    variants: [
+      { id: 'mammoth-1kg', label: '1 kg pouch', sub: '33 servings · hazelnut praline tart', price: 1599, compareAt: 1800, save: 'Save ₹201' },
+    ],
+    mckinsey: {
+      who: 'Breakfast and training days',
+      pain: 'Quick, easy-to-digest carbs before or after training',
+      proof: '22 g carbohydrates per serve, 0 g added sugar',
+      protocol: '1 scoop (30 g) in hot water or milk',
+      partner: 'Hydra Muscle',
+    },
+    pdp: {
+      heroClaim: 'Pre-cooked, finely milled rice that turns into a creamy bowl in minutes. 22 g fast-digesting carbs per serve, zero added sugar, and the taste of a hazelnut praline tart.',
+      metrics: [
+        { label: 'Carbs per serve', value: '22 g' },
+        { label: 'Added sugar', value: '0 g' },
+        { label: 'Servings', value: '33' },
+        { label: 'Ready in', value: '60 sec' },
+        { label: 'Gluten', value: 'Free' },
+      ],
+      problem: {
+        title: 'Need fuel that sits easy?',
+        body: 'Early sessions, long days, or straight after the gym, you need carbs your stomach can handle. MAMMOTH is pre-cooked rice, milled fine, so it turns into a smooth, creamy bowl in a minute and digests easily.',
+      },
+      mechanism: {
+        eyebrow: 'Smart carbs. Real fuel.',
+        title: 'Why MAMMOTH works',
+        steps: [
+          { h: 'Easy to digest', b: 'Packed with easy-to-digest carbohydrates from pre-cooked rice.' },
+          { h: 'Fuels your body', b: '22 g carbohydrates per serve for ready energy.' },
+          { h: 'Kickstart or recharge', b: 'Ideal to start your day, or to recharge after a workout.' },
+        ],
+      },
+      protocol: {
+        early: true,
+        image: '/products/mammoth/14-pouring.jpg',
+        imageAlt: 'Pouring MAMMOTH Cream of Rice into a bowl on a kitchen scale',
+        eyebrow: 'How to prepare',
+        title: 'One scoop. One minute.',
+        labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
+        when: '1 scoop (30 g) into a bowl.',
+        how: 'Add 150–200 ml hot water or milk and stir well.',
+        withWhat: 'Rest 1 minute, stir again and enjoy.',
+        cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
+      },
+      lifestyle: {
+        eyebrow: 'Hazelnut praline tart',
+        title: ['Tastes like dessert.', 'Fuels like breakfast.'],
+        items: [
+          { src: '/products/mammoth/13-counter.jpg', alt: 'MAMMOTH pouch on a kitchen counter with a bowl of cream of rice, hazelnuts and praline tart', caption: 'Hazelnut praline tart' },
+          { src: '/products/mammoth/15-premium-hero.jpg', alt: 'MAMMOTH Cream of Rice pouch with a slice of hazelnut praline tart', caption: '1 kg · 33 servings' },
+          { src: '/products/mammoth/16-floating.jpg', alt: 'MAMMOTH pouch surrounded by hazelnuts, chocolate and praline', caption: 'Zero added sugar' },
+        ],
+      },
+      whoFor: [
+        'Breakfast before an early session',
+        'A recharge after your workout',
+        'Anyone who wants easy-to-digest carbs with no added sugar',
+      ],
+      whoNotFor: [
+        'Milk allergy (contains milk)',
+        'Anyone who avoids sucralose',
+      ],
+      benefitsHeading: 'What MAMMOTH does for you.',
+      benefits: [
+        { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
+        { icon: 'bolt', title: 'Ready Energy', line: '22 g carbohydrates per serve.' },
+        { icon: 'dumbbell', title: 'Refill & Recover', line: 'Designed for post-workout nutritional replenishment.' },
+        { icon: 'shield', title: 'Zero Added Sugar', line: '0 g added sugar per serve.' },
+        { icon: 'pot', title: 'Ready in 60 Seconds', line: 'Hot water or milk, stir, done.' },
+        { icon: 'heart', title: 'Tastes Like Dessert', line: 'Hazelnut cream, caramelised praline, chocolate notes.' },
+      ],
+      faq: [
+        { q: 'What does it taste like?', a: 'Like a hazelnut praline tart: silky hazelnut cream, caramelised praline and rich chocolate notes.' },
+        { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
+        { q: 'How many carbs and calories per serve?', a: '22.3 g carbohydrates, 3.5 g protein and about 115 kcal per 30 g serve (made with water).' },
+        { q: 'Is there any sugar in it?', a: 'Zero added sugar. It is sweetened with sucralose, a non-caloric sweetener. Total sugar is 3.7 g per serve, naturally occurring (from the milk powder).' },
+        { q: 'When should I have it?', a: 'For breakfast, to start your day, or after a workout to recharge.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes soy and nuts.' },
+        { q: 'How long does one pouch last?', a: 'The 1 kg pouch has 33 servings of 30 g.' },
+      ],
+      trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      // Light-page data, copied from the printed back label.
+      eyebrow: 'Primal Nutrition · Cream of Rice',
+      flavour: 'Hazelnut Praline Tart',
+      flavourNote: 'Silky hazelnut cream, caramelised praline and rich chocolate notes.',
+      quickStats: [
+        { value: '115', unit: '', label: 'Calories' },
+        { value: '22', unit: 'g', label: 'Carbs' },
+        { value: '0', unit: 'g', label: 'Added sugar' },
+        { value: '33', unit: '', label: 'Servings' },
+      ],
+      pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
+      servingNote: 'Per serving: 1 scoop (30 g)',
+      nutrition: {
+        cols: ['Per 100 g', 'Per serve', '%RDA#'],
+        rows: [
+          ['Energy (kcal)', '384.59', '115.38', '5.77'],
+          ['Protein (g)', '11.75', '3.53', '7.67'],
+          ['Carbohydrates (g)', '74.34', '22.30', '--'],
+          ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
+          ['  Total Sugar (g)', '12.25', '3.68', '--'],
+          ['  Added Sugar (g)', '0', '0', '--'],
+          ['Total Fat (g)', '4.47', '1.34', '2.00'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.64'],
+          ['  PUFA (g)', '0.23', '0.07', '--'],
+          ['  MUFA (g)', '1.56', '0.47', '--'],
+          ['  Trans Fat (g)', '0', '0', '0.00'],
+          ['Cholesterol (mg)', '0', '0', '--'],
+          ['Sodium (mg)', '196.7', '59.01', '2.95'],
+        ],
+        note: 'Serving size 30 g · 33 servings. *%RDA as per ICMR guideline 2020; #%RDA per serving for an average adult per day, FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
+      },
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Cocoa Powder, Sweetener (INS 955), Anticaking Agent (INS 551) & Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in the same facility which processes soy & nuts. Contains naturally occurring sugars. This contains sucralose (non-caloric sweetener).',
+      labBadge: { top: 'Full', sub: 'Nutrition label ↗' },
+      labelLinkText: 'View full nutrition label & ingredients →',
+      ctaLine: '22 g carbs per serve. Zero added sugar. Ready in a minute.',
+      ctaBadge: '0 g added sugar',
+      stackWith: ['hydra-muscle', 'trex-liquid'],
+      reviews: [],
+    },
+  },
 ]
 
 export const productById = (id) => products.find((p) => p.id === id)
@@ -1502,6 +1657,7 @@ export const categories = [
   { id: 'liquid', label: 'Liquids' },
   { id: 'adaptogen', label: 'Adaptogens' },
   { id: 'hydration', label: 'Hydration' },
+  { id: 'fuel', label: 'Fuel' },
 ]
 
 /* Funnel tier reference for portfolio strategy */

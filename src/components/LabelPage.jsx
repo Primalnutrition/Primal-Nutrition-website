@@ -744,6 +744,53 @@ const LABEL_DATA = {
     ],
   },
 
+  'mammoth-cream-of-rice': {
+    productName: 'MAMMOTH Cream of Rice',
+    tagline: 'Instant · Hazelnut Praline Tart',
+    flavour: 'Hazelnut Praline Tart',
+    licenseNo: 'FSSAI Lic. No. 13326998000382',
+    category: 'Instant Powder',
+    servingSize: '1 scoop (30 g)',
+    servingsPerBottle: 33,
+    netVolume: '1 kg',
+    ingredients: [],
+    supplementFacts: {
+      title: 'Nutritional Information',
+      servingSize: '30 g',
+      servingsPerContainer: 33,
+      caloriesPerServing: '115.38 kcal',
+      dvHeader: '%RDA',
+      rows: [
+        { name: 'Protein', amount: '3.53 g', dv: '7.67%', indent: false },
+        { name: 'Carbohydrates', amount: '22.30 g', dv: '--', indent: false },
+        { name: 'Dietary Fibre', amount: '0.56 g', dv: '1.87%', indent: true },
+        { name: 'Total Sugar', amount: '3.68 g', dv: '--', indent: true },
+        { name: 'Added Sugar', amount: '0 g', dv: '--', indent: true },
+        { name: 'Total Fat', amount: '1.34 g', dv: '2.00%', indent: false },
+        { name: 'Saturated Fat', amount: '0.80 g', dv: '3.64%', indent: true },
+        { name: 'PUFA', amount: '0.07 g', dv: '--', indent: true },
+        { name: 'MUFA', amount: '0.47 g', dv: '--', indent: true },
+        { name: 'Trans Fat', amount: '0 g', dv: '0.00%', indent: true },
+        { name: 'Cholesterol', amount: '0 mg', dv: '--', indent: false },
+        { name: 'Sodium', amount: '59.01 mg', dv: '2.95%', indent: false },
+      ],
+      suggestedUse: '1 scoop (30 g) with 150–200 ml hot water or milk.',
+      footnote: 'Values per 30 g serve, approx. %RDA as per ICMR guideline 2020 / FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
+    },
+    otherIngredientsLabel: 'Ingredients',
+    otherIngredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Cocoa Powder, Sweetener (INS 955), Anticaking Agent (INS 551) & Nature Identical Flavouring Substances. Contains naturally occurring sugars. This contains Sucralose. Contains non-caloric sweetener.',
+    trustBadges: [
+      { icon: '🌾', label: 'Gluten Free', sub: 'As on pack' },
+      { icon: '🍬', label: '0 g Added Sugar', sub: 'Per serve' },
+      { icon: '🧪', label: 'No Added Preservatives', sub: 'As on pack' },
+      { icon: '🏭', label: 'US FDA-Registered Facility', sub: 'ISO 22000:2018 certified' },
+    ],
+    warnings: [
+      'Contains milk. Manufactured in the same facility which processes soy & nuts.',
+      'Store in a cool dry place away from sunlight. Re-seal pouch after every use.',
+    ],
+  },
+
 }
 
 const FALLBACK = LABEL_DATA['trex-liquid']
@@ -754,14 +801,14 @@ function SupplementFacts({ facts }) {
   return (
     <div className="border-2 border-bone/80 text-bone font-mono text-xs leading-tight">
       <div className="bg-bone/5 px-3 pt-3 pb-1 border-b-[8px] border-bone/80">
-        <div className="text-2xl font-black tracking-tight leading-none">Supplement Facts</div>
+        <div className="text-2xl font-black tracking-tight leading-none">{facts.title || 'Supplement Facts'}</div>
         <div className="text-[10px] mt-1 opacity-70">Serving Size: {facts.servingSize}</div>
         <div className="text-[10px] opacity-70">Servings Per Container: {facts.servingsPerContainer}</div>
       </div>
 
       <div className="px-3 py-1 border-b border-bone/30 flex items-center justify-between">
         <span className="text-[10px] opacity-60">Amount Per Serving</span>
-        <span className="text-[10px] opacity-60">% Daily Value</span>
+        <span className="text-[10px] opacity-60">{facts.dvHeader || '% Daily Value'}</span>
       </div>
 
       <div className="px-3 pt-1 pb-1 border-b-[5px] border-bone/80 flex justify-between">
@@ -788,9 +835,9 @@ function SupplementFacts({ facts }) {
       )}
 
       <div className="px-3 pt-2 pb-3 text-[9px] opacity-55 leading-relaxed border-t border-bone/20">
-        * Percent Daily Values are based on a 2,000 calorie diet.
+        {facts.footnote || (<>* Percent Daily Values are based on a 2,000 calorie diet.
         <br />
-        † Daily Value not established.
+        † Daily Value not established.</>)}
       </div>
     </div>
   )
@@ -908,11 +955,12 @@ export default function LabelPage({ productId }) {
 
         {/* Other ingredients */}
         <section className="text-xs text-bone/50 leading-relaxed">
-          <span className="font-bold text-bone/70">Other Ingredients: </span>
+          <span className="font-bold text-bone/70">{data.otherIngredientsLabel || 'Other Ingredients'}: </span>
           {otherIngredients}
         </section>
 
         {/* Ingredient deep dive */}
+        {ingredients.length > 0 && (
         <section>
           <div className="flex items-center gap-3 mb-4">
             <div className="h-px flex-1 bg-bone/10" />
@@ -926,15 +974,16 @@ export default function LabelPage({ productId }) {
             ))}
           </div>
         </section>
+        )}
 
         {/* Trust badges */}
         <section className="grid grid-cols-2 gap-3">
-          {[
+          {(data.trustBadges || [
             { icon: '🧪', label: 'Third-Party Lab Tested', sub: 'Every batch' },
             { icon: '🚫', label: 'No Steroids or Stimulants', sub: 'Ayurvedic proprietary medicine' },
             { icon: '🌿', label: '100% Ayurvedic', sub: 'Mfg. Lic. AL946M' },
             { icon: '🇮🇳', label: 'Made in India', sub: 'GMP facility' },
-          ].map(({ icon, label, sub }) => (
+          ]).map(({ icon, label, sub }) => (
             <div key={label} className="bg-bone/3 border border-bone/8 rounded-xl p-3 text-center">
               <div className="text-xl mb-1">{icon}</div>
               <div className="text-[11px] font-bold text-bone/80 leading-tight">{label}</div>
