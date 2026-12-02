@@ -338,9 +338,15 @@ export default function LightProductDetail({ productId }) {
               <div className="mt-4 grid grid-cols-3 gap-2" aria-label="Certifications">
                 {pdp.trustBadges.map((b) => (
                   <div key={b.title} className="rounded-2xl bg-white border px-2.5 py-3 text-center" style={{ borderColor: C.line }}>
-                    <span className="mx-auto w-10 h-10 rounded-full flex items-center justify-center bg-[#141414] text-white">
-                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TRUST_ICONS[b.icon]}</svg>
-                    </span>
+                    {b.logo ? (
+                      <span className="mx-auto h-10 flex items-center justify-center">
+                        <Picture src={b.logo} alt={`${b.title} logo`} className="max-h-10 max-w-[84px] w-auto object-contain" />
+                      </span>
+                    ) : (
+                      <span className="mx-auto w-10 h-10 rounded-full flex items-center justify-center bg-[#141414] text-white">
+                        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TRUST_ICONS[b.icon]}</svg>
+                      </span>
+                    )}
                     <div className="font-brand font-bold text-[12.5px] leading-tight mt-2">{b.title}</div>
                     <div className="text-[10.5px] leading-tight mt-1" style={{ color: C.muted }}>{b.sub}</div>
                   </div>

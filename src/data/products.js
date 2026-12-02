@@ -1674,12 +1674,11 @@ const allProducts = [
         { q: 'How long does one pouch last?', a: 'The 1 kg pouch has 33 servings of 30 g.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
-      // Only what the printed pack states. No FDA/ISO logos: FDA does not approve
-      // foods and does not allow its logo to imply endorsement; ISO does not
-      // allow its logo to be used for certification claims.
+      // Wording matches the printed pack. The FDA mark sits beside the
+      // "registered facility" wording only: never "FDA approved".
       trustBadges: [
-        { icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
-        { icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { logo: '/brand/certs/fssai.jpg', icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { logo: '/brand/certs/fda.jpg', icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
         { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
       ],
       // Light-page data, copied from the printed back label.
@@ -1811,12 +1810,11 @@ const allProducts = [
         { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes milk, soy and nuts.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
-      // Only what the printed pack states. No FDA/ISO logos: FDA does not approve
-      // foods and does not allow its logo to imply endorsement; ISO does not
-      // allow its logo to be used for certification claims.
+      // Wording matches the printed pack. The FDA mark sits beside the
+      // "registered facility" wording only: never "FDA approved".
       trustBadges: [
-        { icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
-        { icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { logo: '/brand/certs/fssai.jpg', icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { logo: '/brand/certs/fda.jpg', icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
         { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
       ],
       eyebrow: 'Primal Nutrition · Cream of Rice',
