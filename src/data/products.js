@@ -16,7 +16,7 @@ const sharedReviewSeed = [
   { name: 'Aakash V.', city: 'Gurgaon', age: 45, rating: 5 },
 ]
 
-export const products = [
+const allProducts = [
   /* ============================================================
      HERO · T-Rex Liquid
   ============================================================ */
@@ -1499,12 +1499,12 @@ export const products = [
     id: 'mammoth-cream-of-rice',
     // Renders with LightProductDetail (cream/white page) instead of the dark PDP.
     theme: 'light',
-    image: '/products/mammoth/11-front-master.jpg',
+    image: '/products/mammoth/12-front-gradient.jpg',
     gallery: [
-      '/products/mammoth/11-front-master.jpg',
       '/products/mammoth/12-front-gradient.jpg',
       '/products/mammoth/13-counter.jpg',
       '/products/mammoth/14-pouring.jpg',
+      '/products/mammoth/21-breakdown.jpg',
       '/products/mammoth/15-premium-hero.jpg',
       '/products/mammoth/16-floating.jpg',
       '/products/mammoth/17-how-to-prepare.jpg',
@@ -1522,8 +1522,12 @@ export const products = [
     bottleType: 'pouch',
     badge: 'New',
     description: 'Instant cream of rice in hazelnut praline tart flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
+    // Pack-of-2 / pack-of-3 prices are proposed deal prices (pending sign-off).
+    // `units` = pouches in the pack, used for the per-pouch price on the page.
     variants: [
-      { id: 'mammoth-1kg', label: '1 kg pouch', sub: '33 servings · hazelnut praline tart', price: 1599, compareAt: 1800, save: 'Save ₹201' },
+      { id: 'mammoth-1kg', label: '1 kg pouch', sub: '33 servings · hazelnut praline tart', price: 1599, compareAt: 1800, save: 'Save ₹201', units: 1 },
+      { id: 'mammoth-2pk', label: 'Pack of 2', sub: '2 kg · 66 servings', price: 2999, compareAt: 3600, save: 'Save ₹601', units: 2 },
+      { id: 'mammoth-3pk', label: 'Pack of 3', sub: '3 kg · 99 servings', price: 4299, compareAt: 5400, save: 'Save ₹1,101', units: 3, popular: true },
     ],
     mckinsey: {
       who: 'Breakfast and training days',
@@ -1566,13 +1570,47 @@ export const products = [
         withWhat: 'Rest 1 minute, stir again and enjoy.',
         cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
       },
-      lifestyle: {
+      recipes: {
         eyebrow: 'Hazelnut praline tart',
-        title: ['Tastes like dessert.', 'Fuels like breakfast.'],
+        title: ['One scoop.', 'Five ways to love it.'],
+        sub: 'Hot, frozen, blended or loaded with toppings. Same 30 g scoop, your way.',
+        note: 'Serving ideas. Extra ingredients and toppings change the nutrition values shown on the label.',
         items: [
-          { src: '/products/mammoth/13-counter.jpg', alt: 'MAMMOTH pouch on a kitchen counter with a bowl of cream of rice, hazelnuts and praline tart', caption: 'Hazelnut praline tart' },
-          { src: '/products/mammoth/15-premium-hero.jpg', alt: 'MAMMOTH Cream of Rice pouch with a slice of hazelnut praline tart', caption: '1 kg · 33 servings' },
-          { src: '/products/mammoth/16-floating.jpg', alt: 'MAMMOTH pouch surrounded by hazelnuts, chocolate and praline', caption: 'Zero added sugar' },
+          {
+            n: '01', tag: 'The classic', name: 'The hot bowl', time: '1 min',
+            image: '/products/mammoth/13-counter.jpg', alt: 'A bowl of MAMMOTH Cream of Rice with chocolate-hazelnut drizzle',
+            blurb: 'How it was made to be eaten: warm, smooth and ready in a minute.',
+            ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Chopped hazelnuts, if you like'],
+            steps: ['Add the scoop to a bowl.', 'Pour in the hot water or milk and stir well.', 'Rest 1 minute, stir again and enjoy.'],
+          },
+          {
+            n: '02', tag: 'The dessert', name: 'Frozen hazelnut dessert', time: '30 min',
+            image: '/products/mammoth/recipes/frozen-dessert.jpg', alt: 'Frozen hazelnut praline dessert made with MAMMOTH Cream of Rice',
+            blurb: 'Make it thicker, chill it, and it eats like a hazelnut custard.',
+            ingredients: ['1 scoop (30 g) MAMMOTH', 'A little less milk than usual (about 100 ml)', 'Crushed hazelnuts to finish'],
+            steps: ['Stir the scoop into the milk until thick and smooth.', 'Let it cool, then freeze for about 30 minutes.', 'Stir, scoop and top with crushed hazelnuts.'],
+          },
+          {
+            n: '03', tag: 'The blend', name: 'Praline smoothie', time: '2 min',
+            image: '/products/mammoth/recipes/smoothie.jpg', alt: 'A MAMMOTH Cream of Rice hazelnut praline smoothie',
+            blurb: 'Cold, creamy and quick when you are out of the door.',
+            ingredients: ['1 scoop (30 g) MAMMOTH', '1 banana', '200 ml cold milk', 'A few ice cubes'],
+            steps: ['Add everything to a blender.', 'Blend until completely smooth.', 'Pour and drink straight away.'],
+          },
+          {
+            n: '04', tag: 'The fresh one', name: 'Fruit bowl', time: '2 min',
+            image: '/products/mammoth/recipes/fruit-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl topped with strawberries and banana',
+            blurb: 'Hazelnut praline and fresh fruit is a combination that just works.',
+            ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Strawberries, banana or blueberries'],
+            steps: ['Make the classic hot bowl.', 'Slice the fruit on top.', 'Add a few chopped hazelnuts for crunch.'],
+          },
+          {
+            n: '05', tag: 'The loaded one', name: 'Granola, nuts & peanut butter bowl', time: '2 min',
+            image: '/products/mammoth/recipes/granola-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl with granola, nuts and peanut butter',
+            blurb: 'A bowl with crunch, for the mornings you want it to be a proper meal.',
+            ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Granola and crushed nuts', '1 tsp peanut butter'],
+            steps: ['Make the classic hot bowl.', 'Top with granola and crushed nuts.', 'Finish with a drizzle of peanut butter.'],
+          },
         ],
       },
       whoFor: [
@@ -1614,6 +1652,10 @@ export const products = [
         { value: '33', unit: '', label: 'Servings' },
       ],
       pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
+      flavours: [
+        { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+      ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
         cols: ['Per 100 g', 'Per serve', '%RDA#'],
@@ -1644,9 +1686,138 @@ export const products = [
       reviews: [],
     },
   },
+
+  /* ============================================================
+     FUEL LAYER · MAMMOTH Cream of Rice · Strawberry Cheesecake
+     COMING SOON. Copy is from the print file
+     (Primal_Mammoth_Strawberry_Cheesecake_Pouch_1kg_FINAL_Print.pdf).
+     Not listed in the shop and cannot be added to the cart.
+     The price below is never shown while comingSoon is set.
+  ============================================================ */
+  {
+    id: 'mammoth-strawberry-cheesecake',
+    theme: 'light',
+    comingSoon: true,
+    unlisted: true,
+    image: '/products/mammoth/strawberry-cheesecake-front.jpg',
+    gallery: ['/products/mammoth/strawberry-cheesecake-front.jpg'],
+    name: 'MAMMOTH',
+    subtitle: 'Cream of Rice · Strawberry Cheesecake',
+    tagline: '22 g fast carbs · 0 g added sugar',
+    category: 'fuel',
+    categoryLabel: 'Fuel',
+    tier: 'PERFORMANCE',
+    accent: 'from-amber-light to-rust',
+    bottleType: 'pouch',
+    badge: 'Coming soon',
+    description: 'Instant cream of rice in strawberry cheesecake flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
+    variants: [
+      { id: 'mammoth-sc-1kg', label: '1 kg pouch', sub: '33 servings · strawberry cheesecake', price: 1599, units: 1 },
+    ],
+    mckinsey: {
+      who: 'Breakfast and training days',
+      pain: 'Quick, easy-to-digest carbs before or after training',
+      proof: '22 g carbohydrates per serve, 0 g added sugar',
+      protocol: '1 scoop (30 g) in hot water or milk',
+      partner: 'Hydra Muscle',
+    },
+    pdp: {
+      heroClaim: 'The taste of a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers, with zero added sugar. Pre-cooked, finely milled rice that turns into a creamy bowl in minutes.',
+      metrics: [
+        { label: 'Carbs per serve', value: '22 g' },
+        { label: 'Added sugar', value: '0 g' },
+        { label: 'Servings', value: '33' },
+        { label: 'Ready in', value: '60 sec' },
+        { label: 'Gluten', value: 'Free' },
+      ],
+      mechanism: {
+        eyebrow: 'Clean carbs. Real fuel.',
+        title: 'Why MAMMOTH works',
+        steps: [],
+      },
+      protocol: {
+        early: true,
+        eyebrow: 'How to prepare',
+        title: 'One scoop. One minute.',
+        labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
+        when: '1 scoop (30 g) into a bowl.',
+        how: 'Add 150–200 ml hot water or milk and stir well.',
+        withWhat: 'Rest 1 minute, stir again and enjoy.',
+        cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
+      },
+      whoFor: [
+        'Breakfast before an early session',
+        'A recharge after your workout',
+        'Anyone who wants easy-to-digest carbs with no added sugar',
+      ],
+      whoNotFor: [
+        'Milk allergy (contains milk)',
+        'Anyone who avoids sucralose',
+      ],
+      benefitsHeading: 'What MAMMOTH does for you.',
+      benefits: [
+        { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
+        { icon: 'bolt', title: 'Ready Energy', line: '22 g carbohydrates per serve.' },
+        { icon: 'dumbbell', title: 'Refill & Recover', line: 'Designed for post-workout nutritional replenishment.' },
+        { icon: 'shield', title: 'Zero Added Sugar', line: '0 g added sugar per serve.' },
+        { icon: 'pot', title: 'Ready in 60 Seconds', line: 'Hot water or milk, stir, done.' },
+        { icon: 'heart', title: 'Tastes Like Dessert', line: 'Juicy strawberries, smooth vanilla cream, soft golden layers.' },
+      ],
+      faq: [
+        { q: 'When is Strawberry Cheesecake available?', a: 'It is coming soon. Hazelnut Praline Tart is available now.' },
+        { q: 'What does it taste like?', a: 'Like a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers.' },
+        { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes milk, soy and nuts.' },
+      ],
+      trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      eyebrow: 'Primal Nutrition · Cream of Rice',
+      flavour: 'Strawberry Cheesecake',
+      flavourNote: 'Juicy strawberries, smooth vanilla cream and soft, golden layers.',
+      quickStats: [
+        { value: '115', unit: '', label: 'Calories' },
+        { value: '22', unit: 'g', label: 'Carbs' },
+        { value: '0', unit: 'g', label: 'Added sugar' },
+        { value: '33', unit: '', label: 'Servings' },
+      ],
+      pills: ['Gluten free', '0 g added sugar'],
+      flavours: [
+        { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+      ],
+      servingNote: 'Per serving: 1 scoop (30 g)',
+      nutrition: {
+        cols: ['Per 100 g', 'Per serve', '%RDA'],
+        rows: [
+          ['Energy (kcal)', '384.59', '115.38', '5.77'],
+          ['Protein (g)', '11.75', '3.53', '6.53'],
+          ['Carbohydrates (g)', '74.34', '22.30', '--'],
+          ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
+          ['  Total Sugar (g)', '12.25', '3.68', '--'],
+          ['  Added Sugar (g)', '0', '0', '--'],
+          ['Total Fat (g)', '4.47', '1.34', '2.00'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.65'],
+          ['  PUFA (g)', '0.23', '0.07', '--'],
+          ['  MUFA (g)', '1.56', '0.47', '--'],
+          ['  Trans Fat (g)', '0', '0', '--'],
+          ['Cholesterol (mg)', '0', '0', '--'],
+          ['Sodium (mg)', '196.7', '59.01', '2.95'],
+        ],
+        note: 'Serving size 30 g · 33 servings. %RDA values as printed on the pack. -- RDA not established.',
+      },
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Cocoa Solids, Sweetener (INS 955), Anticaking Agent (INS 551), Digestive Enzyme (Alpha Amylase), Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in a facility which processes milk, soy and nut. Contains added flavour (nature identical flavouring substances: strawberry). This contains sucralose (artificial sweetener).',
+      ctaLine: 'Strawberry Cheesecake is coming soon.',
+      stackWith: ['hydra-muscle', 'trex-liquid'],
+      reviews: [],
+    },
+  },
 ]
 
-export const productById = (id) => products.find((p) => p.id === id)
+// Storefront lists (shop, home range) skip `unlisted` products. They stay
+// reachable by id, e.g. the coming-soon flavour linked from the MAMMOTH page.
+export const products = allProducts.filter((p) => !p.unlisted)
+
+export const productById = (id) => allProducts.find((p) => p.id === id)
 export const variantById = (productId, variantId) => {
   const p = productById(productId)
   return p?.variants.find((v) => v.id === variantId)

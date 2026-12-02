@@ -5,7 +5,7 @@
 -- matching row here or "Add to cart" cannot complete an order.
 -- Safe to re-run: existing rows are left untouched.
 --
--- Before running: confirm price / compare_at below, and set stock_qty to the
+-- Before running: confirm price / compare_at below (incl. the pack-of-2 and pack-of-3 deals), and set stock_qty to the
 -- real units on hand (the column default of 999 is a placeholder).
 -- =============================================================================
 
@@ -14,12 +14,12 @@ VALUES (
   'mammoth-cream-of-rice', 'mammoth-cream-of-rice',
   'MAMMOTH', 'Cream of Rice · Hazelnut Praline Tart',
   '22 g fast carbs · 0 g added sugar',
-  '/products/mammoth/11-front-master.jpg',
+  '/products/mammoth/12-front-gradient.jpg',
   ARRAY[
-    '/products/mammoth/11-front-master.jpg',
     '/products/mammoth/12-front-gradient.jpg',
     '/products/mammoth/13-counter.jpg',
     '/products/mammoth/14-pouring.jpg',
+    '/products/mammoth/21-breakdown.jpg',
     '/products/mammoth/15-premium-hero.jpg',
     '/products/mammoth/16-floating.jpg',
     '/products/mammoth/17-how-to-prepare.jpg',
@@ -36,9 +36,9 @@ VALUES (
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO variants (id, product_id, label, sub, price, compare_at, save_label)
-VALUES (
-  'mammoth-1kg', 'mammoth-cream-of-rice',
-  '1 kg pouch', '33 servings · hazelnut praline tart',
-  1599, 1800, 'Save ₹201'
-)
+VALUES
+  ('mammoth-1kg', 'mammoth-cream-of-rice', '1 kg pouch', '33 servings · hazelnut praline tart', 1599, 1800, 'Save ₹201'),
+  -- Bundle deal prices are proposed, confirm before running.
+  ('mammoth-2pk', 'mammoth-cream-of-rice', 'Pack of 2',  '2 kg · 66 servings', 2999, 3600, 'Save ₹601'),
+  ('mammoth-3pk', 'mammoth-cream-of-rice', 'Pack of 3',  '3 kg · 99 servings', 4299, 5400, 'Save ₹1,101')
 ON CONFLICT (id) DO NOTHING;
