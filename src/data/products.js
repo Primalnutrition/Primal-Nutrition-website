@@ -1674,6 +1674,14 @@ const allProducts = [
         { q: 'How long does one pouch last?', a: 'The 1 kg pouch has 33 servings of 30 g.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      // Only what the printed pack states. No FDA/ISO logos: FDA does not approve
+      // foods and does not allow its logo to imply endorsement; ISO does not
+      // allow its logo to be used for certification claims.
+      trustBadges: [
+        { icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
+      ],
       // Light-page data, copied from the printed back label.
       eyebrow: 'Primal Nutrition · Cream of Rice',
       flavour: 'Hazelnut Praline Tart',
@@ -1687,7 +1695,7 @@ const allProducts = [
       pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
@@ -1732,8 +1740,8 @@ const allProducts = [
     theme: 'light',
     comingSoon: true,
     unlisted: true,
-    image: '/products/mammoth/strawberry-cheesecake-front.jpg',
-    gallery: ['/products/mammoth/strawberry-cheesecake-front.jpg'],
+    image: '/products/mammoth/strawberry-cheesecake-render.jpg',
+    gallery: ['/products/mammoth/strawberry-cheesecake-render.jpg'],
     name: 'MAMMOTH',
     subtitle: 'Cream of Rice · Strawberry Cheesecake',
     tagline: '22 g fast carbs · 0 g added sugar',
@@ -1803,6 +1811,14 @@ const allProducts = [
         { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes milk, soy and nuts.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      // Only what the printed pack states. No FDA/ISO logos: FDA does not approve
+      // foods and does not allow its logo to imply endorsement; ISO does not
+      // allow its logo to be used for certification claims.
+      trustBadges: [
+        { icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
+      ],
       eyebrow: 'Primal Nutrition · Cream of Rice',
       flavour: 'Strawberry Cheesecake',
       flavourNote: 'Juicy strawberries, smooth vanilla cream and soft, golden layers.',
@@ -1815,7 +1831,7 @@ const allProducts = [
       pills: ['Gluten free', '0 g added sugar'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {

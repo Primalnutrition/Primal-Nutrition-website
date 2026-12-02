@@ -26,6 +26,12 @@ const C = {
   coral: '#EC7747',     // pouch bottom colour
 }
 
+const TRUST_ICONS = {
+  fssai: <><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
+  factory: <><path d="M3 21V10l5 3V10l5 3V7l8 4v10H3Z" /><path d="M7 17h2M12 17h2M17 17h1" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" /></>,
+}
+
 const PREPAID_SAVING = 200 // mirrors the site-wide prepaid discount shown on every PDP
 
 export default function LightProductDetail({ productId }) {
@@ -328,7 +334,21 @@ export default function LightProductDetail({ productId }) {
               </div>
             )}
 
-            {pdp.trustLine && <p className="text-[12px] mt-4" style={{ color: C.muted }}>{pdp.trustLine}</p>}
+            {pdp.trustBadges?.length > 0 ? (
+              <div className="mt-4 grid grid-cols-3 gap-2" aria-label="Certifications">
+                {pdp.trustBadges.map((b) => (
+                  <div key={b.title} className="rounded-2xl bg-white border px-2.5 py-3 text-center" style={{ borderColor: C.line }}>
+                    <span className="mx-auto w-10 h-10 rounded-full flex items-center justify-center bg-[#141414] text-white">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{TRUST_ICONS[b.icon]}</svg>
+                    </span>
+                    <div className="font-brand font-bold text-[12.5px] leading-tight mt-2">{b.title}</div>
+                    <div className="text-[10.5px] leading-tight mt-1" style={{ color: C.muted }}>{b.sub}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              pdp.trustLine && <p className="text-[12px] mt-4" style={{ color: C.muted }}>{pdp.trustLine}</p>
+            )}
           </div>
         </div>
       </section>
