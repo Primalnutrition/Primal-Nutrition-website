@@ -6,6 +6,20 @@ import { usePage } from '../context/RouterContext.jsx'
    crop (1920×820, product on the right, open sky left) and a mobile crop
    (~1030×1526, product low, open sky on top), each as avif/webp/jpg. */
 const SLIDES = [
+  // MAMMOTH banners carry their own text and button in the artwork, so they
+  // render image-only and the whole slide is the link.
+  {
+    base: '/home/hero-mammoth-tart',
+    baked: true,
+    alt: 'MAMMOTH Cream of Rice, Hazelnut Praline Tart: dessert for breakfast. 22 g fast carbs, 0 g added sugar, ready in 60 seconds. Shop now.',
+    to: { page: 'product', id: 'mammoth-cream-of-rice' },
+  },
+  {
+    base: '/home/hero-mammoth-fuel',
+    baked: true,
+    alt: 'MAMMOTH Cream of Rice: tastes like dessert, fuels like a meal. Hazelnut Praline Tart. Shop now.',
+    to: { page: 'product', id: 'mammoth-cream-of-rice' },
+  },
   {
     base: '/home/hero-speed',
     tone: 'dark',                 // white text over a dark wash
@@ -127,6 +141,9 @@ export default function HomeHero() {
           aria-hidden={i !== active}
         >
           <SlideImage base={s.base} eager={i === 0} />
+          {s.baked ? (
+            <button onClick={() => onCta(s.to)} aria-label={s.alt} className="absolute inset-0 w-full h-full cursor-pointer" />
+          ) : (<>
           {/* Wash on the text side only, so the photo stays vivid */}
           <div className={`absolute inset-0 ${
             s.align === 'center'
@@ -158,6 +175,7 @@ export default function HomeHero() {
               ))}
             </div>
           )}
+          </>)}
         </div>
       ))}
 

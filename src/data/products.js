@@ -22,6 +22,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-liquid',
+    shopCategory: 'trex',
     image: '/products/trex-v2-01.png',
     gallery: [
       '/products/trex-v2-01.png',
@@ -247,6 +248,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-ginseng',
+    shopCategory: 'strength',
     image: '/products/ginseng-v2-01.png',
     gallery: [
       '/products/ginseng-v2-01.png',
@@ -433,6 +435,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-cordyceps',
+    shopCategory: 'strength',
     image: '/products/cordyceps-v2-01.png',
     gallery: [
       '/products/cordyceps-v2-01.png',
@@ -618,6 +621,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-tongkat',
+    shopCategory: 'vitality',
     image: '/products/tongkat-v2-01.png',
     gallery: [
       '/products/tongkat-v2-01.png',
@@ -723,6 +727,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-royal-jelly',
+    shopCategory: 'vitality',
     image: '/products/royal-jelly-v2-01.png',
     gallery: [
       '/products/royal-jelly-v2-01.png',
@@ -910,6 +915,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-maca',
+    shopCategory: 'vitality',
     image: '/products/maca-v2-01.png',
     gallery: [
       '/products/maca-v2-01.png',
@@ -1097,6 +1103,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-liver',
+    shopCategory: 'liver',
     image: '/products/liver-v2-01.png',
     gallery: [
       '/products/liver-v2-01.png',
@@ -1301,6 +1308,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'hydra-muscle',
+    shopCategory: 'strength',
     image: '/products/hydra-muscle/1.png',
     gallery: [
       '/products/hydra-muscle/1.png',
@@ -1497,6 +1505,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'mammoth-cream-of-rice',
+    shopCategory: 'cream-of-rice',
     // Renders with LightProductDetail (cream/white page) instead of the dark PDP.
     theme: 'light',
     image: '/products/mammoth/12-front-gradient.jpg',
@@ -1507,8 +1516,8 @@ const allProducts = [
       '/products/mammoth/24-why-it-works.jpg',
       '/products/mammoth/15-premium-hero.jpg',
       '/products/mammoth/16-floating.jpg',
-      '/products/mammoth/17-how-to-prepare.jpg',
-      '/products/mammoth/18-benefits.jpg',
+      '/products/mammoth/gallery-how-to.jpg',
+      '/products/mammoth/gallery-benefits.jpg',
       '/products/mammoth/19-nutrition.jpg',
       '/products/mammoth/20-back.jpg',
     ],
@@ -1560,8 +1569,8 @@ const allProducts = [
       },
       protocol: {
         early: true,
-        image: '/products/mammoth/14-pouring.jpg',
-        imageAlt: 'Pouring MAMMOTH Cream of Rice into a bowl on a kitchen scale',
+        image: '/products/mammoth/aplus/scoop-stir-smile.jpg',
+        imageAlt: 'A hand lifting a spoonful of MAMMOTH Cream of Rice from a bowl',
         eyebrow: 'How to prepare',
         title: 'One scoop. One minute.',
         labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
@@ -1571,6 +1580,8 @@ const allProducts = [
         cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
       },
       recipes: {
+        leadImage: '/products/mammoth/aplus/kitchen-breakfast.jpg',
+        leadImageAlt: 'A woman enjoying a bowl of MAMMOTH Cream of Rice at breakfast',
         eyebrow: 'Hazelnut praline tart',
         title: ['One scoop.', 'Five ways to love it.'],
         sub: 'Hot, frozen, blended or loaded with toppings. Same 30 g scoop, your way.',
@@ -1655,6 +1666,38 @@ const allProducts = [
         'Milk allergy (contains milk)',
         'Anyone who avoids sucralose',
       ],
+      // A+ images placed down the page (4:5 social designs).
+      aplus: {
+        benefits: { src: '/products/mammoth/aplus/callouts.jpg', alt: 'MAMMOTH pouch with callouts: refill and recover, easy to digest, ready in 60 seconds, fast energy' },
+        nutrition: { src: '/products/mammoth/aplus/zero-sugar.jpg', alt: 'Zero added sugar, gluten free: MAMMOTH Cream of Rice' },
+        closing: { src: '/products/mammoth/aplus/real-fuel.jpg', alt: 'A hand holding a bowl of MAMMOTH Cream of Rice: a bowl full of real fuel' },
+      },
+      // Every MAMMOTH value here is on the printed pouch; oats values are general
+      // facts about plain oats. No health-outcome claims.
+      comparison: {
+        eyebrow: 'Why switch',
+        title: 'MAMMOTH vs regular oats',
+        cols: ['MAMMOTH Cream of Rice', 'Regular oats'],
+        packImage: '/products/mammoth/12-front-gradient.jpg',
+        rows: [
+          ['Ready in', 'clock', '60 seconds, just add hot water or milk', 'Usually needs cooking'],
+          ['Texture', 'stir', 'Smooth and creamy, like a pudding', 'Chewy and flaky'],
+          ['Taste', 'dessert', 'Hazelnut praline tart', 'Plain unless you flavour it'],
+          ['Before training', 'dumbbell', 'Low in fibre (0.6 g per serve), so it sits light', 'High in fibre, which can feel heavy just before a session'],
+          ['Carbs', 'bolt', '22 g fast-digesting carbs per serve', 'Slower-digesting carbs'],
+          ['Added sugar', 'sugar', '0 g', 'Plain oats 0 g; flavoured packs often add sugar'],
+          ['Gluten', 'grain', 'Gluten free', 'Often processed with wheat unless certified'],
+          ['A full bowl', 'bowl', 'Easy to finish', 'A thick bowl can be hard to get through'],
+        ],
+        note: 'Comparison with plain rolled oats. MAMMOTH values per 30 g serve, from the pack.',
+      },
+      teaser: {
+        id: 'mammoth-strawberry-cheesecake',
+        image: '/products/mammoth/strawberry-cheesecake-render.jpg',
+        eyebrow: 'New flavour',
+        title: 'Strawberry Cheesecake',
+        line: 'Juicy strawberries, smooth vanilla cream and soft, golden layers. Coming soon.',
+      },
       benefitsHeading: 'What MAMMOTH does for you.',
       benefits: [
         { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
@@ -1877,6 +1920,20 @@ export const categories = [
   { id: 'hydration', label: 'Hydration' },
   { id: 'fuel', label: 'Fuel' },
 ]
+
+/* Shop menu + shop page filters. `soon` categories have no products yet and
+   show a coming-soon card. Order here is the order in the Shop menu. */
+export const shopCategories = [
+  { id: 'all', label: 'All products' },
+  { id: 'trex', label: 'T-REX', sub: 'Shilajit 7-in-1 liquid' },
+  { id: 'cream-of-rice', label: 'Cream of Rice', sub: 'MAMMOTH fast carbs' },
+  { id: 'strength', label: 'Strength & Performance', sub: 'Train harder, recover' },
+  { id: 'vitality', label: 'Vitality & Sex Drive', sub: 'Drive, stamina, energy' },
+  { id: 'liver', label: 'Liver Health & Detox', sub: 'Liver support' },
+  { id: 'protein', label: 'Protein', sub: 'Coming soon', soon: true },
+  { id: 'peptide', label: 'Muscle Peptide', sub: 'Coming soon', soon: true },
+]
+export const productsInShopCategory = (id) => (id === 'all' ? products : products.filter((p) => p.shopCategory === id))
 
 /* Funnel tier reference for portfolio strategy */
 export const tiers = {

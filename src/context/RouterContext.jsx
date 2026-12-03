@@ -11,6 +11,7 @@ function readRoute() {
   const segments = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean)
   const [head, sub] = segments
   if (head === 'product' && sub) return { page: 'product', productId: sub }
+  if (head === 'shop') return { page: 'shop', category: sub || 'all' }
   if (head === 'label') return { page: 'label', productId: sub || 'trex-liquid' }
   if (head === 'product-info') return { page: 'product-info', productId: sub || null }
   if (PAGES.has(head)) return { page: head }
@@ -32,6 +33,7 @@ function readRoute() {
 function buildHash(route) {
   if (route.page === 'product' && route.productId) return `#/product/${route.productId}`
   if ((route.page === 'label' || route.page === 'product-info') && route.productId) return `#/${route.page}/${route.productId}`
+  if (route.page === 'shop' && route.category && route.category !== 'all') return `#/shop/${route.category}`
   if (route.page === 'home') return ''
   if (PAGES.has(route.page)) return `#/${route.page}`
   return ''
@@ -100,6 +102,8 @@ export function RouterProvider({ children }) {
       route = { page: 'product', productId: params.id }
     } else if ((next === 'label' || next === 'product-info') && params.id) {
       route = { page: next, productId: params.id }
+    } else if (next === 'shop') {
+      route = { page: 'shop', category: params.cat || 'all' }
     } else if (PAGES.has(next)) {
       route = { page: next }
     } else {
