@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { categories, products } from '../data/products.js'
+import { shopCategories, products, productsInShopCategory } from '../data/products.js'
+import { usePage } from '../context/RouterContext.jsx'
 import ProductCard from './ProductCard.jsx'
 import Picture from './Picture.jsx'
 import Footer from './Footer.jsx'
 
 export default function ShopPage() {
-  const [active, setActive] = useState('all')
+  const { category, navigate } = usePage()
+  const active = shopCategories.some((c) => c.id === category) ? category : 'all'
+  const activeCat = shopCategories.find((c) => c.id === active)
+  const setActive = (id) => navigate('shop', { cat: id }, { scroll: false })
   const gridRef = useRef(null)
 
-  const filtered = useMemo(
-    () => (active === 'all' ? products : products.filter((p) => p.category === active)),
-    [active]
-  )
+  const filtered = useMemo(() => productsInShopCategory(active), [active])
 
   // The page-level IntersectionObserver in App.jsx runs before this lazy
   // component mounts, so it never observes our grid. Without `data-revealed`,
@@ -40,19 +41,19 @@ export default function ShopPage() {
         <div className="container-x relative">
           <div className="eyebrow mb-5">
             <span className="inline-block w-2 h-2 rounded-full bg-amber mr-3 align-middle animate-shimmer" />
-            The Range · 8 Products
+            The Range · {products.length} Products
           </div>
           <h1 className="font-display text-5xl lg:text-7xl font-black tracking-tightest leading-[0.95] mb-5">
             Shop the<br />
             <span className="italic font-medium text-shimmer">complete stack.</span>
           </h1>
           <p className="text-lg text-bone/70 max-w-2xl leading-relaxed">
-            Our T-REX liquid, six rare-herb capsules and a creatine hydration mix. Pick what you need.
+            T-REX liquid, MAMMOTH Cream of Rice, rare-herb capsules and a creatine hydration mix. Shop by goal.
           </p>
 
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap gap-x-10 gap-y-4 text-sm text-bone/65">
             <Stat label="Products" value={products.length} />
-            <Stat label="Categories" value={categories.length - 1} />
+            <Stat label="Categories" value={shopCategories.length - 1} />
             <Stat label="Lab tested" value="Every batch" />
             <Stat label="Shipping" value="Free pan-India" />
           </div>
@@ -64,9 +65,9 @@ export default function ShopPage() {
         <div className="container-x">
           {/* Filter chips */}
           <div className="flex flex-wrap gap-2 mb-10 sticky top-16 lg:top-20 bg-ink/85 backdrop-blur-xl py-3 -mx-4 px-4 z-20 border-b border-bone/5">
-            {categories.map((c) => {
+            {shopCategories.map((c) => {
               const isActive = c.id === active
-              const count = c.id === 'all' ? products.length : products.filter((p) => p.category === c.id).length
+              const count = productsInShopCategory(c.id).length
               return (
                 <button
                   key={c.id}
@@ -83,7 +84,7 @@ export default function ShopPage() {
                       isActive ? 'bg-ink/15 text-ink' : 'bg-bone/10 text-bone/55'
                     }`}
                   >
-                    {count}
+                    {c.soon ? 'Soon' : count}
                   </span>
                 </button>
               )
@@ -98,7 +99,12 @@ export default function ShopPage() {
           </div>
 
           {filtered.length === 0 && (
-            <div className="text-center py-20 text-bone/40">No products in this category yet.</div>
+            <div className="text-center py-20 rounded-3xl border border-bone/10 bg-ink-800/40">
+              <div className="eyebrow mb-3">Coming soon</div>
+              <div className="font-display text-3xl lg:text-4xl font-bold">{activeCat?.label}</div>
+              <p className="text-bone/60 mt-3 max-w-md mx-auto">We're working on it. Follow us on Instagram to hear first when it launches.</p>
+              <button onClick={() => setActive('all')} className="btn-primary mt-7 !py-3 !px-6 text-sm">Shop all products</button>
+            </div>
           )}
         </div>
       </section>

@@ -22,6 +22,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-liquid',
+    shopCategory: 'trex',
     image: '/products/trex-v2-01.png',
     gallery: [
       '/products/trex-v2-01.png',
@@ -247,6 +248,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-ginseng',
+    shopCategory: 'strength',
     image: '/products/ginseng-v2-01.png',
     gallery: [
       '/products/ginseng-v2-01.png',
@@ -433,6 +435,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-cordyceps',
+    shopCategory: 'strength',
     image: '/products/cordyceps-v2-01.png',
     gallery: [
       '/products/cordyceps-v2-01.png',
@@ -618,6 +621,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-tongkat',
+    shopCategory: 'vitality',
     image: '/products/tongkat-v2-01.png',
     gallery: [
       '/products/tongkat-v2-01.png',
@@ -723,6 +727,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-royal-jelly',
+    shopCategory: 'vitality',
     image: '/products/royal-jelly-v2-01.png',
     gallery: [
       '/products/royal-jelly-v2-01.png',
@@ -910,6 +915,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-maca',
+    shopCategory: 'vitality',
     image: '/products/maca-v2-01.png',
     gallery: [
       '/products/maca-v2-01.png',
@@ -1097,6 +1103,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'trex-liver',
+    shopCategory: 'liver',
     image: '/products/liver-v2-01.png',
     gallery: [
       '/products/liver-v2-01.png',
@@ -1301,6 +1308,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'hydra-muscle',
+    shopCategory: 'strength',
     image: '/products/hydra-muscle/1.png',
     gallery: [
       '/products/hydra-muscle/1.png',
@@ -1497,6 +1505,7 @@ const allProducts = [
   ============================================================ */
   {
     id: 'mammoth-cream-of-rice',
+    shopCategory: 'cream-of-rice',
     // Renders with LightProductDetail (cream/white page) instead of the dark PDP.
     theme: 'light',
     image: '/products/mammoth/12-front-gradient.jpg',
@@ -1911,6 +1920,20 @@ export const categories = [
   { id: 'hydration', label: 'Hydration' },
   { id: 'fuel', label: 'Fuel' },
 ]
+
+/* Shop menu + shop page filters. `soon` categories have no products yet and
+   show a coming-soon card. Order here is the order in the Shop menu. */
+export const shopCategories = [
+  { id: 'all', label: 'All products' },
+  { id: 'trex', label: 'T-REX', sub: 'Shilajit 7-in-1 liquid' },
+  { id: 'cream-of-rice', label: 'Cream of Rice', sub: 'MAMMOTH fast carbs' },
+  { id: 'strength', label: 'Strength & Performance', sub: 'Train harder, recover' },
+  { id: 'vitality', label: 'Vitality & Sex Drive', sub: 'Drive, stamina, energy' },
+  { id: 'liver', label: 'Liver Health & Detox', sub: 'Liver support' },
+  { id: 'protein', label: 'Protein', sub: 'Coming soon', soon: true },
+  { id: 'peptide', label: 'Muscle Peptide', sub: 'Coming soon', soon: true },
+]
+export const productsInShopCategory = (id) => (id === 'all' ? products : products.filter((p) => p.shopCategory === id))
 
 /* Funnel tier reference for portfolio strategy */
 export const tiers = {
