@@ -599,6 +599,8 @@ const RECIPE_ICONS = {
   bolt: <path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z" />,
   dumbbell: <path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" />,
   dessert: <><path d="M6 11a6 6 0 0 1 12 0" /><path d="M5 11h14l-2.5 9h-9L5 11Z" /><path d="M12 5V3" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  sugar: <><path d="M4 9l8-4 8 4-8 4-8-4Z" /><path d="M4 9v6l8 4 8-4V9" /><path d="M12 13v6" /></>,
 }
 
 function RIcon({ name, className }) {
@@ -810,6 +812,24 @@ function UseTile({ u }) {
   )
 }
 
+// Generic, unbranded oats pouch drawn in SVG: a comparison with "regular oats"
+// as a category, never a specific competitor's pack.
+function OatsPack() {
+  return (
+    <svg viewBox="0 0 80 100" className="h-[84px] sm:h-[104px] w-auto" aria-hidden="true">
+      <path d="M12 8h56l2 6-2 4v70a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6V18l-2-4 2-6Z" fill="#D9CBB5" stroke="#B7A486" strokeWidth="1.5" />
+      <path d="M12 14h56" stroke="#B7A486" strokeWidth="1.5" />
+      <rect x="20" y="30" width="40" height="7" rx="2" fill="#B7A486" opacity="0.7" />
+      <rect x="24" y="42" width="32" height="4" rx="2" fill="#B7A486" opacity="0.5" />
+      <ellipse cx="40" cy="70" rx="16" ry="9" fill="#EFE5D2" stroke="#B7A486" strokeWidth="1.2" />
+      <g fill="#C8B48F">
+        <ellipse cx="34" cy="68" rx="3" ry="1.8" /><ellipse cx="41" cy="66" rx="3" ry="1.8" transform="rotate(20 41 66)" />
+        <ellipse cx="46" cy="71" rx="3" ry="1.8" transform="rotate(-15 46 71)" /><ellipse cx="38" cy="73" rx="3" ry="1.8" />
+      </g>
+    </svg>
+  )
+}
+
 function Comparison({ data }) {
   return (
     <section className="py-20 bg-white">
@@ -818,14 +838,29 @@ function Comparison({ data }) {
         <div className="mt-10 rounded-[28px] border overflow-hidden" style={{ borderColor: C.line }}>
           <div className="grid grid-cols-[1fr_1.3fr_1.3fr] text-[12px] sm:text-[14px] font-brand font-bold uppercase tracking-wider">
             <div className="px-4 sm:px-6 py-4" style={{ background: C.page }} />
-            <div className="px-4 sm:px-6 py-4 text-white" style={{ background: C.coral }}>{data.cols[0]}</div>
-            <div className="px-4 sm:px-6 py-4" style={{ background: '#EFE9E2', color: C.muted }}>{data.cols[1]}</div>
+            <div className="px-3 sm:px-6 py-4 text-white flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4 text-center sm:text-left" style={{ background: C.coral }}>
+              {data.packImage && (
+                <span className="shrink-0 rounded-xl overflow-hidden bg-white/95 p-1 shadow-sm">
+                  <Picture src={data.packImage} alt="MAMMOTH Cream of Rice pouch" loading="lazy" className="h-[76px] sm:h-[96px] w-auto object-contain" />
+                </span>
+              )}
+              <span>{data.cols[0]}</span>
+            </div>
+            <div className="px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left" style={{ background: '#EFE9E2', color: C.muted }}>
+              <OatsPack />
+              <span>{data.cols[1]}</span>
+            </div>
           </div>
-          {data.rows.map(([label, a, b]) => (
+          {data.rows.map(([label, icon, a, b]) => (
             <div key={label} className="grid grid-cols-[1fr_1.3fr_1.3fr] border-t text-[13px] sm:text-[15px]" style={{ borderColor: C.line }}>
-              <div className="px-4 sm:px-6 py-4 font-brand font-bold" style={{ background: C.page }}>{label}</div>
-              <div className="px-4 sm:px-6 py-4 flex gap-2.5 bg-[#FFF6F0]"><span className="shrink-0 font-bold" style={{ color: '#1F6B3A' }}>✓</span><span>{a}</span></div>
-              <div className="px-4 sm:px-6 py-4 flex gap-2.5" style={{ color: C.muted }}><span className="shrink-0">–</span><span>{b}</span></div>
+              <div className="px-3 sm:px-6 py-4 font-brand font-bold flex items-start gap-2.5" style={{ background: C.page }}>
+                <span className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-[#FDEDE4] text-[#EC7747]">
+                  <RIcon name={icon} className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                </span>
+                <span className="pt-1.5">{label}</span>
+              </div>
+              <div className="px-3 sm:px-6 py-4 flex gap-2.5 bg-[#FFF6F0]"><span className="shrink-0 font-bold pt-0.5" style={{ color: '#1F6B3A' }}>✓</span><span className="pt-0.5">{a}</span></div>
+              <div className="px-3 sm:px-6 py-4 flex gap-2.5" style={{ color: C.muted }}><span className="shrink-0 pt-0.5">–</span><span className="pt-0.5">{b}</span></div>
             </div>
           ))}
         </div>
