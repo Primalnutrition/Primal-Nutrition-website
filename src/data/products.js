@@ -1507,8 +1507,8 @@ const allProducts = [
       '/products/mammoth/24-why-it-works.jpg',
       '/products/mammoth/15-premium-hero.jpg',
       '/products/mammoth/16-floating.jpg',
-      '/products/mammoth/17-how-to-prepare.jpg',
-      '/products/mammoth/18-benefits.jpg',
+      '/products/mammoth/gallery-how-to.jpg',
+      '/products/mammoth/gallery-benefits.jpg',
       '/products/mammoth/19-nutrition.jpg',
       '/products/mammoth/20-back.jpg',
     ],
@@ -1560,8 +1560,8 @@ const allProducts = [
       },
       protocol: {
         early: true,
-        image: '/products/mammoth/14-pouring.jpg',
-        imageAlt: 'Pouring MAMMOTH Cream of Rice into a bowl on a kitchen scale',
+        image: '/products/mammoth/aplus/scoop-stir-smile.jpg',
+        imageAlt: 'A hand lifting a spoonful of MAMMOTH Cream of Rice from a bowl',
         eyebrow: 'How to prepare',
         title: 'One scoop. One minute.',
         labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
@@ -1571,6 +1571,8 @@ const allProducts = [
         cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
       },
       recipes: {
+        leadImage: '/products/mammoth/aplus/kitchen-breakfast.jpg',
+        leadImageAlt: 'A woman enjoying a bowl of MAMMOTH Cream of Rice at breakfast',
         eyebrow: 'Hazelnut praline tart',
         title: ['One scoop.', 'Five ways to love it.'],
         sub: 'Hot, frozen, blended or loaded with toppings. Same 30 g scoop, your way.',
@@ -1655,6 +1657,37 @@ const allProducts = [
         'Milk allergy (contains milk)',
         'Anyone who avoids sucralose',
       ],
+      // A+ images placed down the page (4:5 social designs).
+      aplus: {
+        benefits: { src: '/products/mammoth/aplus/callouts.jpg', alt: 'MAMMOTH pouch with callouts: refill and recover, easy to digest, ready in 60 seconds, fast energy' },
+        nutrition: { src: '/products/mammoth/aplus/zero-sugar.jpg', alt: 'Zero added sugar, gluten free: MAMMOTH Cream of Rice' },
+        closing: { src: '/products/mammoth/aplus/real-fuel.jpg', alt: 'A hand holding a bowl of MAMMOTH Cream of Rice: a bowl full of real fuel' },
+      },
+      // Every MAMMOTH value here is on the printed pouch; oats values are general
+      // facts about plain oats. No health-outcome claims.
+      comparison: {
+        eyebrow: 'Why switch',
+        title: 'MAMMOTH vs regular oats',
+        cols: ['MAMMOTH Cream of Rice', 'Regular oats'],
+        rows: [
+          ['Ready in', '60 seconds, just add hot water or milk', 'Usually needs cooking'],
+          ['Texture', 'Smooth and creamy, like a pudding', 'Chewy and flaky'],
+          ['Taste', 'Hazelnut praline tart', 'Plain unless you flavour it'],
+          ['Before training', 'Low in fibre (0.6 g per serve), so it sits light', 'High in fibre, which can feel heavy just before a session'],
+          ['Carbs', '22 g fast-digesting carbs per serve', 'Slower-digesting carbs'],
+          ['Added sugar', '0 g', 'Plain oats 0 g; flavoured packs often add sugar'],
+          ['Gluten', 'Gluten free', 'Often processed with wheat unless certified'],
+          ['A full bowl', 'Easy to finish', 'A thick bowl can be hard to get through'],
+        ],
+        note: 'Comparison with plain rolled oats. MAMMOTH values per 30 g serve, from the pack.',
+      },
+      teaser: {
+        id: 'mammoth-strawberry-cheesecake',
+        image: '/products/mammoth/strawberry-cheesecake-render.jpg',
+        eyebrow: 'New flavour',
+        title: 'Strawberry Cheesecake',
+        line: 'Juicy strawberries, smooth vanilla cream and soft, golden layers. Coming soon.',
+      },
       benefitsHeading: 'What MAMMOTH does for you.',
       benefits: [
         { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },

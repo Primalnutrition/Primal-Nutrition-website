@@ -83,11 +83,11 @@ export default function LightProductDetail({ productId }) {
   const go = (d) => setIdx((i) => (i + d + gallery.length) % gallery.length)
 
   return (
-    <div style={{ background: C.page, color: C.ink }} className="font-sans">
+    <div style={{ background: C.page, color: C.ink }} className={`font-sans ${comingSoon ? '' : 'pb-24'}`}>
       {/* Black band behind the fixed site header + announcement strip */}
       <div className="bg-[#0A0A0A] text-white">
         <div className="h-16 lg:h-20" />
-        <div className="border-t border-white/10">
+        <div style={{ background: C.coral }}>
           <div className="container-x py-2.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[12px] sm:text-[13px] font-brand font-semibold tracking-wide">
             <span>Free pan-India shipping</span>
             <span className="hidden sm:inline text-white/30">|</span>
@@ -99,7 +99,8 @@ export default function LightProductDetail({ productId }) {
       </div>
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="container-x pt-8 lg:pt-12 pb-16">
+      <section style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF6F0 45%, #FCE0D4 100%)' }}>
+      <div className="container-x pt-8 lg:pt-12 pb-16">
         <div className="text-[12px] mb-6" style={{ color: C.muted }}>
           <button onClick={() => navigate('home')} className="hover:underline">Home</button>
           <span className="mx-2">/</span>
@@ -168,7 +169,10 @@ export default function LightProductDetail({ productId }) {
                     <span className="text-[12px] font-brand font-bold text-white rounded-full px-2.5 py-1" style={{ background: C.coral }}>{variant.save}</span>
                   )}
                 </div>
-                <div className="text-[12px] mt-1" style={{ color: C.muted }}>MRP inclusive of all taxes · {variant.sub}</div>
+                <div className="text-[13px] font-brand font-semibold mt-2" style={{ color: C.coral }}>
+                  {33 * (variant.units || 1)} servings · {price(Math.round(variant.price / (33 * (variant.units || 1))))} per serving
+                </div>
+                <div className="text-[12px] mt-0.5" style={{ color: C.muted }}>MRP inclusive of all taxes · {variant.sub}</div>
               </>
             )}
 
@@ -357,20 +361,25 @@ export default function LightProductDetail({ productId }) {
             )}
           </div>
         </div>
+      </div>
       </section>
 
       {/* ── Why it works ─────────────────────────────────── */}
       {pdp.benefits && (
-        <section className="py-20 bg-white border-y" style={{ borderColor: C.line }}>
+        <section className="py-20" style={{ background: '#FCE0D4' }}>
           <div className="container-x">
             <SectionHead eyebrow={pdp.mechanism?.eyebrow} title={pdp.benefitsHeading} bigEyebrow />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+            <div className={`mt-10 ${pdp.aplus?.benefits ? 'grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 items-center' : ''}`}>
+            {pdp.aplus?.benefits && (
+              <Picture src={pdp.aplus.benefits.src} alt={pdp.aplus.benefits.alt} loading="lazy" className="w-full rounded-[28px] shadow-[0_30px_60px_-30px_rgba(120,40,10,0.5)]" />
+            )}
+            <div className="grid sm:grid-cols-2 gap-4">
               {pdp.benefits.map((b) => (
                 <div
                   key={b.title}
-                  className="group rounded-[22px] p-6 bg-[#FAF6F1] cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.55)] hover:bg-gradient-to-br hover:from-[#EC7747] hover:via-[#E2683A] hover:to-[#C4501E]"
+                  className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.55)] hover:bg-gradient-to-br hover:from-[#EC7747] hover:via-[#E2683A] hover:to-[#C4501E]"
                 >
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-110">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#FDEDE4] transition-transform duration-300 group-hover:scale-110">
                     <svg viewBox="0 0 32 32" className="w-6 h-6 text-[#EC7747]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       {BENEFIT_ICONS[b.icon]}
                     </svg>
@@ -379,6 +388,7 @@ export default function LightProductDetail({ productId }) {
                   <p className="text-[15px] mt-2 text-[#6B6259] transition-colors duration-300 group-hover:text-white/90">{b.line}</p>
                 </div>
               ))}
+            </div>
             </div>
           </div>
         </section>
@@ -389,7 +399,7 @@ export default function LightProductDetail({ productId }) {
 
       {/* ── How to prepare ───────────────────────────────── */}
       {pdp.protocol && (
-        <section className="py-20 bg-white border-y" style={{ borderColor: C.line }}>
+        <section className="py-20 text-white" style={{ background: 'linear-gradient(135deg, #EC7747 0%, #D9592A 55%, #B8451A 100%)' }}>
           <div className="container-x grid lg:grid-cols-2 gap-12 items-center">
             {pdp.protocol.image && (
               <div className="rounded-[28px] overflow-hidden" style={{ background: C.card }}>
@@ -397,18 +407,18 @@ export default function LightProductDetail({ productId }) {
               </div>
             )}
             <div>
-              <SectionHead eyebrow={pdp.protocol.eyebrow} title={pdp.protocol.title} left />
+              <SectionHead eyebrow={pdp.protocol.eyebrow} title={pdp.protocol.title} left light />
               <ol className="mt-8 space-y-3">
                 {[pdp.protocol.when, pdp.protocol.how, pdp.protocol.withWhat].filter(Boolean).map((s, i) => (
-                  <li key={i} className="flex items-center gap-4 rounded-2xl p-4" style={{ background: C.page }}>
+                  <li key={i} className="flex items-center gap-4 rounded-2xl p-4 shadow-sm" style={{ background: '#FFF6F0', color: C.ink }}>
                     <span className="shrink-0 w-12 h-12 rounded-xl bg-[#141414] text-white font-display text-[24px] flex items-center justify-center">0{i + 1}</span>
                     <span className="text-[16px]">{s}</span>
                   </li>
                 ))}
               </ol>
               {pdp.protocol.cycle && (
-                <p className="mt-4 text-[14px] rounded-2xl border px-4 py-3" style={{ borderColor: C.line, color: C.muted }}>
-                  <span className="font-bold" style={{ color: C.ink }}>Microwave: </span>
+                <p className="mt-4 text-[14px] rounded-2xl border border-white/40 px-4 py-3 text-white/90">
+                  <span className="font-bold text-white">Microwave: </span>
                   {pdp.protocol.cycle.replace(/^Or /, '')}
                 </p>
               )}
@@ -420,6 +430,7 @@ export default function LightProductDetail({ productId }) {
       {/* ── Who it's for + full label ────────────────────── */}
       <section className="py-20">
         <div className="container-x grid lg:grid-cols-2 gap-6">
+          <div className="flex flex-col gap-6">
           <div className="rounded-[24px] bg-white border p-7" style={{ borderColor: C.line }}>
             <div className="font-display text-[34px] leading-none">Made for</div>
             <ul className="mt-5 space-y-3">
@@ -438,7 +449,11 @@ export default function LightProductDetail({ productId }) {
               </>
             )}
           </div>
-          <div className="rounded-[24px] bg-white border overflow-hidden" style={{ borderColor: C.line }}>
+          {pdp.aplus?.nutrition && (
+            <Picture src={pdp.aplus.nutrition.src} alt={pdp.aplus.nutrition.alt} loading="lazy" className="w-full rounded-[24px]" />
+          )}
+          </div>
+          <div className="rounded-[24px] bg-white border overflow-hidden self-start" style={{ borderColor: C.line }}>
             <div className="px-7 pt-7 font-display text-[34px] leading-none">Nutritional information</div>
             <NutritionTable pdp={pdp} />
             {pdp.ingredients && (
@@ -451,9 +466,13 @@ export default function LightProductDetail({ productId }) {
         </div>
       </section>
 
+      {pdp.comparison && <Comparison data={pdp.comparison} />}
+
+      {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
+
       {/* ── FAQ ──────────────────────────────────────────── */}
       {pdp.faq?.length > 0 && (
-        <section className="py-20 bg-white border-t" style={{ borderColor: C.line }}>
+        <section className="py-20" style={{ background: '#FFF1EA' }}>
           <div className="container-x max-w-3xl">
             <SectionHead eyebrow="Questions" title="Asked & answered." />
             <div className="mt-10 divide-y" style={{ borderColor: C.line }}>
@@ -472,9 +491,12 @@ export default function LightProductDetail({ productId }) {
       )}
 
       {/* ── Closing CTA ──────────────────────────────────── */}
-      <section className="py-20">
-        <div className="container-x">
-          <div className="rounded-[32px] px-8 py-14 text-center text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A)` }}>
+      <section className="py-16 lg:py-20 text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A 60%, #B8451A)` }}>
+        <div className={`container-x ${pdp.aplus?.closing ? 'grid lg:grid-cols-2 gap-10 items-center' : 'text-center'}`}>
+          {pdp.aplus?.closing && (
+            <Picture src={pdp.aplus.closing.src} alt={pdp.aplus.closing.alt} loading="lazy" className="w-full max-w-[520px] mx-auto rounded-[28px] shadow-[0_30px_60px_-25px_rgba(60,20,5,0.6)]" />
+          )}
+          <div className={pdp.aplus?.closing ? 'text-center lg:text-left' : ''}>
             <div className="font-display text-[48px] sm:text-[64px] leading-[0.95]">{comingSoon ? 'Coming soon.' : 'Refuel. Recharge. Repeat.'}</div>
             {pdp.ctaLine && <p className="mt-3 text-[17px] text-white/90">{pdp.ctaLine}</p>}
             {comingSoon ? (
@@ -492,31 +514,31 @@ export default function LightProductDetail({ productId }) {
 
       <Footer />
 
-      {/* ── Sticky add-to-cart bar ───────────────────────── */}
-      {!comingSoon && <div className={`fixed bottom-0 inset-x-0 z-40 transition-all duration-500 ${showBar ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'}`}>
-        <div className="container-x pb-4">
-          <div className="mx-auto max-w-4xl bg-white rounded-[22px] border shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] p-3 flex items-center gap-3" style={{ borderColor: C.line, color: C.ink }}>
-            <div className="hidden sm:block w-14 h-14 rounded-xl overflow-hidden shrink-0" style={{ background: C.card }}>
-              <Picture src={product.image} alt="" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="font-display text-[24px] leading-none truncate">{product.name}</div>
-              <div className="text-[13px] mt-0.5 truncate" style={{ color: C.muted }}>{price(variant.price)}<span className="hidden sm:inline"> · {variant.label} · {pdp.flavour}</span></div>
-            </div>
-            <button onClick={add} className="shrink-0 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.12em] text-[13px] sm:text-[14px] px-5 sm:px-10 py-3.5 hover:bg-black transition">
-              {adding ? '✓ Added' : 'Add to cart'}
-            </button>
-          </div>
+      {/* ── Floating Buy now (always visible, bottom centre) ── */}
+      {!comingSoon && (
+        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[420px]">
+          <button
+            onClick={add}
+            className="w-full flex items-center justify-between gap-3 rounded-full pl-6 pr-2 py-2 text-white shadow-[0_18px_40px_-12px_rgba(120,40,10,0.65)] transition hover:scale-[1.02]"
+            style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A)` }}
+            aria-label={`Buy now: ${product.name} ${variant.label}, ${price(variant.price)}`}
+          >
+            <span className="text-left leading-tight min-w-0">
+              <span className="block font-brand font-extrabold uppercase tracking-[0.14em] text-[15px]">{adding ? '✓ Added to cart' : 'Buy now'}</span>
+              <span className="block text-[12px] text-white/85 truncate">{variant.label} · {pdp.flavour}</span>
+            </span>
+            <span className="shrink-0 rounded-full bg-[#141414] font-brand font-bold text-[15px] px-5 py-3">{price(variant.price)}</span>
+          </button>
         </div>
-      </div>}
+      )}
     </div>
   )
 }
 
-function SectionHead({ eyebrow, title, sub, left, bigEyebrow }) {
+function SectionHead({ eyebrow, title, sub, left, bigEyebrow, light }) {
   return (
     <div className={left ? '' : 'text-center max-w-2xl mx-auto'}>
-      {eyebrow && <div className={`${bigEyebrow ? 'text-[15px] sm:text-[17px]' : 'text-[12px]'} font-brand font-bold uppercase tracking-[0.25em]`} style={{ color: C.coral }}>{eyebrow}</div>}
+      {eyebrow && <div className={`${bigEyebrow ? 'text-[15px] sm:text-[17px]' : 'text-[12px]'} font-brand font-bold uppercase tracking-[0.25em]`} style={{ color: light ? '#FFE3D6' : C.coral }}>{eyebrow}</div>}
       {title && <h2 className="font-display text-[44px] sm:text-[56px] leading-[0.95] mt-2">{title}</h2>}
       {sub && <p className="text-[17px] mt-3" style={{ color: C.muted }}>{sub}</p>}
     </div>
@@ -712,6 +734,9 @@ function Recipes({ recipes }) {
     >
       <div className="container-x">
         <SectionHead eyebrow={recipes.eyebrow} title={recipes.title?.join(' ')} sub={recipes.sub} />
+        {recipes.leadImage && (
+          <Picture src={recipes.leadImage} alt={recipes.leadImageAlt || ''} loading="lazy" className="mt-10 w-full max-w-[560px] mx-auto rounded-[28px] shadow-[0_30px_70px_-35px_rgba(120,40,10,0.5)]" />
+        )}
       </div>
 
       <div
@@ -782,5 +807,50 @@ function UseTile({ u }) {
       <div className="font-display text-[24px] leading-none mt-3 transition-colors duration-300 group-hover:text-white group-data-[lit]:text-white">{u.label}</div>
       <div className="text-[12.5px] mt-1.5 text-[#6B6259] transition-colors duration-300 group-hover:text-white/90 group-data-[lit]:text-white/90">{u.line}</div>
     </div>
+  )
+}
+
+function Comparison({ data }) {
+  return (
+    <section className="py-20 bg-white">
+      <div className="container-x max-w-5xl">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} />
+        <div className="mt-10 rounded-[28px] border overflow-hidden" style={{ borderColor: C.line }}>
+          <div className="grid grid-cols-[1fr_1.3fr_1.3fr] text-[12px] sm:text-[14px] font-brand font-bold uppercase tracking-wider">
+            <div className="px-4 sm:px-6 py-4" style={{ background: C.page }} />
+            <div className="px-4 sm:px-6 py-4 text-white" style={{ background: C.coral }}>{data.cols[0]}</div>
+            <div className="px-4 sm:px-6 py-4" style={{ background: '#EFE9E2', color: C.muted }}>{data.cols[1]}</div>
+          </div>
+          {data.rows.map(([label, a, b]) => (
+            <div key={label} className="grid grid-cols-[1fr_1.3fr_1.3fr] border-t text-[13px] sm:text-[15px]" style={{ borderColor: C.line }}>
+              <div className="px-4 sm:px-6 py-4 font-brand font-bold" style={{ background: C.page }}>{label}</div>
+              <div className="px-4 sm:px-6 py-4 flex gap-2.5 bg-[#FFF6F0]"><span className="shrink-0 font-bold" style={{ color: '#1F6B3A' }}>✓</span><span>{a}</span></div>
+              <div className="px-4 sm:px-6 py-4 flex gap-2.5" style={{ color: C.muted }}><span className="shrink-0">–</span><span>{b}</span></div>
+            </div>
+          ))}
+        </div>
+        {data.note && <p className="text-center text-[12px] mt-4" style={{ color: C.muted }}>{data.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+function Teaser({ t, onOpen }) {
+  return (
+    <section className="py-14" style={{ background: 'linear-gradient(135deg, #FBE6EC 0%, #F2C2D0 55%, #C8577E 100%)' }}>
+      <div className="container-x grid sm:grid-cols-[200px_1fr_auto] gap-6 sm:gap-10 items-center text-center sm:text-left">
+        <button onClick={onOpen} className="mx-auto w-[180px] sm:w-[200px] rounded-[24px] overflow-hidden bg-white shadow-[0_20px_40px_-20px_rgba(90,26,62,0.6)]" aria-label={`${t.title}, coming soon`}>
+          <Picture src={t.image} alt={`MAMMOTH Cream of Rice ${t.title} pouch`} loading="lazy" className="w-full aspect-square object-cover" />
+        </button>
+        <div>
+          <span className="inline-block text-[11px] font-brand font-bold uppercase tracking-[0.25em] text-white rounded-full px-3 py-1" style={{ background: '#5A1A3E' }}>{t.eyebrow} · Coming soon</span>
+          <div className="font-display text-[40px] sm:text-[52px] leading-[0.95] mt-3" style={{ color: '#3A0F28' }}>{t.title}</div>
+          <p className="text-[16px] mt-2" style={{ color: '#5A1A3E' }}>{t.line}</p>
+        </div>
+        <button onClick={onOpen} className="mx-auto rounded-full text-white font-brand font-bold uppercase tracking-[0.15em] text-[14px] px-8 py-4 hover:opacity-90 transition" style={{ background: '#5A1A3E' }}>
+          Take a look →
+        </button>
+      </div>
+    </section>
   )
 }
