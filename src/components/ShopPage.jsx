@@ -64,7 +64,7 @@ export default function ShopPage() {
       <section id="shop" className="py-16 lg:py-24">
         <div className="container-x">
           {/* Filter chips */}
-          <div className="flex flex-wrap gap-2 mb-10 sticky top-16 lg:top-20 bg-ink/85 backdrop-blur-xl py-3 -mx-4 px-4 z-20 border-b border-bone/5">
+          <div className="flex flex-nowrap lg:flex-wrap gap-2 mb-8 lg:mb-10 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x lg:sticky lg:top-20 bg-ink/85 backdrop-blur-xl py-3 -mx-4 px-4 z-20 border-b border-bone/5">
             {shopCategories.map((c) => {
               const isActive = c.id === active
               const count = productsInShopCategory(c.id).length
@@ -72,7 +72,7 @@ export default function ShopPage() {
                 <button
                   key={c.id}
                   onClick={() => setActive(c.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-all ${
+                  className={`shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-all ${
                     isActive
                       ? 'border-amber bg-amber text-ink shadow-[0_8px_24px_-10px_rgba(200,146,61,0.5)]'
                       : 'border-bone/15 text-bone/70 hover:border-amber/40 hover:text-bone'
