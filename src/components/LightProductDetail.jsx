@@ -96,6 +96,24 @@ export default function LightProductDetail({ productId }) {
     })
   }, [productId])
 
+  // Warm the rest of the gallery so thumbnails switch instantly, and use the
+  // product's own tab icon while its page is open.
+  useEffect(() => {
+    const imgs = (gallery || []).slice(1).map((src) => {
+      const im = new Image()
+      im.decoding = 'async'
+      im.src = src.replace(/\.(png|jpe?g)$/i, '.avif')
+      return im
+    })
+    const link = document.querySelector('link[rel="icon"]')
+    const prev = link?.getAttribute('href')
+    if (link && pdp.favicon) { link.setAttribute('href', pdp.favicon); link.setAttribute('type', 'image/png') }
+    return () => {
+      imgs.length = 0
+      if (link && pdp.favicon && prev) { link.setAttribute('href', prev); link.setAttribute('type', 'image/svg+xml') }
+    }
+  }, [productId])
+
   useEffect(() => {
     const onScroll = () => setShowBar(!comingSoon && window.scrollY > 760)
     onScroll()
@@ -163,6 +181,7 @@ export default function LightProductDetail({ productId }) {
                 alt={`${product.name} ${product.subtitle}`}
                 className="w-full h-full object-cover"
                 loading="eager"
+                fetchPriority="high"
               />
               {product.badge && (
                 <span className="absolute top-4 left-4 text-[11px] font-brand font-bold uppercase tracking-widest text-white rounded-full px-3 py-1" style={{ background: C.coral }}>
@@ -185,7 +204,7 @@ export default function LightProductDetail({ productId }) {
             </div>
             {pdp.wordmark ? (
               <h1 className="mt-4">
-                <Picture src={pdp.wordmark} alt={product.name} className="block w-full max-w-[460px] rounded-[18px] shadow-[0_14px_30px_-16px_var(--lp-shadow)]" />
+                <Picture src={pdp.wordmark} alt={product.name} className="block w-full max-w-[440px] h-auto drop-shadow-[0_6px_0_rgba(8,32,90,0.45)]" />
               </h1>
             ) : (
               <h1 className="font-display text-[64px] sm:text-[84px] leading-[0.9] tracking-tight mt-3">{product.name}</h1>
@@ -220,6 +239,20 @@ export default function LightProductDetail({ productId }) {
             )}
 
             <p className="text-[18px] leading-relaxed mt-5" style={{ color: 'var(--lp-body, #3B3631)' }}>{pdp.heroClaim}</p>
+
+            {pdp.heroIcons && (
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 border-y" style={{ borderColor: 'var(--lp-rule, var(--lp-line))' }}>
+                {pdp.heroIcons.map((h, n) => (
+                  <div key={h.label} className={`py-4 px-2 text-center ${n % 2 ? 'border-l' : ''} ${n > 1 ? 'border-t sm:border-t-0' : ''} ${n > 0 ? 'sm:border-l' : ''}`} style={{ borderColor: 'var(--lp-rule, var(--lp-line))' }}>
+                    <svg viewBox="0 0 48 48" className="mx-auto w-12 h-12" aria-hidden="true" style={{ color: 'var(--lp-accText, var(--lp-acc))' }}>
+                      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                      <g transform="translate(12 12)" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{HEX_ICONS[h.icon]}</g>
+                    </svg>
+                    <div className="text-[13.5px] font-brand font-bold mt-2 leading-tight">{h.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Flavour */}
             {pdp.flavour && (
@@ -424,11 +457,15 @@ export default function LightProductDetail({ productId }) {
                   key={b.title}
                   className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_var(--lp-glow)] hover:bg-gradient-to-br hover:from-[var(--lp-acc)] hover:via-[var(--lp-acc2)] hover:to-[var(--lp-acc4)]"
                 >
+                  {b.hex ? (
+                    <Hex name={b.hex} fancy className="w-[68px] h-[68px] transition-transform duration-300 group-hover:scale-110" />
+                  ) : (
                   <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[color:var(--lp-tint3)] transition-transform duration-300 group-hover:scale-110">
                     <svg viewBox="0 0 32 32" className="w-6 h-6 text-[color:var(--lp-acc)]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       {BENEFIT_ICONS[b.icon]}
                     </svg>
                   </div>
+                  )}
                   <div className="font-display text-[28px] leading-none mt-4 transition-colors duration-300 group-hover:text-white">{b.title}</div>
                   <p className="text-[15px] mt-2 text-[color:var(--lp-muted)] transition-colors duration-300 group-hover:text-white/90">{b.line}</p>
                 </div>
@@ -545,6 +582,8 @@ export default function LightProductDetail({ productId }) {
           </div>
         </section>
       )}
+
+      {pdp.boughtTogether && <BoughtTogether data={pdp.boughtTogether} />}
 
       {/* ── Closing CTA ──────────────────────────────────── */}
       <section className="py-16 lg:py-20 text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, var(--lp-acc3) 60%, var(--lp-acc5))` }}>
@@ -965,6 +1004,9 @@ const HEX_ICONS = {
   shaker: <><path d="M8 8h8l-1 13H9z" /><path d="M7 5h10v3H7z" /><path d="M10 2h4v3h-4z" /><path d="M10.5 12.5h3" /></>,
   milk: <><path d="M10 2h4v4l2.5 3.5V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9.5L10 6z" /><path d="M7.5 13.5h9" /></>,
   sprout: <><path d="M12 21v-8" /><path d="M12 12.5c0-4-3-6.5-7.5-6.5 0 4 3 6.5 7.5 6.5z" /><path d="M12 15c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z" /><path d="M7 21h10" /></>,
+  helix: <><path d="M7 3c0 6 10 6 10 12s-10 3-10 6" /><path d="M17 3c0 6-10 6-10 12s10 3 10 6" /><path d="M9 7h6M9 17h6" /></>,
+  dumbbell: <path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" />,
+  drop: <path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" />,
   test: <><path d="M9 2h6M10 2v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V2" /><path d="m9 15.5 2 2 4-4" /></>,
 }
 
@@ -1124,6 +1166,67 @@ function Compare3({ data, packImage }) {
           ))}
         </div>
         {data.note && <p className="text-center text-[12px] mt-6 max-w-2xl mx-auto leading-relaxed" style={{ color: C.muted }}>{data.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+/* ── Frequently bought together ── */
+function BoughtTogether({ data }) {
+  const { addToCart } = useCart()
+  const { navigate } = usePage()
+  const items = data.ids.map((id) => productById(id)).filter(Boolean).map((p) => ({ p, v: p.variants[0] }))
+  const [on, setOn] = useState(() => Object.fromEntries(items.map(({ p }) => [p.id, true])))
+  const [added, setAdded] = useState(false)
+  const picked = items.filter(({ p }) => on[p.id])
+  const total = picked.reduce((n, { v }) => n + v.price, 0)
+  const mrp = picked.reduce((n, { v }) => n + (v.compareAt || v.price), 0)
+  const price = (n) => `₹${n.toLocaleString('en-IN')}`
+  const addAll = () => {
+    picked.forEach(({ p, v }, i) => addToCart(p.id, v.id, 1, i === picked.length - 1))
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1200)
+  }
+  return (
+    <section className="py-20 bg-white">
+      <div className="container-x max-w-5xl">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
+        <div className="mt-10 rounded-[28px] p-4 sm:p-6 grid lg:grid-cols-[1fr_300px] gap-5 items-center" style={{ background: 'var(--lp-popSoft)' }}>
+          <div className="flex flex-col sm:flex-row items-stretch gap-3 sm:gap-4">
+            {items.map(({ p, v }, i) => (
+              <div key={p.id} className="contents">
+                {i > 0 && <span className="self-center shrink-0 w-10 h-10 rounded-full bg-white border-2 flex items-center justify-center text-xl font-bold" style={{ borderColor: 'var(--lp-acc)', color: 'var(--lp-acc)' }}>+</span>}
+                <label className={`relative flex-1 rounded-[22px] bg-white border-2 p-4 cursor-pointer transition ${on[p.id] ? '' : 'opacity-55'}`} style={{ borderColor: on[p.id] ? 'var(--lp-acc)' : 'var(--lp-line)' }}>
+                  <input type="checkbox" checked={!!on[p.id]} onChange={() => setOn((o) => ({ ...o, [p.id]: !o[p.id] }))} className="absolute top-4 left-4 w-5 h-5 accent-[#1650C2]" aria-label={`Include ${p.name}`} />
+                  <Picture src={p.image} alt={`${p.name} ${p.subtitle}`} loading="lazy" className="mx-auto w-full max-w-[190px] aspect-square object-cover rounded-2xl" />
+                  <div className="font-brand font-extrabold uppercase tracking-wide text-[15px] leading-tight mt-3">{p.name}</div>
+                  <div className="text-[13px] leading-snug mt-0.5" style={{ color: C.muted }}>{p.subtitle}</div>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="font-brand font-extrabold text-[18px]" style={{ color: 'var(--lp-acc)' }}>{price(v.price)}</span>
+                    {v.compareAt && <span className="text-[13px] line-through" style={{ color: C.muted }}>{price(v.compareAt)}</span>}
+                  </div>
+                  <button type="button" onClick={(e) => { e.preventDefault(); navigate('product', { id: p.id }) }} className="text-[12px] underline mt-1" style={{ color: C.muted }}>View product</button>
+                </label>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-[22px] bg-white p-5">
+            {mrp > total && <div className="rounded-full text-center text-[13px] font-brand font-bold uppercase tracking-wider py-2 mb-4" style={{ background: 'var(--lp-pop)', color: 'var(--lp-acc5)' }}>Save {price(mrp - total)} on MRP</div>}
+            {mrp > total && (
+              <div className="flex items-center justify-between text-[15px] pb-3 border-b" style={{ borderColor: C.line, color: C.muted }}>
+                <span>MRP</span><span className="line-through">{price(mrp)}</span>
+              </div>
+            )}
+            <div className="flex items-center justify-between pt-3">
+              <span className="text-[15px]" style={{ color: C.muted }}>Total</span>
+              <span className="font-brand font-extrabold text-[28px]" style={{ color: 'var(--lp-acc)' }}>{price(total)}</span>
+            </div>
+            <button onClick={addAll} disabled={!picked.length} className="mt-4 w-full rounded-full text-white font-brand font-bold uppercase tracking-[0.14em] text-[14px] py-4 transition hover:opacity-90 disabled:opacity-40" style={{ background: 'var(--lp-acc)' }}>
+              {added ? '✓ Added' : picked.length > 1 ? `Add ${picked.length} to cart` : 'Add to cart'}
+            </button>
+            {data.note && <p className="text-[11px] mt-3 text-center" style={{ color: C.muted }}>{data.note}</p>}
+          </div>
+        </div>
       </div>
     </section>
   )

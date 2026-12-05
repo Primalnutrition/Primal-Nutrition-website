@@ -1925,7 +1925,7 @@ const allProducts = [
       '/products/proton/03-back.jpg',
     ],
     name: 'PROTON',
-    subtitle: 'Fermented Yeast Protein · Chocolate Hazelnut Crunch',
+    subtitle: 'Fermented Yeast Protein Isolate · Chocolate Hazelnut Crunch',
     tagline: '25 g protein · +3 g creatine',
     category: 'fuel',
     categoryLabel: 'Protein',
@@ -1933,7 +1933,7 @@ const allProducts = [
     accent: 'from-sky-400 to-blue-700',
     bottleType: 'pouch',
     badge: 'New',
-    description: 'Fermented yeast protein in chocolate hazelnut crunch flavour. 25 g protein and 3 g creatine per scoop, with a digestive enzyme matrix and 16 vitamins & minerals. 1 kg, 27 servings.',
+    description: 'Fermented yeast protein isolate in chocolate hazelnut crunch flavour. 25 g protein and 3 g creatine per scoop, with a digestive enzyme matrix and 16 vitamins & minerals. 1 kg, 27 servings.',
     variants: [
       { id: 'proton-1kg', label: '1 kg pouch', sub: '27 servings · chocolate hazelnut crunch', price: 2499, compareAt: 3500, save: 'Save ₹1,001', units: 1 },
     ],
@@ -1958,7 +1958,8 @@ const allProducts = [
       heroDark: true,
       priceNote: 'New launch price · first 100 orders only',
       // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
-      wordmark: '/products/proton/wordmark.png',
+      wordmark: '/products/proton/wordmark-clear.png',
+      favicon: '/products/proton/favicon.png',
       // Slider under the hero. Add `image: '/products/proton/inside/…jpg'` to an
       // item to replace its hexagon icon with a photo.
       inside: {
@@ -1966,7 +1967,7 @@ const allProducts = [
         title: 'What is in every scoop',
         mascot: '/products/proton/mascot/scoop.jpg',
         items: [
-          { icon: 'yeast', image: '/products/proton/inside/yeast.jpg', name: 'Yeast protein isolate', amount: '25 g protein', line: 'The protein source: fermented yeast protein, 25.92 g protein per scoop.' },
+          { icon: 'yeast', image: '/products/proton/inside/yeast.jpg', name: 'Fermented yeast protein isolate', amount: '25 g protein', line: 'The protein source: 25.92 g protein per scoop.' },
           { icon: 'cocoa', image: '/products/proton/inside/cocoa.jpg', name: 'Organic alkalised cocoa powder', line: 'The chocolate in chocolate hazelnut crunch.' },
           { icon: 'leaf', image: '/products/proton/inside/monk-stevia.jpg', name: 'Monk fruit & stevia', line: 'The sweeteners. No sucralose and 0 g sugar.' },
           { icon: 'enzyme', image: '/products/proton/inside/enzymes.jpg', name: 'Digestive enzyme blend', amount: '299.7 mg', line: 'Protease, lactase, amylase, lipase and cellulase.' },
@@ -2028,7 +2029,15 @@ const allProducts = [
         ],
         note: 'Whey and plant columns describe typical products; check each label. PROTON is manufactured in a facility which also processes milk, soy and nut.',
       },
-      heroClaim: 'Fermented yeast protein with 3 g creatine built in, a digestive enzyme matrix and VitaPeak™ multi-vitamin matrix. 25 g protein per scoop, 0 g sugar, no sucralose, in chocolate hazelnut crunch flavour.',
+      heroClaim: 'A complete protein made from non-GMO baker\'s yeast, flavoured to taste like a chocolate hazelnut treat, not like yeast. 25 g protein and 3 g creatine per scoop, with a digestive enzyme matrix and VitaPeak™ multi-vitamin matrix. 0 g sugar, no sucralose.',
+      // Icon strip under the hero paragraph. Amino acid total = sum of the 18
+      // values in the pack's amino acid profile, per 36 g serve.
+      heroIcons: [
+        { icon: 'helix', label: '25 g protein' },
+        { icon: 'molecule', label: '25.9 g total amino acids' },
+        { icon: 'bolt', label: '3 g creatine' },
+        { icon: 'leaf', label: 'Monk fruit & stevia sweetened' },
+      ],
       metrics: [
         { label: 'Protein per serve', value: '25 g' },
         { label: 'Creatine', value: '3 g' },
@@ -2071,12 +2080,12 @@ const allProducts = [
       },
       benefitsHeading: 'Four upgrades, engineered into every scoop.',
       benefits: [
-        { icon: 'dumbbell', title: '25 g Protein', line: 'Fermented yeast protein: 25.92 g per 36 g scoop.' },
-        { icon: 'bolt', title: '+3 g Creatine', line: 'No separate creatine tub needed.' },
-        { icon: 'leaf', title: '+Digestive Enzyme Matrix', line: 'Protease, lactase, amylase, lipase & cellulase.' },
-        { icon: 'shield', title: 'Low Purine', line: 'RNA-reduced yeast protein, every batch tested.' },
-        { icon: 'flask', title: 'VitaPeak™ Multi-Vitamin Matrix', line: '16 vitamins & minerals in every scoop.' },
-        { icon: 'drop', title: 'No Sucralose', line: 'Sweetened with monk fruit & stevia. 0 g sugar.' },
+        { icon: 'dumbbell', hex: 'dumbbell', title: '25 g Protein', line: 'Fermented yeast protein isolate: 25.92 g per 36 g scoop.' },
+        { icon: 'bolt', hex: 'bolt', title: '+3 g Creatine', line: 'No separate creatine tub needed.' },
+        { icon: 'leaf', hex: 'enzyme', title: '+Digestive Enzyme Matrix', line: 'Protease, lactase, amylase, lipase & cellulase.' },
+        { icon: 'shield', hex: 'shield', title: 'Low Purine', line: 'RNA-reduced yeast protein, every batch tested.' },
+        { icon: 'flask', hex: 'molecule', title: 'VitaPeak™ Multi-Vitamin Matrix', line: '16 vitamins & minerals in every scoop.' },
+        { icon: 'drop', hex: 'leaf', title: 'No Sucralose', line: 'Sweetened with monk fruit & stevia. 0 g sugar.' },
       ],
       faq: [
         { q: 'How much protein is in one scoop?', a: '25.92 g protein per 36 g scoop, with 138.79 kcal, 4.32 g carbohydrates, 0 g sugar and 1.57 g fat.' },
@@ -2095,7 +2104,7 @@ const allProducts = [
         { logo: '/brand/certs/fda.jpg', icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
         { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
       ],
-      eyebrow: 'Primal Nutrition · Fermented Yeast Protein',
+      eyebrow: 'Yeast Protein Isolate',
       flavour: 'Chocolate Hazelnut Crunch',
       quickStats: [
         { value: '25', unit: 'g', label: 'Protein' },
@@ -2147,6 +2156,12 @@ const allProducts = [
       },
       ingredients: 'Fermented Yeast Protein, Creatine Monohydrate, Cocoa Powder, Digestive Enzymes (Protease, Lactase, Amylase, Lipase and Cellulase), Vitamins, Minerals, Sweetener (INS 960), Monk Fruit (Siraitia grosvenorii) and Nature Identical Flavouring Substances.',
       allergens: 'Manufactured in a facility which processes milk, soy and nut. This contains steviol glycosides (non-caloric sweetener). Not to exceed the recommended daily usage. Not for medicinal use.',
+      boughtTogether: {
+        eyebrow: 'Protein + carbs',
+        title: 'Frequently bought together',
+        ids: ['proton-fermented-yeast-protein', 'mammoth-cream-of-rice'],
+        note: 'Pay online and save a further ₹200 at checkout.',
+      },
       closingTitle: 'More than protein.',
       ctaLine: '25 g protein. +3 g creatine. No sucralose.',
       ctaBadge: 'No sucralose',
@@ -2183,7 +2198,7 @@ export const shopCategories = [
   { id: 'strength', label: 'Strength & Performance', sub: 'Train harder, recover' },
   { id: 'vitality', label: 'Vitality & Sex Drive', sub: 'Drive, stamina, energy' },
   { id: 'liver', label: 'Liver Health & Detox', sub: 'Liver support' },
-  { id: 'protein', label: 'Protein', sub: 'PROTON fermented yeast protein' },
+  { id: 'protein', label: 'Protein', sub: 'PROTON yeast protein isolate' },
   { id: 'peptide', label: 'Muscle Peptide', sub: 'Coming soon', soon: true },
 ]
 export const productsInShopCategory = (id) => (id === 'all' ? products : products.filter((p) => p.shopCategory === id))

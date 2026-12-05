@@ -446,6 +446,7 @@
   --lp-accText: var(--lp-pop);
   --lp-chip: var(--lp-pop);
   --lp-chipText: var(--lp-acc5);
+  --lp-rule: rgba(255,255,255,0.28);
   background-color: var(--lp-acc);
   background-image:
     radial-gradient(circle at 82% 30%, transparent 0 21%, rgba(255,255,255,0.09) 21.2% 33%, transparent 33.2%),
@@ -460,5 +461,6 @@
   --lp-accText: var(--lp-acc);
   --lp-chip: var(--lp-acc);
   --lp-chipText: #fff;
+  --lp-rule: var(--lp-line);
 }
 .lp-hero-dark .lp-sel { border-color: var(--lp-pop); }
