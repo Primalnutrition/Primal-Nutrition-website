@@ -2054,19 +2054,50 @@ const allProducts = [
         title: 'Four upgrades, engineered into every scoop.',
         steps: [],
       },
-      protocol: {
-        early: true,
-        image: '/products/proton/07-ingredients-sq.jpg',
-        imageAlt: 'PROTON pouch with hazelnuts, chocolate and a scoop of protein powder',
+      // Serving ideas. The label directions (36 g, 200–250 ml water, 20 s) are the
+      // Mix card. Add `image` to an item to replace its badge with a photo.
+      ways: {
         eyebrow: 'How to use',
-        title: 'One scoop. Twenty seconds.',
-        labels: ['Scoop', 'Add', 'Shake', 'When'],
-        when: '1 heaping scoop (36 g).',
-        how: 'Add to 200–250 ml water.',
-        withWhat: 'Shake for 20 seconds.',
-        cycle: 'Once a day, post-workout or with breakfast.',
-        cycleLabel: 'When',
-        icons: ['scoop', 'glass', 'shaker'],
+        title: 'One scoop. Five ways.',
+        sub: 'Shake it the classic way, or put it in something you already love.',
+        items: [
+          { icon: 'shaker', h: 'Mix', b: '1 heaping scoop (36 g) in 200–250 ml water. Shake for 20 seconds.' },
+          { icon: 'glass', h: 'Blend', b: 'Blend a scoop with a frozen banana and milk for a thick chocolate shake.' },
+          { icon: 'drop', h: 'Froth', b: 'Whisk a scoop into warm milk or coffee for a chocolate hazelnut mocha.' },
+          { icon: 'cocoa', h: 'Bake', b: 'Stir a scoop into brownie, pancake or muffin batter.' },
+          { icon: 'scoop', h: 'Bowl', b: 'Stir a scoop into oats, curd or a bowl of MAMMOTH Cream of Rice.' },
+        ],
+        note: 'Take once a day, post-workout or with breakfast. These are serving ideas: added ingredients change the nutrition values shown on the label.',
+      },
+      hooks: [
+        { h: 'Finally, a yeast protein that doesn\'t taste like yeast.', b: 'Chocolate hazelnut crunch. We think it is the best-tasting protein in the country. Your tastebuds get the final vote.' },
+        { h: 'Your creatine tub just got made redundant.', b: '3 g creatine monohydrate is already in the scoop. So are 16 vitamins & minerals. That is two fewer things to remember.' },
+        { h: 'The purine problem? We took it out.', b: 'RNA-reduced yeast protein, so the purine content is low. Every batch is tested.' },
+      ],
+      lowPurine: {
+        eyebrow: 'The big one',
+        title: 'Low purine. On purpose.',
+        body: 'Yeast is naturally rich in RNA, and RNA is where purines come from. That is the catch with ordinary yeast protein. PROTON is made with RNA-reduced yeast protein, so the purine content is low.',
+        points: [
+          { h: 'RNA-reduced', b: 'The RNA in the yeast is reduced when the protein is made.' },
+          { h: 'Low purine, formulated & tested', b: 'As printed on the front of every pouch.' },
+          { h: 'Every batch tested', b: 'Scan the QR code on the pouch for the batch report.' },
+        ],
+      },
+      // Numbers are from the pack. The two function statements are the standard
+      // wording for protein and for creatine at 3 g a day. No study results here.
+      training: {
+        eyebrow: 'For lifters, runners and players',
+        title: 'Built for people who train',
+        mascot: '/products/proton/mascot/jetpack.jpg',
+        caption: 'For men and women who train.',
+        tiles: [
+          { h: 'Muscle', value: '25.9 g', b: 'Protein per scoop. Protein contributes to the growth and maintenance of muscle mass.' },
+          { h: 'Strength', value: '3 g', b: 'Creatine per scoop. Creatine increases physical performance in successive bursts of short-term, high-intensity exercise.' },
+          { h: 'Recovery fuel', value: '5.7 g', b: 'BCAAs per scoop, including 2.42 g leucine.' },
+          { h: 'Protein quality', value: '9 / 9', b: 'All nine essential amino acids in every scoop.' },
+        ],
+        note: 'Values per 36 g serve, from the pack. The creatine effect is obtained with a daily intake of 3 g of creatine.',
       },
       whoFor: [
         'Adults who train and want protein and creatine in one scoop',
@@ -2127,6 +2158,8 @@ const allProducts = [
       servingNote: 'Per serving: 1 heaping scoop (36 g)',
       nutrition: {
         cols: ['Per 100 g', 'Per serve', '%RDA'],
+        collapseAfter: 7,
+        moreLabel: 'Full table: creatine, enzymes, 16 vitamins & minerals',
         rows: [
           ['Energy (kcal)', '385.53', '138.79', '6.94'],
           ['Protein (g)', '72', '25.92', '56.35'],
@@ -2141,8 +2174,11 @@ const allProducts = [
           ['  Trans Fat (g)', '0.06', '0.02', '1.00'],
           ['  Cholesterol (mg)', '0', '0', '--'],
           ['Sodium (mg)', '580.8', '209.09', '10.45'],
-          ['Creatine Monohydrate (mg)', '8333', '3000', '--'],
-          ['Digestive Enzyme Matrix (mg)', '832.5', '299.7', '--'],
+          ['Other ingredients'],
+          ['*Creatine Monohydrate (mg)', '8333', '3000', '--'],
+          ['*Digestive Enzyme Matrix (mg)', '832.5', '299.7', '--'],
+          ['~Protease, Lactase, Amylase, Lipase, Cellulase'],
+          ['VitaPeak™ multi-vitamin matrix'],
           ['Vitamin A (mcg)', '1498.5', '539.46', '64.22'],
           ['Vitamin B1 (mg)', '2', '0.72', '42.35'],
           ['Vitamin B2 (mg)', '2.7', '0.97', '40.42'],

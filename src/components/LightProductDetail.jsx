@@ -457,6 +457,8 @@ export default function LightProductDetail({ productId }) {
       {pdp.stripes && <div className="lp-stripes h-5" />}
       {pdp.ticker && <Ticker items={pdp.ticker} />}
 
+      {pdp.hooks && <Hooks data={pdp.hooks} />}
+
       {pdp.inside && <InsideSlider data={pdp.inside} />}
 
       {/* ── Why it works ─────────────────────────────────── */}
@@ -494,8 +496,11 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
+      {pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
       {pdp.madeHow && <MadeHow data={pdp.madeHow} />}
       {pdp.complete && <CompleteProtein data={pdp.complete} />}
+      {pdp.training && <Training data={pdp.training} />}
+      {pdp.ways && <Ways data={pdp.ways} />}
 
       {/* ── Recipes: scrolling image + recipe rows ───────── */}
       {pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
@@ -567,7 +572,7 @@ export default function LightProductDetail({ productId }) {
           </div>
           <div className="rounded-[24px] bg-white border overflow-hidden self-start" style={{ borderColor: C.line }}>
             <div className="px-7 pt-7 font-display text-[34px] leading-none">Nutritional information</div>
-            <NutritionTable pdp={pdp} />
+            <NutritionTable pdp={pdp} collapsible />
             {pdp.ingredients && (
               <div className="px-7 pb-7 text-[13px] leading-relaxed" style={{ color: C.muted }}>
                 <span className="font-bold" style={{ color: C.ink }}>Ingredients: </span>{pdp.ingredients}
@@ -661,31 +666,57 @@ function SectionHead({ eyebrow, title, sub, left, bigEyebrow, light }) {
   )
 }
 
-function NutritionTable({ pdp }) {
+// Row forms: [name, ...values] · ['Heading'] (group heading) · ['~text'] (small
+// note line) · name starting with '*' = highlighted row. With `collapsible`, only
+// the first `collapseAfter` rows show until the button is pressed.
+function NutritionTable({ pdp, collapsible }) {
   const n = pdp.nutrition
+  const [all, setAll] = useState(false)
   if (!n) return null
+  const cut = collapsible && n.collapseAfter && !all
+  const rows = cut ? n.rows.slice(0, n.collapseAfter) : n.rows
+  const span = n.cols.length + 1
   return (
     <div className="px-5 sm:px-7 py-5 border-t" style={{ borderColor: C.line }}>
       <table className="w-full text-[13px]">
         <thead>
           <tr className="text-left" style={{ color: C.muted }}>
             <th className="font-semibold pb-2">Nutrients</th>
-            {n.cols.map((c) => <th key={c} className="font-semibold pb-2 text-right">{c}</th>)}
+            {n.cols.map((c) => <th key={c} className="font-semibold pb-2 pl-2 text-right whitespace-nowrap text-[12px]">{c}</th>)}
           </tr>
         </thead>
         <tbody>
-          {n.rows.map(([name, ...vals]) => {
-            const sub = name.startsWith('  ')
+          {rows.map(([name, ...vals], r) => {
+            if (!vals.length && name.startsWith('~')) {
+              return <tr key={r}><td colSpan={span} className="pb-2 pl-4 text-[12px]" style={{ color: C.muted }}>{name.slice(1)}</td></tr>
+            }
+            if (!vals.length) {
+              return (
+                <tr key={r} className="border-t" style={{ borderColor: C.line }}>
+                  <td colSpan={span} className="pt-4 pb-1.5">
+                    <span className="lp-step font-brand font-extrabold uppercase tracking-wider text-[12px]" style={{ color: 'var(--lp-acc)' }}>{name}</span>
+                  </td>
+                </tr>
+              )
+            }
+            const hl = name.startsWith('*')
+            const label = hl ? name.slice(1) : name
+            const sub = label.startsWith('  ')
             return (
-              <tr key={name} className="border-t" style={{ borderColor: C.line }}>
-                <td className={`py-1.5 ${sub ? 'pl-4' : 'font-semibold'}`} style={sub ? { color: C.muted } : undefined}>{name.trim()}</td>
-                {vals.map((v, i) => <td key={i} className="py-1.5 text-right tabular-nums">{v}</td>)}
+              <tr key={r} className="border-t" style={{ borderColor: C.line, background: hl ? 'var(--lp-popSoft)' : undefined }}>
+                <td className={`py-1.5 ${hl ? 'pl-2 font-bold' : sub ? 'pl-4' : 'font-semibold'}`} style={hl ? { color: 'var(--lp-acc4)' } : sub ? { color: C.muted } : undefined}>{label.trim()}</td>
+                {vals.map((v, i) => <td key={i} className={`py-1.5 pl-2 text-right tabular-nums ${hl ? 'font-bold' : ''} ${hl && i === vals.length - 1 ? 'pr-2' : ''}`}>{v}</td>)}
               </tr>
             )
           })}
         </tbody>
       </table>
-      {n.note && <p className="text-[11px] mt-3 leading-relaxed" style={{ color: C.muted }}>{n.note}</p>}
+      {collapsible && n.collapseAfter && (
+        <button onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-4 w-full rounded-full border-2 py-3 text-[12.5px] font-brand font-bold uppercase tracking-wider transition hover:bg-[color:var(--lp-tint2)]" style={{ borderColor: 'var(--lp-acc)', color: 'var(--lp-acc)' }}>
+          {all ? 'Show less ▴' : `${n.moreLabel || 'Show full table'} ▾`}
+        </button>
+      )}
+      {n.note && (!cut) && <p className="text-[11px] mt-3 leading-relaxed" style={{ color: C.muted }}>{n.note}</p>}
     </div>
   )
 }
@@ -1260,7 +1291,7 @@ function Ticker({ items }) {
   const run = [...items, ...items, ...items, ...items]
   return (
     <div className="overflow-hidden border-y-2" style={{ background: 'var(--lp-pop)', borderColor: 'var(--lp-acc5)', color: 'var(--lp-acc5)' }} aria-label={items.join(', ')}>
-      <div className="flex w-max animate-marquee py-2.5" aria-hidden="true">
+      <div className="flex w-max animate-marquee py-2.5" style={{ animationDuration: '150s' }} aria-hidden="true">
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0">
             {run.map((t, i) => (
@@ -1296,6 +1327,119 @@ function Testing({ data }) {
         </div>
         {data.note && <p className="text-center text-[12px] mt-5" style={{ color: C.muted }}>{data.note}</p>}
       </div>
+    </section>
+  )
+}
+
+/* ── Hook lines: three loud statements under the hero ── */
+function Hooks({ data }) {
+  return (
+    <section className="py-16 lg:py-20" style={{ background: 'var(--lp-popSoft)' }}>
+      <div className="container-x grid lg:grid-cols-3 gap-5">
+        {data.map((h, i) => (
+          <div key={h.h} className="relative rounded-[26px] bg-white border-2 p-7 pt-9 shadow-[6px_7px_0_var(--lp-acc4)]" style={{ borderColor: 'var(--lp-acc)' }}>
+            <span className="absolute -top-4 left-6 rounded-full px-3 py-1 text-[12px] font-brand font-extrabold uppercase tracking-widest" style={{ background: 'var(--lp-acc)', color: 'var(--lp-pop)' }}>0{i + 1}</span>
+            <h3 className="lp-step font-display text-[30px] leading-[1.1]" style={{ color: 'var(--lp-acc)' }}>{h.h}</h3>
+            <p className="text-[16px] mt-3 leading-relaxed" style={{ color: '#2B3442' }}>{h.b}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ── Low purine: its own band ── */
+function LowPurine({ data }) {
+  return (
+    <section style={{ background: 'var(--lp-pop)' }}>
+      <div className="lp-stripes h-5" />
+      <div className="container-x py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-center">
+        <div>
+          <div className="flex items-center gap-4">
+            <Hex name="shield" fancy className="shrink-0 w-[84px] h-[84px]" />
+            <SectionHead eyebrow={data.eyebrow} title={data.title} left />
+          </div>
+          <p className="text-[18px] mt-6 leading-relaxed" style={{ color: 'var(--lp-acc5)' }}>{data.body}</p>
+        </div>
+        <ol className="space-y-3">
+          {data.points.map((pt, i) => (
+            <li key={pt.h} className="flex items-start gap-4 rounded-[22px] bg-white border-2 p-5" style={{ borderColor: 'var(--lp-acc)' }}>
+              <span className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-brand font-extrabold text-[15px]" style={{ background: 'var(--lp-acc)', color: 'var(--lp-pop)' }}>{i + 1}</span>
+              <span>
+                <span className="block font-brand font-extrabold uppercase tracking-wide text-[15px]">{pt.h}</span>
+                <span className="block text-[15px] mt-1" style={{ color: C.muted }}>{pt.b}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="lp-stripes h-5" />
+    </section>
+  )
+}
+
+/* ── Training: what a scoop gives someone who trains ── */
+function Training({ data }) {
+  return (
+    <section className="py-20 bg-white">
+      <div className="container-x">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
+        <div className="mt-10 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-5">
+          <div className="relative rounded-[28px] overflow-hidden min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
+            <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
+            {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {data.tiles.map((t) => (
+              <div key={t.h} className="rounded-[26px] border-2 p-6" style={{ borderColor: 'var(--lp-line)', background: 'var(--lp-page)' }}>
+                <div className="text-[13px] font-brand font-extrabold uppercase tracking-[0.18em]" style={{ color: C.muted }}>{t.h}</div>
+                <div className="lp-step font-display text-[52px] leading-none mt-4" style={{ color: 'var(--lp-acc)', fontSize: 'clamp(34px, 4vw, 46px)' }}>{t.value}</div>
+                <div className="h-2.5 rounded-full mt-3" style={{ background: 'var(--lp-pop)', boxShadow: 'inset 0 0 0 1.5px var(--lp-acc)' }} />
+                <p className="text-[14.5px] mt-3 leading-relaxed" style={{ color: '#2B3442' }}>{t.b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        {data.note && <p className="text-center text-[12px] mt-6 max-w-3xl mx-auto leading-relaxed" style={{ color: C.muted }}>{data.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+/* ── Ways to use: sideways slider on the blue band ── */
+function Ways({ data }) {
+  const ref = useRef(null)
+  const move = (d) => ref.current?.scrollBy({ left: d * 300, behavior: 'smooth' })
+  const arrow = 'w-11 h-11 rounded-full border-2 text-xl flex items-center justify-center transition hover:bg-[color:var(--lp-pop)] hover:text-[color:var(--lp-acc5)]'
+  return (
+    <section className="text-white" style={{ background: 'linear-gradient(135deg, var(--lp-acc) 0%, var(--lp-acc3) 55%, var(--lp-acc5) 100%)' }}>
+      <div className="lp-stripes h-5" />
+      <div className="py-20">
+        <div className="container-x flex items-end justify-between gap-6">
+          <SectionHead eyebrow={data.eyebrow} title={data.title} sub={null} left light />
+          <div className="hidden sm:flex gap-2 shrink-0" style={{ color: 'var(--lp-pop)' }}>
+            <button onClick={() => move(-1)} aria-label="Previous" className={arrow} style={{ borderColor: 'var(--lp-pop)' }}>←</button>
+            <button onClick={() => move(1)} aria-label="Next" className={arrow} style={{ borderColor: 'var(--lp-pop)' }}>→</button>
+          </div>
+        </div>
+        {data.sub && <p className="container-x text-[17px] mt-3 text-white/90">{data.sub}</p>}
+        <div ref={ref} className="mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {data.items.map((it, i) => (
+            <article key={it.h} className="snap-start shrink-0 w-[260px] sm:w-[290px]">
+              <div className="relative aspect-square rounded-[24px] overflow-hidden flex items-center justify-center" style={{ background: 'var(--lp-pop)' }}>
+                {it.image
+                  ? <Picture src={it.image} alt={it.alt || it.h} loading="lazy" className="w-full h-full object-cover" />
+                  : <Hex name={it.icon} fancy className="w-28 h-28" />}
+                <span className="absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-brand font-extrabold uppercase tracking-widest" style={{ background: 'var(--lp-acc5)', color: 'var(--lp-pop)' }}>0{i + 1}</span>
+              </div>
+              <h3 className="lp-step font-display text-[30px] leading-none mt-5 text-center" style={{ color: 'var(--lp-pop)' }}>{it.h}</h3>
+              <p className="text-[15px] mt-2 text-center text-white/90 leading-snug px-2">{it.b}</p>
+            </article>
+          ))}
+        </div>
+        {data.note && <p className="container-x text-[12.5px] mt-6 text-white/75 max-w-3xl">{data.note}</p>}
+      </div>
+      <div className="lp-stripes h-5" />
     </section>
   )
 }
