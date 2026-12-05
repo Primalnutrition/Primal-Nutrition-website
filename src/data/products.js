@@ -1913,9 +1913,9 @@ const allProducts = [
     shopCategory: 'protein',
     theme: 'light',
     servings: 27,
-    image: '/products/proton/01-front-sq.jpg',
+    image: '/products/proton/00-front-v2.jpg',
     gallery: [
-      '/products/proton/01-front-sq.jpg',
+      '/products/proton/00-front-v2.jpg',
       '/products/proton/aplus/more-than-protein.jpg',
       '/products/proton/aplus/dessert.jpg',
       '/products/proton/aplus/stone-sq.jpg',
@@ -2153,7 +2153,7 @@ const allProducts = [
       ],
       pills: ['No sucralose', '0 g sugar', 'Vegetarian'],
       flavours: [
-        { id: 'proton-fermented-yeast-protein', label: 'Chocolate Hazelnut Crunch', image: '/products/proton/01-front-sq.jpg' },
+        { id: 'proton-fermented-yeast-protein', label: 'Chocolate Hazelnut Crunch', image: '/products/proton/00-front-v2.jpg' },
         // No pouch art yet: colour tiles with initials until renders exist.
         { id: 'proton-shaken-espresso', label: 'Shaken Espresso Coffee', swatch: '#6B4226', comingSoon: true },
         { id: 'proton-iced-strawberry-milk', label: 'Iced Strawberry Milk', swatch: '#E58AA4', comingSoon: true },
