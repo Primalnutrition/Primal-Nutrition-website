@@ -409,3 +409,29 @@
     transform: none !important;
   }
 }
+
+
+/* ── Light PDP, "wide" retro headings (PROTON) ─────────────────────────────
+   Michroma (a Eurostile Extended revival) stands in for the pouch's Eurostile Extended Black. Headings on the
+   light canvas are butter-cream with a blue outline + hard shadow (sticker
+   look); headings on blue bands are plain butter-cream. */
+.lp-wide .lp-h,
+.lp-wide .lp-h-on,
+.lp-wide .lp-step {
+  font-family: 'Michroma', 'Sora', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.lp-wide .lp-h {
+  font-size: clamp(25px, 3.5vw, 40px);
+  line-height: 1.15;
+  color: var(--lp-acc);
+  -webkit-text-stroke: 1.2px var(--lp-acc);
+}
+.lp-wide .lp-h-on {
+  font-size: clamp(25px, 3.5vw, 40px);
+  line-height: 1.15;
+  color: var(--lp-pop);
+  -webkit-text-stroke: 1.2px var(--lp-pop);
+}
+.lp-wide .lp-step { font-size: clamp(16px, 2vw, 21px); line-height: 1.15; -webkit-text-stroke: 0.8px currentColor; }

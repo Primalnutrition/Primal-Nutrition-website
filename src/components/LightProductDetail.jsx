@@ -40,6 +40,8 @@ const PALETTE = {
   onAcc: '#FFE3D6',     // eyebrow text on accent backgrounds
   glow: 'rgba(236,119,71,0.55)',
   shadow: 'rgba(120,40,10,0.5)',
+  pop: '#FDEDE4',       // badge / highlight fill (PROTON: pouch butter-cream)
+  popSoft: '#FFF6F0',
 }
 const paletteVars = (over = {}) =>
   Object.fromEntries(Object.entries({ ...PALETTE, ...over }).map(([k, v]) => [`--lp-${k}`, v]))
@@ -113,7 +115,7 @@ export default function LightProductDetail({ productId }) {
   const go = (d) => setIdx((i) => (i + d + gallery.length) % gallery.length)
 
   return (
-    <div style={{ ...paletteVars(pdp.palette), background: C.page, color: C.ink }} className={`font-sans ${comingSoon ? '' : 'pb-24'}`}>
+    <div style={{ ...paletteVars(pdp.palette), background: C.page, color: C.ink }} className={`font-sans ${pdp.wide ? 'lp-wide' : ''} ${comingSoon ? '' : 'pb-24'}`}>
       {/* Black band behind the fixed site header + announcement strip */}
       <div className="bg-[#0A0A0A] text-white">
         <div className="h-16 lg:h-20" />
@@ -181,8 +183,14 @@ export default function LightProductDetail({ productId }) {
               <span className="w-6 h-[2px]" style={{ background: C.muted }} />
               {pdp.eyebrow}
             </div>
-            <h1 className="font-display text-[64px] sm:text-[84px] leading-[0.9] tracking-tight mt-3">{product.name}</h1>
-            <div className="font-display text-[26px] sm:text-[30px] leading-none mt-1" style={{ color: C.coral }}>{product.subtitle}</div>
+            {pdp.wordmark ? (
+              <h1 className="mt-4">
+                <Picture src={pdp.wordmark} alt={product.name} className="block w-full max-w-[460px] rounded-[18px] shadow-[0_14px_30px_-16px_var(--lp-shadow)]" />
+              </h1>
+            ) : (
+              <h1 className="font-display text-[64px] sm:text-[84px] leading-[0.9] tracking-tight mt-3">{product.name}</h1>
+            )}
+            <div className={`font-display text-[26px] sm:text-[30px] leading-none ${pdp.wordmark ? 'mt-4' : 'mt-1'}`} style={{ color: C.coral }}>{product.subtitle}</div>
 
             {comingSoon ? (
               <div className="mt-6 inline-flex items-center gap-3 rounded-full px-5 py-3 text-white font-brand font-bold uppercase tracking-[0.18em] text-[14px]" style={{ background: C.coral }}>
@@ -394,6 +402,8 @@ export default function LightProductDetail({ productId }) {
       </div>
       </section>
 
+      {pdp.inside && <InsideSlider data={pdp.inside} />}
+
       {/* ── Why it works ─────────────────────────────────── */}
       {pdp.benefits && (
         <section className="py-20" style={{ background: 'var(--lp-tint)' }}>
@@ -423,6 +433,9 @@ export default function LightProductDetail({ productId }) {
           </div>
         </section>
       )}
+
+      {pdp.madeHow && <MadeHow data={pdp.madeHow} />}
+      {pdp.complete && <CompleteProtein data={pdp.complete} />}
 
       {/* ── Recipes: scrolling image + recipe rows ───────── */}
       {pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
@@ -497,6 +510,7 @@ export default function LightProductDetail({ productId }) {
       </section>
 
       {pdp.comparison && <Comparison data={pdp.comparison} />}
+      {pdp.compare3 && <Compare3 data={pdp.compare3} packImage={product.image} />}
 
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
@@ -569,7 +583,7 @@ function SectionHead({ eyebrow, title, sub, left, bigEyebrow, light }) {
   return (
     <div className={left ? '' : 'text-center max-w-2xl mx-auto'}>
       {eyebrow && <div className={`${bigEyebrow ? 'text-[15px] sm:text-[17px]' : 'text-[12px]'} font-brand font-bold uppercase tracking-[0.25em]`} style={{ color: light ? 'var(--lp-onAcc)' : C.coral }}>{eyebrow}</div>}
-      {title && <h2 className="font-display text-[44px] sm:text-[56px] leading-[0.95] mt-2">{title}</h2>}
+      {title && <h2 className={`${light ? 'lp-h-on' : 'lp-h'} font-display text-[44px] sm:text-[56px] leading-[0.95] mt-2`}>{title}</h2>}
       {sub && <p className="text-[17px] mt-3" style={{ color: C.muted }}>{sub}</p>}
     </div>
   )
@@ -915,6 +929,171 @@ function Teaser({ t, onOpen }) {
         <button onClick={onOpen} className="mx-auto rounded-full text-white font-brand font-bold uppercase tracking-[0.15em] text-[14px] px-8 py-4 hover:opacity-90 transition" style={{ background: '#5A1A3E' }}>
           Take a look →
         </button>
+      </div>
+    </section>
+  )
+}
+
+
+/* ── Retro hexagon badges (PROTON) ─────────────────────────
+   Same idea as the cream hexagon icons on the back of the pouch. */
+const HEX_ICONS = {
+  yeast: <><circle cx="9" cy="14.5" r="6" /><circle cx="17.5" cy="7" r="4" /><circle cx="7.5" cy="13" r="1" fill="currentColor" /></>,
+  cocoa: <><path d="M12 2c4 3 6 7 6 10s-2 7-6 10c-4-3-6-7-6-10s2-7 6-10z" /><path d="M12 2v20M9 5.5c-1 4-1 9 0 13M15 5.5c1 4 1 9 0 13" /></>,
+  leaf: <><path d="M5 19C5 10 10 5 20 4c0 10-5 16-13 16" /><path d="M5 19c3-5 6-8 10-10" /></>,
+  enzyme: <><path d="M19 7.5A9 9 0 1 0 19 16.5L11 12z" /><circle cx="20.5" cy="12" r="1.4" fill="currentColor" /></>,
+  bolt: <path d="M13 2 5 13h6l-1 9 8-11h-6l1-9z" />,
+  molecule: <><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z" /><circle cx="12" cy="3.5" r="1.7" fill="currentColor" /><circle cx="19.4" cy="16.25" r="1.7" fill="currentColor" /><circle cx="4.6" cy="16.25" r="1.7" fill="currentColor" /></>,
+  shield: <><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
+  vat: <><path d="M6 4h12v13a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><path d="M6 9h12" /><circle cx="10" cy="13" r="1" fill="currentColor" /><circle cx="14" cy="15.5" r="1" fill="currentColor" /></>,
+  extract: <><circle cx="7" cy="12" r="4.5" /><path d="M13 12h8M18 9l3 3-3 3" /></>,
+  filter: <path d="M4 4h16l-6 8v6l-4 2v-8z" />,
+  test: <><path d="M9 2h6M10 2v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V2" /><path d="m9 15.5 2 2 4-4" /></>,
+}
+
+function Hex({ name, className = 'w-16 h-16' }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="var(--lp-pop)" stroke="var(--lp-acc)" strokeWidth="2.5" strokeLinejoin="round" />
+      <g transform="translate(18 18) scale(1.1667)" fill="none" stroke="var(--lp-acc)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--lp-acc)' }}>
+        {HEX_ICONS[name]}
+      </g>
+    </svg>
+  )
+}
+
+/* ── What's inside: sideways slider, one card per ingredient ── */
+function InsideSlider({ data }) {
+  const ref = useRef(null)
+  const move = (d) => ref.current?.scrollBy({ left: d * 280, behavior: 'smooth' })
+  const arrow = 'w-11 h-11 rounded-full border-2 text-xl flex items-center justify-center transition bg-white hover:bg-[color:var(--lp-acc)] hover:text-white'
+  return (
+    <section className="py-16 lg:py-20 bg-white">
+      <div className="container-x">
+        <div className="flex items-end justify-between gap-6">
+          <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} left />
+          <div className="hidden sm:flex gap-2 shrink-0" style={{ color: 'var(--lp-acc)' }}>
+            <button onClick={() => move(-1)} aria-label="Previous" className={arrow} style={{ borderColor: 'var(--lp-acc)' }}>←</button>
+            <button onClick={() => move(1)} aria-label="Next" className={arrow} style={{ borderColor: 'var(--lp-acc)' }}>→</button>
+          </div>
+        </div>
+      </div>
+      <div ref={ref} className="mt-10 flex gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {data.items.map((it, i) => (
+          <article key={it.name} className="snap-start shrink-0 w-[250px] sm:w-[270px] rounded-[26px] border-2 p-6 text-center" style={{ borderColor: 'var(--lp-line)', background: 'var(--lp-page)' }}>
+            <div className="relative mx-auto w-[168px] h-[168px] rounded-full overflow-hidden flex items-center justify-center" style={{ background: 'var(--lp-pop)', boxShadow: 'inset 0 0 0 3px var(--lp-acc)' }}>
+              {it.image
+                ? <Picture src={it.image} alt={it.name} loading="lazy" className="w-full h-full object-cover" />
+                : <Hex name={it.icon} className="w-24 h-24" />}
+            </div>
+            <div className="mt-5 text-[11px] font-brand font-bold uppercase tracking-[0.25em]" style={{ color: 'var(--lp-acc)' }}>0{i + 1}{it.amount ? ` · ${it.amount}` : ''}</div>
+            <h3 className="font-brand font-extrabold uppercase tracking-wide text-[17px] leading-tight mt-1.5">{it.name}</h3>
+            <p className="text-[14px] mt-2 leading-snug" style={{ color: C.muted }}>{it.line}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ── How the protein is made: boxed steps on the deep pouch colour ── */
+function MadeHow({ data }) {
+  return (
+    <section className="py-20 text-white" style={{ background: 'linear-gradient(160deg, var(--lp-acc3), var(--lp-acc5))' }}>
+      <div className="container-x max-w-4xl">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} light />
+        {data.sub && <p className="text-center text-[17px] mt-4 max-w-2xl mx-auto text-white/90">{data.sub}</p>}
+        <ol className="mt-10 rounded-[28px] border-2 divide-y-2" style={{ borderColor: 'var(--lp-pop)' }}>
+          {data.steps.map((st, i) => (
+            <li key={st.h} className="flex items-center gap-5 px-5 sm:px-8 py-6" style={{ borderColor: 'var(--lp-pop)' }}>
+              <Hex name={st.icon} className="shrink-0 w-14 h-14 sm:w-16 sm:h-16" />
+              <div>
+                <div className="lp-step font-display text-[30px] leading-none" style={{ color: 'var(--lp-pop)' }}>
+                  <span className="opacity-60 mr-2">0{i + 1}</span>{st.h}
+                </div>
+                <p className="text-[15px] sm:text-[16px] mt-1.5 text-white/90">{st.b}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {data.note && <p className="text-center text-[12px] mt-4 text-white/70">{data.note}</p>}
+      </div>
+    </section>
+  )
+}
+
+/* ── Complete protein: the nine essential amino acids, from the pack ── */
+function CompleteProtein({ data }) {
+  const max = Math.max(...data.aminos.map((a) => a.g))
+  return (
+    <section className="py-20" style={{ background: 'var(--lp-tint)' }}>
+      <div className="container-x grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 items-center">
+        <div>
+          <SectionHead eyebrow={data.eyebrow} title={data.title} left />
+          <p className="text-[17px] mt-4 leading-relaxed" style={{ color: '#2B3442' }}>{data.body}</p>
+          <div className="grid grid-cols-2 gap-3 mt-7 max-w-md">
+            {data.stats.map((st) => (
+              <div key={st.label} className="rounded-[22px] border-2 px-5 py-4" style={{ background: 'var(--lp-pop)', borderColor: 'var(--lp-acc)' }}>
+                <div className="font-display text-[44px] leading-none" style={{ color: 'var(--lp-acc)' }}>{st.value}<span className="text-[22px] ml-1">{st.unit}</span></div>
+                <div className="text-[12px] font-brand font-bold uppercase tracking-[0.15em] mt-1.5" style={{ color: 'var(--lp-acc4)' }}>{st.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-[28px] bg-white border-2 p-5 sm:p-7" style={{ borderColor: 'var(--lp-line)' }}>
+          <div className="flex items-center justify-between text-[11px] font-brand font-bold uppercase tracking-[0.2em]" style={{ color: C.muted }}>
+            <span>Essential amino acid</span><span>g per scoop</span>
+          </div>
+          <ul className="mt-3 space-y-2.5">
+            {data.aminos.map((a) => (
+              <li key={a.name} className="grid grid-cols-[112px_1fr_44px] sm:grid-cols-[130px_1fr_48px] items-center gap-3 text-[14px]">
+                <span className="font-semibold">{a.name}{a.bcaa && <sup className="ml-0.5 text-[9px] font-bold" style={{ color: 'var(--lp-acc)' }}>BCAA</sup>}</span>
+                <span className="h-3 rounded-full overflow-hidden" style={{ background: 'var(--lp-tint3)' }}>
+                  <span className="block h-full rounded-full" style={{ width: `${(a.g / max) * 100}%`, background: a.bcaa ? 'var(--lp-acc)' : 'var(--lp-tint6)' }} />
+                </span>
+                <span className="text-right tabular-nums font-bold">{a.g.toFixed(2)}</span>
+              </li>
+            ))}
+          </ul>
+          {data.note && <p className="text-[11px] mt-4 leading-relaxed" style={{ color: C.muted }}>{data.note}</p>}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ── Three-way comparison (PROTON vs whey vs plant) ── */
+function Compare3({ data, packImage }) {
+  const cell = (v, own) => {
+    if (v === true) return <span className="mx-auto w-8 h-8 rounded-full flex items-center justify-center text-white text-[15px] font-bold" style={{ background: own ? 'var(--lp-acc)' : '#2B3442' }}>✓</span>
+    if (v === false) return <span className="mx-auto w-8 h-8 rounded-full border-2 flex items-center justify-center text-[13px] opacity-40" style={{ borderColor: 'currentColor' }}>✕</span>
+    return <span className="text-[11.5px] sm:text-[13px] leading-tight">{v}</span>
+  }
+  const grid = 'grid grid-cols-[1.15fr_1fr_1fr_1fr] sm:grid-cols-[1.4fr_1fr_1fr_1fr]'
+  return (
+    <section className="py-20" style={{ background: 'var(--lp-popSoft)' }}>
+      <div className="container-x max-w-4xl">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
+        <div className="mt-10">
+          <div className={`${grid} items-end text-center font-brand font-extrabold uppercase tracking-wider text-[12px] sm:text-[14px]`}>
+            <div />
+            <div className="rounded-t-[26px] bg-white pt-4 pb-3 px-2" style={{ color: 'var(--lp-acc)' }}>
+              <Picture src={packImage} alt="PROTON pouch" loading="lazy" className="mx-auto h-[72px] sm:h-[96px] w-auto object-contain mix-blend-multiply" />
+              <div className="mt-1">{data.cols[0]}</div>
+            </div>
+            <div className="pb-3">{data.cols[1]}</div>
+            <div className="pb-3">{data.cols[2]}</div>
+          </div>
+          {data.rows.map(([label, a, b, c], i) => (
+            <div key={label} className={`${grid} items-stretch text-center border-t border-dashed`} style={{ borderColor: 'var(--lp-acc)' }}>
+              <div className="py-4 pr-2 text-left font-brand font-bold uppercase tracking-wide text-[12px] sm:text-[14px] flex items-center">{label}</div>
+              <div className={`bg-white py-4 px-1.5 flex items-center justify-center ${i === data.rows.length - 1 ? 'rounded-b-[26px]' : ''}`}>{cell(a, true)}</div>
+              <div className="py-4 px-1.5 flex items-center justify-center">{cell(b)}</div>
+              <div className="py-4 px-1.5 flex items-center justify-center">{cell(c)}</div>
+            </div>
+          ))}
+        </div>
+        {data.note && <p className="text-center text-[12px] mt-6 max-w-2xl mx-auto leading-relaxed" style={{ color: C.muted }}>{data.note}</p>}
       </div>
     </section>
   )

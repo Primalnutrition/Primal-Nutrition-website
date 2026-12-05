@@ -1946,11 +1946,81 @@ const allProducts = [
     },
     pdp: {
       palette: {
-        page: '#F4F7FC', card: '#E8EEF8', line: '#D8E1EF', muted: '#566177',
+        page: '#EEF4FD', card: '#E3ECFA', line: '#CFDCF2', muted: '#566177',
         acc: '#1650C2', acc2: '#1347AD', acc3: '#0F3F9B', acc4: '#0C3582', acc5: '#0A2C6E',
         tint: '#DCE6F7', tint2: '#F1F5FC', tint3: '#E3EBF9', tint4: '#EEF3FB', tint5: '#F0F4FB', tint6: '#9DB7E8',
         select: '#F2F6FD', onAcc: '#EFE8A0',
         glow: 'rgba(22,80,194,0.45)', shadow: 'rgba(10,30,80,0.5)',
+        pop: '#EFE8A0', popSoft: '#F8F4CC',   // pouch butter-cream
+      },
+      // Wide retro headings (Michroma, close to the pouch's Eurostile Extended).
+      wide: true,
+      // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
+      wordmark: '/products/proton/wordmark.png',
+      // Slider under the hero. Add `image: '/products/proton/inside/…jpg'` to an
+      // item to replace its hexagon icon with a photo.
+      inside: {
+        eyebrow: 'Inside PROTON',
+        title: 'What is in every scoop',
+        items: [
+          { icon: 'yeast', name: 'Yeast protein isolate', amount: '25 g protein', line: 'The protein source: fermented yeast protein, 25.92 g protein per scoop.' },
+          { icon: 'cocoa', name: 'Organic alkalised cocoa powder', line: 'The chocolate in chocolate hazelnut crunch.' },
+          { icon: 'leaf', name: 'Monk fruit & stevia', line: 'The sweeteners. No sucralose and 0 g sugar.' },
+          { icon: 'enzyme', name: 'Digestive enzyme blend', amount: '299.7 mg', line: 'Protease, lactase, amylase, lipase and cellulase.' },
+          { icon: 'bolt', name: 'Creatine monohydrate', amount: '3 g', line: 'Built in, so no separate creatine tub is needed.' },
+          { icon: 'molecule', name: 'VitaPeak™ multivitamin', amount: '16 nutrients', line: '16 essential vitamins & minerals in every scoop.' },
+          { icon: 'shield', name: 'Low purine', line: 'RNA-reduced yeast protein, every batch tested.' },
+        ],
+      },
+      madeHow: {
+        eyebrow: 'From yeast to scoop',
+        title: 'How our protein is made',
+        sub: 'Yeast has made bread for thousands of years. Inside it is a complete protein.',
+        steps: [
+          { icon: 'vat', h: 'Ferment', b: 'Yeast is grown by fermentation.' },
+          { icon: 'extract', h: 'Isolate', b: 'The protein is separated from the yeast cells.' },
+          { icon: 'filter', h: 'Purify', b: 'RNA is reduced, which keeps it low purine, then it is filtered and dried.' },
+          { icon: 'test', h: 'Test', b: 'Every batch is tested.' },
+        ],
+      },
+      // Values are the essential amino acids from the "Typical amino acid
+      // profile" on the back of the pouch, per 36 g serve.
+      complete: {
+        eyebrow: 'All nine essentials',
+        title: 'A complete protein',
+        body: 'Your body cannot make the nine essential amino acids, so they have to come from food. PROTON has all nine in every scoop, including the three BCAAs: leucine, isoleucine and valine.',
+        stats: [
+          { value: '12.2', unit: 'g', label: 'Essential amino acids' },
+          { value: '5.7', unit: 'g', label: 'BCAAs' },
+        ],
+        aminos: [
+          { name: 'Leucine', g: 2.42, bcaa: true },
+          { name: 'Lysine', g: 2.42 },
+          { name: 'Valine', g: 1.71, bcaa: true },
+          { name: 'Isoleucine', g: 1.54, bcaa: true },
+          { name: 'Phenylalanine', g: 1.42 },
+          { name: 'Threonine', g: 1.36 },
+          { name: 'Histidine', g: 0.62 },
+          { name: 'Methionine', g: 0.45 },
+          { name: 'Tryptophan', g: 0.28 },
+        ],
+        note: 'Typical amino acid profile per 36 g serve, as printed on the pack. Totals are the sum of the values shown.',
+      },
+      // PROTON column: pack facts only. Whey / plant columns describe typical
+      // products in general terms. No PDCAAS figure until the spec sheet is on file.
+      compare3: {
+        eyebrow: 'Why switch',
+        title: 'PROTON vs whey vs plant',
+        cols: ['PROTON', 'Whey', 'Plant'],
+        rows: [
+          ['All 9 essential amino acids', true, true, 'Depends on the blend'],
+          ['Made without dairy ingredients', true, false, true],
+          ['3 g creatine built in', true, 'Usually separate', 'Usually separate'],
+          ['Digestive enzymes added', true, 'Some brands', 'Some brands'],
+          ['16 vitamins & minerals added', true, 'Rarely', 'Rarely'],
+          ['No sucralose', true, 'Often used', 'Varies'],
+        ],
+        note: 'Whey and plant columns describe typical products; check each label. PROTON is manufactured in a facility which also processes milk, soy and nut.',
       },
       heroClaim: 'Fermented yeast protein with 3 g creatine built in, a digestive enzyme matrix and VitaPeak™ multi-vitamin matrix. 25 g protein per scoop, 0 g sugar, no sucralose, in chocolate hazelnut crunch flavour.',
       metrics: [
