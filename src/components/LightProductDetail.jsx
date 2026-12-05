@@ -17,13 +17,40 @@ import Footer from './Footer.jsx'
  * printed pouch. Do not add claims here that are not on the label.
  */
 
-const C = {
+// Default palette = MAMMOTH (coral pouch). A product can override any key with
+// pdp.palette (e.g. PROTON uses its royal blue). Values are exposed as CSS
+// variables on the page root so every section, including sub-components, follows.
+const PALETTE = {
   page: '#FAF6F1',      // warm off-white canvas
   card: '#F1E7DC',      // cream image card
   line: '#E6DCD0',
-  ink: '#141414',
   muted: '#6B6259',
-  coral: '#EC7747',     // pouch bottom colour
+  acc: '#EC7747',       // pouch accent colour
+  acc2: '#E2683A',
+  acc3: '#D9592A',
+  acc4: '#C4501E',
+  acc5: '#B8451A',
+  tint: '#FCE0D4',      // section wash
+  tint2: '#FFF6F0',
+  tint3: '#FDEDE4',     // icon chips
+  tint4: '#FFF1EA',     // FAQ wash
+  tint5: '#FFF3EC',
+  tint6: '#F6AE8F',
+  select: '#FFF8F3',    // selected pack row
+  onAcc: '#FFE3D6',     // eyebrow text on accent backgrounds
+  glow: 'rgba(236,119,71,0.55)',
+  shadow: 'rgba(120,40,10,0.5)',
+}
+const paletteVars = (over = {}) =>
+  Object.fromEntries(Object.entries({ ...PALETTE, ...over }).map(([k, v]) => [`--lp-${k}`, v]))
+
+const C = {
+  page: 'var(--lp-page)',
+  card: 'var(--lp-card)',
+  line: 'var(--lp-line)',
+  ink: '#141414',
+  muted: 'var(--lp-muted)',
+  coral: 'var(--lp-acc)',
 }
 
 const TRUST_ICONS = {
@@ -50,6 +77,9 @@ export default function LightProductDetail({ productId }) {
   const variant = product?.variants.find((v) => v.id === variantId) || product?.variants[0]
   const pdp = product?.pdp || {}
   const gallery = product?.gallery?.length ? product.gallery : [product?.image]
+  const servings = product?.servings || 33
+  // Where the coming-soon state sends people (defaults to MAMMOTH's live flavour).
+  const fallback = pdp.comingSoonFallback || { id: 'mammoth-cream-of-rice', label: 'Shop Hazelnut Praline Tart' }
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -83,7 +113,7 @@ export default function LightProductDetail({ productId }) {
   const go = (d) => setIdx((i) => (i + d + gallery.length) % gallery.length)
 
   return (
-    <div style={{ background: C.page, color: C.ink }} className={`font-sans ${comingSoon ? '' : 'pb-24'}`}>
+    <div style={{ ...paletteVars(pdp.palette), background: C.page, color: C.ink }} className={`font-sans ${comingSoon ? '' : 'pb-24'}`}>
       {/* Black band behind the fixed site header + announcement strip */}
       <div className="bg-[#0A0A0A] text-white">
         <div className="h-16 lg:h-20" />
@@ -99,7 +129,7 @@ export default function LightProductDetail({ productId }) {
       </div>
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF6F0 45%, #FCE0D4 100%)' }}>
+      <section style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, var(--lp-tint2) 45%, var(--lp-tint) 100%)' }}>
       <div className="container-x pt-8 lg:pt-12 pb-16">
         <div className="text-[12px] mb-6" style={{ color: C.muted }}>
           <button onClick={() => navigate('home')} className="hover:underline">Home</button>
@@ -170,7 +200,7 @@ export default function LightProductDetail({ productId }) {
                   )}
                 </div>
                 <div className="text-[13px] font-brand font-semibold mt-2" style={{ color: C.coral }}>
-                  {33 * (variant.units || 1)} servings · {price(Math.round(variant.price / (33 * (variant.units || 1))))} per serving
+                  {servings * (variant.units || 1)} servings · {price(Math.round(variant.price / (servings * (variant.units || 1))))} per serving
                 </div>
                 <div className="text-[12px] mt-0.5" style={{ color: C.muted }}>MRP inclusive of all taxes · {variant.sub}</div>
               </>
@@ -251,9 +281,9 @@ export default function LightProductDetail({ productId }) {
                   Coming soon
                 </button>
                 <p className="text-[13px] mt-3" style={{ color: C.muted }}>
-                  {pdp.flavour} is not available to order yet.{' '}
-                  <button onClick={() => navigate('product', { id: 'mammoth-cream-of-rice' })} className="underline font-semibold" style={{ color: C.ink }}>
-                    Shop Hazelnut Praline Tart
+                  {pdp.comingSoonNote || `${pdp.flavour} is not available to order yet.`}{' '}
+                  <button onClick={() => navigate(fallback.id === 'shop' ? 'shop' : 'product', { id: fallback.id })} className="underline font-semibold" style={{ color: C.ink }}>
+                    {fallback.label}
                   </button>
                 </p>
               </div>
@@ -275,7 +305,7 @@ export default function LightProductDetail({ productId }) {
                             role="radio"
                             aria-checked={active}
                             onClick={() => setVariantId(v.id)}
-                            className={`relative text-left rounded-2xl border-2 px-4 py-3.5 flex items-center gap-3 transition ${active ? 'border-[#141414] bg-[#FFF8F3]' : 'border-[#E6DCD0] hover:border-[#141414]/40'}`}
+                            className={`relative text-left rounded-2xl border-2 px-4 py-3.5 flex items-center gap-3 transition ${active ? 'border-[#141414] bg-[color:var(--lp-select)]' : 'border-[color:var(--lp-line)] hover:border-[#141414]/40'}`}
                           >
                             <span className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? 'border-[#141414]' : 'border-[#BDB2A5]'}`}>
                               {active && <span className="w-2.5 h-2.5 rounded-full bg-[#141414]" />}
@@ -366,26 +396,26 @@ export default function LightProductDetail({ productId }) {
 
       {/* ── Why it works ─────────────────────────────────── */}
       {pdp.benefits && (
-        <section className="py-20" style={{ background: '#FCE0D4' }}>
+        <section className="py-20" style={{ background: 'var(--lp-tint)' }}>
           <div className="container-x">
             <SectionHead eyebrow={pdp.mechanism?.eyebrow} title={pdp.benefitsHeading} bigEyebrow />
             <div className={`mt-10 ${pdp.aplus?.benefits ? 'grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 items-center' : ''}`}>
             {pdp.aplus?.benefits && (
-              <Picture src={pdp.aplus.benefits.src} alt={pdp.aplus.benefits.alt} loading="lazy" className="w-full rounded-[28px] shadow-[0_30px_60px_-30px_rgba(120,40,10,0.5)]" />
+              <Picture src={pdp.aplus.benefits.src} alt={pdp.aplus.benefits.alt} loading="lazy" className="w-full rounded-[28px] shadow-[0_30px_60px_-30px_var(--lp-shadow)]" />
             )}
             <div className="grid sm:grid-cols-2 gap-4">
               {pdp.benefits.map((b) => (
                 <div
                   key={b.title}
-                  className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.55)] hover:bg-gradient-to-br hover:from-[#EC7747] hover:via-[#E2683A] hover:to-[#C4501E]"
+                  className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_var(--lp-glow)] hover:bg-gradient-to-br hover:from-[var(--lp-acc)] hover:via-[var(--lp-acc2)] hover:to-[var(--lp-acc4)]"
                 >
-                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#FDEDE4] transition-transform duration-300 group-hover:scale-110">
-                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-[#EC7747]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[color:var(--lp-tint3)] transition-transform duration-300 group-hover:scale-110">
+                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-[color:var(--lp-acc)]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       {BENEFIT_ICONS[b.icon]}
                     </svg>
                   </div>
                   <div className="font-display text-[28px] leading-none mt-4 transition-colors duration-300 group-hover:text-white">{b.title}</div>
-                  <p className="text-[15px] mt-2 text-[#6B6259] transition-colors duration-300 group-hover:text-white/90">{b.line}</p>
+                  <p className="text-[15px] mt-2 text-[color:var(--lp-muted)] transition-colors duration-300 group-hover:text-white/90">{b.line}</p>
                 </div>
               ))}
             </div>
@@ -399,7 +429,7 @@ export default function LightProductDetail({ productId }) {
 
       {/* ── How to prepare ───────────────────────────────── */}
       {pdp.protocol && (
-        <section className="py-20 text-white" style={{ background: 'linear-gradient(135deg, #EC7747 0%, #D9592A 55%, #B8451A 100%)' }}>
+        <section className="py-20 text-white" style={{ background: 'linear-gradient(135deg, var(--lp-acc) 0%, var(--lp-acc3) 55%, var(--lp-acc5) 100%)' }}>
           <div className="container-x grid lg:grid-cols-2 gap-12 items-center">
             {pdp.protocol.image && (
               <div className="rounded-[28px] overflow-hidden" style={{ background: C.card }}>
@@ -410,7 +440,7 @@ export default function LightProductDetail({ productId }) {
               <SectionHead eyebrow={pdp.protocol.eyebrow} title={pdp.protocol.title} left light />
               <ol className="mt-8 space-y-3">
                 {[pdp.protocol.when, pdp.protocol.how, pdp.protocol.withWhat].filter(Boolean).map((s, i) => (
-                  <li key={i} className="flex items-center gap-4 rounded-2xl p-4 shadow-sm" style={{ background: '#FFF6F0', color: C.ink }}>
+                  <li key={i} className="flex items-center gap-4 rounded-2xl p-4 shadow-sm" style={{ background: 'var(--lp-tint2)', color: C.ink }}>
                     <span className="shrink-0 w-12 h-12 rounded-xl bg-[#141414] text-white font-display text-[24px] flex items-center justify-center">0{i + 1}</span>
                     <span className="text-[16px]">{s}</span>
                   </li>
@@ -418,7 +448,7 @@ export default function LightProductDetail({ productId }) {
               </ol>
               {pdp.protocol.cycle && (
                 <p className="mt-4 text-[14px] rounded-2xl border border-white/40 px-4 py-3 text-white/90">
-                  <span className="font-bold text-white">Microwave: </span>
+                  <span className="font-bold text-white">{pdp.protocol.cycleLabel || 'Microwave'}: </span>
                   {pdp.protocol.cycle.replace(/^Or /, '')}
                 </p>
               )}
@@ -472,7 +502,7 @@ export default function LightProductDetail({ productId }) {
 
       {/* ── FAQ ──────────────────────────────────────────── */}
       {pdp.faq?.length > 0 && (
-        <section className="py-20" style={{ background: '#FFF1EA' }}>
+        <section className="py-20" style={{ background: 'var(--lp-tint4)' }}>
           <div className="container-x max-w-3xl">
             <SectionHead eyebrow="Questions" title="Asked & answered." />
             <div className="mt-10 divide-y" style={{ borderColor: C.line }}>
@@ -491,17 +521,17 @@ export default function LightProductDetail({ productId }) {
       )}
 
       {/* ── Closing CTA ──────────────────────────────────── */}
-      <section className="py-16 lg:py-20 text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A 60%, #B8451A)` }}>
+      <section className="py-16 lg:py-20 text-white" style={{ background: `linear-gradient(135deg, ${C.coral}, var(--lp-acc3) 60%, var(--lp-acc5))` }}>
         <div className={`container-x ${pdp.aplus?.closing ? 'grid lg:grid-cols-2 gap-10 items-center' : 'text-center'}`}>
           {pdp.aplus?.closing && (
             <Picture src={pdp.aplus.closing.src} alt={pdp.aplus.closing.alt} loading="lazy" className="w-full max-w-[520px] mx-auto rounded-[28px] shadow-[0_30px_60px_-25px_rgba(60,20,5,0.6)]" />
           )}
           <div className={pdp.aplus?.closing ? 'text-center lg:text-left' : ''}>
-            <div className="font-display text-[48px] sm:text-[64px] leading-[0.95]">{comingSoon ? 'Coming soon.' : 'Refuel. Recharge. Repeat.'}</div>
+            <div className="font-display text-[48px] sm:text-[64px] leading-[0.95]">{comingSoon ? 'Coming soon.' : pdp.closingTitle || 'Refuel. Recharge. Repeat.'}</div>
             {pdp.ctaLine && <p className="mt-3 text-[17px] text-white/90">{pdp.ctaLine}</p>}
             {comingSoon ? (
-              <button onClick={() => navigate('product', { id: 'mammoth-cream-of-rice' })} className="mt-7 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.15em] text-[15px] px-10 py-4 hover:bg-black transition">
-                Shop Hazelnut Praline Tart
+              <button onClick={() => navigate(fallback.id === 'shop' ? 'shop' : 'product', { id: fallback.id })} className="mt-7 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.15em] text-[15px] px-10 py-4 hover:bg-black transition">
+                {fallback.label}
               </button>
             ) : (
               <button onClick={add} className="mt-7 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.15em] text-[15px] px-10 py-4 hover:bg-black transition">
@@ -519,8 +549,8 @@ export default function LightProductDetail({ productId }) {
         <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[420px]">
           <button
             onClick={add}
-            className="w-full flex items-center justify-between gap-3 rounded-full pl-6 pr-2 py-2 text-white shadow-[0_18px_40px_-12px_rgba(120,40,10,0.65)] transition hover:scale-[1.02]"
-            style={{ background: `linear-gradient(135deg, ${C.coral}, #D9592A)` }}
+            className="w-full flex items-center justify-between gap-3 rounded-full pl-6 pr-2 py-2 text-white shadow-[0_18px_40px_-12px_var(--lp-shadow)] transition hover:scale-[1.02]"
+            style={{ background: `linear-gradient(135deg, ${C.coral}, var(--lp-acc3))` }}
             aria-label={`Buy now: ${product.name} ${variant.label}, ${price(variant.price)}`}
           >
             <span className="text-left leading-tight min-w-0">
@@ -538,7 +568,7 @@ export default function LightProductDetail({ productId }) {
 function SectionHead({ eyebrow, title, sub, left, bigEyebrow, light }) {
   return (
     <div className={left ? '' : 'text-center max-w-2xl mx-auto'}>
-      {eyebrow && <div className={`${bigEyebrow ? 'text-[15px] sm:text-[17px]' : 'text-[12px]'} font-brand font-bold uppercase tracking-[0.25em]`} style={{ color: light ? '#FFE3D6' : C.coral }}>{eyebrow}</div>}
+      {eyebrow && <div className={`${bigEyebrow ? 'text-[15px] sm:text-[17px]' : 'text-[12px]'} font-brand font-bold uppercase tracking-[0.25em]`} style={{ color: light ? 'var(--lp-onAcc)' : C.coral }}>{eyebrow}</div>}
       {title && <h2 className="font-display text-[44px] sm:text-[56px] leading-[0.95] mt-2">{title}</h2>}
       {sub && <p className="text-[17px] mt-3" style={{ color: C.muted }}>{sub}</p>}
     </div>
@@ -613,7 +643,7 @@ function RecipeImage({ item }) {
     return (
       <div
         className="w-full h-full min-h-[280px] flex flex-col items-center justify-center text-center p-8"
-        style={{ background: 'linear-gradient(160deg, #FFFFFF 0%, #FCE0D4 40%, #F6AE8F 75%, #EC7747 100%)' }}
+        style={{ background: 'linear-gradient(160deg, #FFFFFF 0%, var(--lp-tint) 40%, var(--lp-tint6) 75%, var(--lp-acc) 100%)' }}
         role="img"
         aria-label={item.alt || item.name}
       >
@@ -669,7 +699,7 @@ function RecipeCard({ item, total, cardRef }) {
         <ol className="mt-4 space-y-2">
           {item.steps.map((st, i) => (
             <li key={st.text} className="flex items-center gap-3 text-[14px]">
-              <span className="relative shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-[#FDEDE4] text-[#EC7747]">
+              <span className="relative shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-[color:var(--lp-tint3)] text-[color:var(--lp-acc)]">
                 <RIcon name={st.icon} className="w-6 h-6" />
                 <span className="absolute -top-1.5 -left-1.5 w-[18px] h-[18px] rounded-full bg-[#141414] text-white text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
               </span>
@@ -682,7 +712,7 @@ function RecipeCard({ item, total, cardRef }) {
           <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t" style={{ borderColor: C.line }}>
             {item.tags.map((t) => (
               <span key={t.label} className="inline-flex items-center gap-1.5 rounded-full bg-[#141414] text-white text-[12px] font-brand font-semibold px-3 py-1.5">
-                <RIcon name={t.icon} className="w-3.5 h-3.5 text-[#F6AE8F]" />
+                <RIcon name={t.icon} className="w-3.5 h-3.5 text-[color:var(--lp-tint6)]" />
                 {t.label}
               </span>
             ))}
@@ -732,12 +762,12 @@ function Recipes({ recipes }) {
   return (
     <section
       className="py-20 lg:py-28 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #FFF3EC 18%, #FCE0D4 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, var(--lp-tint5) 18%, var(--lp-tint) 100%)' }}
     >
       <div className="container-x">
         <SectionHead eyebrow={recipes.eyebrow} title={recipes.title?.join(' ')} sub={recipes.sub} />
         {recipes.leadImage && (
-          <Picture src={recipes.leadImage} alt={recipes.leadImageAlt || ''} loading="lazy" className="mt-10 w-full max-w-[560px] mx-auto rounded-[28px] shadow-[0_30px_70px_-35px_rgba(120,40,10,0.5)]" />
+          <Picture src={recipes.leadImage} alt={recipes.leadImageAlt || ''} loading="lazy" className="mt-10 w-full max-w-[560px] mx-auto rounded-[28px] shadow-[0_30px_70px_-35px_var(--lp-shadow)]" />
         )}
       </div>
 
@@ -801,13 +831,13 @@ function UseTile({ u }) {
     <div
       ref={ref}
       data-lit={lit || undefined}
-      className="group rounded-[22px] border px-4 py-5 text-center cursor-default transition-all duration-300 bg-white/85 border-[#E6DCD0] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.6)] hover:bg-gradient-to-br hover:from-[#EC7747] hover:via-[#E2683A] hover:to-[#C4501E] data-[lit]:-translate-y-1 data-[lit]:border-transparent data-[lit]:shadow-[0_18px_40px_-18px_rgba(236,119,71,0.6)] data-[lit]:bg-gradient-to-br data-[lit]:from-[#EC7747] data-[lit]:via-[#E2683A] data-[lit]:to-[#C4501E]"
+      className="group rounded-[22px] border px-4 py-5 text-center cursor-default transition-all duration-300 bg-white/85 border-[color:var(--lp-line)] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_18px_40px_-18px_var(--lp-glow)] hover:bg-gradient-to-br hover:from-[var(--lp-acc)] hover:via-[var(--lp-acc2)] hover:to-[var(--lp-acc4)] data-[lit]:-translate-y-1 data-[lit]:border-transparent data-[lit]:shadow-[0_18px_40px_-18px_var(--lp-glow)] data-[lit]:bg-gradient-to-br data-[lit]:from-[var(--lp-acc)] data-[lit]:via-[var(--lp-acc2)] data-[lit]:to-[var(--lp-acc4)]"
     >
-      <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center text-white bg-gradient-to-br from-[#EC7747] to-[#D9592A] transition-all duration-300 group-hover:scale-110 group-hover:bg-none group-hover:bg-white group-hover:text-[#EC7747] group-data-[lit]:scale-110 group-data-[lit]:bg-none group-data-[lit]:bg-white group-data-[lit]:text-[#EC7747]">
+      <span className="mx-auto w-14 h-14 rounded-full flex items-center justify-center text-white bg-gradient-to-br from-[var(--lp-acc)] to-[var(--lp-acc3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-none group-hover:bg-white group-hover:text-[color:var(--lp-acc)] group-data-[lit]:scale-110 group-data-[lit]:bg-none group-data-[lit]:bg-white group-data-[lit]:text-[color:var(--lp-acc)]">
         <RIcon name={u.icon} className="w-7 h-7" />
       </span>
       <div className="font-display text-[24px] leading-none mt-3 transition-colors duration-300 group-hover:text-white group-data-[lit]:text-white">{u.label}</div>
-      <div className="text-[12.5px] mt-1.5 text-[#6B6259] transition-colors duration-300 group-hover:text-white/90 group-data-[lit]:text-white/90">{u.line}</div>
+      <div className="text-[12.5px] mt-1.5 text-[color:var(--lp-muted)] transition-colors duration-300 group-hover:text-white/90 group-data-[lit]:text-white/90">{u.line}</div>
     </div>
   )
 }
@@ -854,12 +884,12 @@ function Comparison({ data }) {
           {data.rows.map(([label, icon, a, b]) => (
             <div key={label} className="grid grid-cols-[1fr_1.3fr_1.3fr] border-t text-[13px] sm:text-[15px]" style={{ borderColor: C.line }}>
               <div className="px-3 sm:px-6 py-4 font-brand font-bold flex items-start gap-2.5" style={{ background: C.page }}>
-                <span className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-[#FDEDE4] text-[#EC7747]">
+                <span className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-[color:var(--lp-tint3)] text-[color:var(--lp-acc)]">
                   <RIcon name={icon} className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
                 </span>
                 <span className="pt-1.5">{label}</span>
               </div>
-              <div className="px-3 sm:px-6 py-4 flex gap-2.5 bg-[#FFF6F0]"><span className="shrink-0 font-bold pt-0.5" style={{ color: '#1F6B3A' }}>✓</span><span className="pt-0.5">{a}</span></div>
+              <div className="px-3 sm:px-6 py-4 flex gap-2.5 bg-[color:var(--lp-tint2)]"><span className="shrink-0 font-bold pt-0.5" style={{ color: '#1F6B3A' }}>✓</span><span className="pt-0.5">{a}</span></div>
               <div className="px-3 sm:px-6 py-4 flex gap-2.5" style={{ color: C.muted }}><span className="shrink-0 pt-0.5">–</span><span className="pt-0.5">{b}</span></div>
             </div>
           ))}
