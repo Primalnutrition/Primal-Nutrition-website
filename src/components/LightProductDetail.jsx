@@ -74,6 +74,8 @@ export default function LightProductDetail({ productId }) {
   const [adding, setAdding] = useState(false)
   const [showBar, setShowBar] = useState(false)
   const [variantId, setVariantId] = useState(product?.variants[0]?.id)
+  const [zoomAt, setZoomAt] = useState(null) // gallery index open in the full-screen viewer
+  const swipe = useRef(null)
 
   const comingSoon = !!product?.comingSoon
   const variant = product?.variants.find((v) => v.id === variantId) || product?.variants[0]
@@ -99,16 +101,34 @@ export default function LightProductDetail({ productId }) {
   // Warm the rest of the gallery so thumbnails switch instantly, and use the
   // product's own tab icon while its page is open.
   useEffect(() => {
-    const imgs = (gallery || []).slice(1).map((src) => {
+    const warm = (src) => {
+      if (!src) return null
       const im = new Image()
       im.decoding = 'async'
       im.src = src.replace(/\.(png|jpe?g)$/i, '.avif')
       return im
-    })
+    }
+    const imgs = (gallery || []).slice(1).map(warm)
+    // The sideways sliders (ingredients, five ways) sit off screen, so lazy
+    // loading only starts them when someone scrolls there. Fetch them early,
+    // once the first screen has finished loading.
+    const later = [
+      ...(pdp.inside?.items || []).map((it) => it.image),
+      ...(pdp.ways?.items || []).map((it) => it.image),
+      pdp.training?.image,
+      ...Object.values(pdp.aplus || {}).map((a) => a?.src),
+      ...(pdp.recipes?.items || []).map((it) => it.image),
+    ].filter(Boolean)
+    const run = () => later.forEach((src) => imgs.push(warm(src)))
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200))
+    const start = () => idle(run)
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
     const link = document.querySelector('link[rel="icon"]')
     const prev = link?.getAttribute('href')
     if (link && pdp.favicon) { link.setAttribute('href', pdp.favicon); link.setAttribute('type', 'image/png') }
     return () => {
+      window.removeEventListener('load', start)
       imgs.length = 0
       if (link && pdp.favicon && prev) { link.setAttribute('href', prev); link.setAttribute('type', 'image/svg+xml') }
     }
@@ -187,14 +207,32 @@ export default function LightProductDetail({ productId }) {
                 </button>
               ))}
             </div>
-            <div className="relative w-full min-w-0 rounded-[28px] overflow-hidden aspect-square" style={{ background: C.card }}>
-              <Picture
-                src={gallery[idx]}
-                alt={`${product.name} ${product.subtitle}`}
-                className="w-full h-full object-cover"
-                loading="eager"
-                fetchPriority="high"
-              />
+            <div
+              className="relative w-full min-w-0 rounded-[28px] overflow-hidden aspect-square touch-pan-y"
+              style={{ background: C.card }}
+              onTouchStart={(e) => { swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
+              onTouchEnd={(e) => {
+                const s0 = swipe.current
+                swipe.current = null
+                if (!s0) return
+                const dx = e.changedTouches[0].clientX - s0.x
+                const dy = e.changedTouches[0].clientY - s0.y
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+              }}
+            >
+              <button type="button" onClick={() => setZoomAt(idx)} aria-label="Open image full screen" className="block w-full h-full cursor-zoom-in">
+                <Picture
+                  src={gallery[idx]}
+                  alt={`${product.name} ${product.subtitle}`}
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                  fetchPriority="high"
+                  draggable={false}
+                />
+              </button>
+              <span aria-hidden="true" className="absolute bottom-4 left-4 w-9 h-9 rounded-full bg-white/90 text-[#141414] shadow-sm flex items-center justify-center pointer-events-none">
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6" /></svg>
+              </span>
               {product.badge && idx === 0 && (
                 <span className="absolute top-4 left-4 text-[11px] font-brand font-bold uppercase tracking-widest text-white rounded-full px-3 py-1" style={{ background: C.coral }}>
                   {product.badge}
@@ -588,6 +626,8 @@ export default function LightProductDetail({ productId }) {
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
       {/* ── FAQ ──────────────────────────────────────────── */}
+      {pdp.testing && <Testing data={pdp.testing} />}
+
       {pdp.faq?.length > 0 && (
         <section className="py-20" style={{ background: 'var(--lp-tint4)' }}>
           <div className="container-x max-w-3xl">
@@ -607,7 +647,6 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
-      {pdp.testing && <Testing data={pdp.testing} />}
       {pdp.boughtTogether && <BoughtTogether data={pdp.boughtTogether} />}
 
       {/* ── Closing CTA ──────────────────────────────────── */}
@@ -633,6 +672,10 @@ export default function LightProductDetail({ productId }) {
       </section>
 
       <Footer />
+
+      {zoomAt !== null && (
+        <Lightbox images={gallery} start={zoomAt} alt={`${product.name} ${product.subtitle}`} onClose={(i) => { setIdx(i); setZoomAt(null) }} />
+      )}
 
       {/* ── Floating Buy now (always visible, bottom centre) ── */}
       {!comingSoon && (
@@ -1440,5 +1483,89 @@ function Ways({ data }) {
       </div>
       <div className="lp-stripes h-5" />
     </section>
+  )
+}
+
+/* ── Full-screen image viewer ─────────────────────────────
+   Swipe or arrows to move between images; tap/click to zoom in at that point,
+   then drag (or move the mouse) to look around; tap again to zoom out. */
+function Lightbox({ images, start, alt, onClose }) {
+  const [i, setI] = useState(start)
+  const [zoom, setZoom] = useState(false)
+  const [origin, setOrigin] = useState('50% 50%')
+  const box = useRef(null)
+  const touch = useRef(null)
+  const go = (d) => { setZoom(false); setI((n) => (n + d + images.length) % images.length) }
+  const close = () => onClose(i)
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') close()
+      else if (e.key === 'ArrowRight') go(1)
+      else if (e.key === 'ArrowLeft') go(-1)
+    }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
+  })
+
+  const pointTo = (x, y) => {
+    const r = box.current?.getBoundingClientRect()
+    if (!r) return
+    const px = Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100))
+    const py = Math.min(100, Math.max(0, ((y - r.top) / r.height) * 100))
+    setOrigin(`${px}% ${py}%`)
+  }
+
+  return (
+    <div className="fixed inset-0 z-[70] bg-[#05070d] text-white flex flex-col" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div className="flex items-center justify-between px-4 py-3 shrink-0">
+        <span className="text-[14px] font-brand font-semibold">{i + 1} / {images.length}</span>
+        <span className="hidden sm:block text-[12px] text-white/60">{zoom ? 'Move to look around · click to zoom out' : 'Click the image to zoom'}</span>
+        <button onClick={close} aria-label="Close" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-2xl flex items-center justify-center">×</button>
+      </div>
+      <div
+        ref={box}
+        className={`relative flex-1 min-h-0 overflow-hidden flex items-center justify-center ${zoom ? 'cursor-zoom-out touch-none' : 'cursor-zoom-in'}`}
+        onClick={(e) => { if (!zoom) pointTo(e.clientX, e.clientY); setZoom((z) => !z) }}
+        onMouseMove={(e) => zoom && pointTo(e.clientX, e.clientY)}
+        onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, moved: false } }}
+        onTouchMove={(e) => {
+          if (!touch.current) return
+          touch.current.moved = true
+          if (zoom) pointTo(e.touches[0].clientX, e.touches[0].clientY)
+        }}
+        onTouchEnd={(e) => {
+          const t = touch.current
+          touch.current = null
+          if (!t || zoom || !t.moved) return
+          const dx = e.changedTouches[0].clientX - t.x
+          if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1) }
+        }}
+      >
+        <Picture
+          key={images[i]}
+          src={images[i]}
+          alt={alt}
+          draggable={false}
+          className="max-w-full max-h-full object-contain select-none transition-transform duration-200 ease-out"
+          style={{ transform: zoom ? 'scale(2.4)' : 'none', transformOrigin: origin }}
+        />
+        {images.length > 1 && !zoom && (
+          <>
+            <button onClick={(e) => { e.stopPropagation(); go(-1) }} aria-label="Previous image" className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-[#141414] text-2xl flex items-center justify-center">‹</button>
+            <button onClick={(e) => { e.stopPropagation(); go(1) }} aria-label="Next image" className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-[#141414] text-2xl flex items-center justify-center">›</button>
+          </>
+        )}
+      </div>
+      <div className="shrink-0 flex gap-2 overflow-x-auto px-4 py-3 justify-start sm:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {images.map((src, n) => (
+          <button key={src} onClick={() => { setZoom(false); setI(n) }} aria-label={`Image ${n + 1}`} className={`shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 ${n === i ? 'border-white' : 'border-transparent opacity-50'}`}>
+            <Picture src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
