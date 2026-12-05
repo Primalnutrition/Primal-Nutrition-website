@@ -1935,7 +1935,7 @@ const allProducts = [
     badge: 'New',
     description: 'Fermented yeast protein in chocolate hazelnut crunch flavour. 25 g protein and 3 g creatine per scoop, with a digestive enzyme matrix and 16 vitamins & minerals. 1 kg, 27 servings.',
     variants: [
-      { id: 'proton-1kg', label: '1 kg pouch', sub: '27 servings · chocolate hazelnut crunch', price: 2499, units: 1 },
+      { id: 'proton-1kg', label: '1 kg pouch', sub: '27 servings · chocolate hazelnut crunch', price: 2499, compareAt: 3500, save: 'Save ₹1,001', units: 1 },
     ],
     mckinsey: {
       who: 'Adults who train',
@@ -1955,6 +1955,8 @@ const allProducts = [
       },
       // Wide retro headings (Michroma, close to the pouch's Eurostile Extended).
       wide: true,
+      heroDark: true,
+      priceNote: 'New launch price · first 100 orders only',
       // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
       wordmark: '/products/proton/wordmark.png',
       // Slider under the hero. Add `image: '/products/proton/inside/…jpg'` to an
@@ -2015,6 +2017,7 @@ const allProducts = [
         title: 'PROTON vs whey vs plant',
         mascot: '/products/proton/mascot/thumbs.jpg',
         cols: ['PROTON', 'Whey', 'Plant'],
+        colIcons: [null, 'milk', 'sprout'],
         rows: [
           ['All 9 essential amino acids', true, true, 'Depends on the blend'],
           ['Made without dairy ingredients', true, false, true],
@@ -2050,6 +2053,7 @@ const allProducts = [
         withWhat: 'Shake for 20 seconds.',
         cycle: 'Once a day, post-workout or with breakfast.',
         cycleLabel: 'When',
+        icons: ['scoop', 'glass', 'shaker'],
       },
       whoFor: [
         'Adults who train and want protein and creatine in one scoop',

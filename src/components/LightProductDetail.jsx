@@ -50,7 +50,7 @@ const C = {
   page: 'var(--lp-page)',
   card: 'var(--lp-card)',
   line: 'var(--lp-line)',
-  ink: '#141414',
+  ink: 'var(--lp-ink, #141414)',
   muted: 'var(--lp-muted)',
   coral: 'var(--lp-acc)',
 }
@@ -131,7 +131,7 @@ export default function LightProductDetail({ productId }) {
       </div>
 
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, var(--lp-tint2) 45%, var(--lp-tint) 100%)' }}>
+      <section className={pdp.heroDark ? 'lp-hero-dark' : ''} style={pdp.heroDark ? undefined : { background: 'linear-gradient(180deg, #FFFFFF 0%, var(--lp-tint2) 45%, var(--lp-tint) 100%)' }}>
       <div className="container-x pt-8 lg:pt-12 pb-16">
         <div className="text-[12px] mb-6" style={{ color: C.muted }}>
           <button onClick={() => navigate('home')} className="hover:underline">Home</button>
@@ -150,7 +150,7 @@ export default function LightProductDetail({ productId }) {
                   key={src}
                   onClick={() => setIdx(i)}
                   aria-label={`Image ${i + 1}`}
-                  className={`shrink-0 w-[68px] h-[68px] lg:w-[84px] lg:h-[84px] rounded-2xl overflow-hidden border-2 transition ${i === idx ? 'border-[#141414]' : 'border-transparent opacity-70 hover:opacity-100'}`}
+                  className={`shrink-0 w-[68px] h-[68px] lg:w-[84px] lg:h-[84px] rounded-2xl overflow-hidden border-2 transition ${i === idx ? 'lp-sel border-[#141414]' : 'border-transparent opacity-70 hover:opacity-100'}`}
                   style={{ background: C.card }}
                 >
                   <Picture src={src} alt="" className="w-full h-full object-cover" loading="lazy" />
@@ -190,7 +190,7 @@ export default function LightProductDetail({ productId }) {
             ) : (
               <h1 className="font-display text-[64px] sm:text-[84px] leading-[0.9] tracking-tight mt-3">{product.name}</h1>
             )}
-            <div className={`font-display text-[26px] sm:text-[30px] leading-none ${pdp.wordmark ? 'mt-4' : 'mt-1'}`} style={{ color: C.coral }}>{product.subtitle}</div>
+            <div className={`font-display text-[26px] sm:text-[30px] leading-none ${pdp.wordmark ? 'mt-4' : 'mt-1'}`} style={{ color: 'var(--lp-accText, var(--lp-acc))' }}>{product.subtitle}</div>
 
             {comingSoon ? (
               <div className="mt-6 inline-flex items-center gap-3 rounded-full px-5 py-3 text-white font-brand font-bold uppercase tracking-[0.18em] text-[14px]" style={{ background: C.coral }}>
@@ -201,20 +201,25 @@ export default function LightProductDetail({ productId }) {
                 <div className="flex flex-wrap items-baseline gap-3 mt-6">
                   <span className="text-[38px] font-brand font-extrabold leading-none">{price(variant.price)}</span>
                   {variant.compareAt && (
-                    <span className="text-lg line-through" style={{ color: C.muted }}>{price(variant.compareAt)}</span>
+                    <span className="text-lg line-through" style={{ color: C.muted }}><span className="text-[12px] font-brand font-bold uppercase tracking-wider mr-1.5 no-underline inline-block">MRP</span>{price(variant.compareAt)}</span>
                   )}
                   {variant.save && (
-                    <span className="text-[12px] font-brand font-bold text-white rounded-full px-2.5 py-1" style={{ background: C.coral }}>{variant.save}</span>
+                    <span className="text-[12px] font-brand font-bold rounded-full px-2.5 py-1" style={{ background: 'var(--lp-chip, var(--lp-acc))', color: 'var(--lp-chipText, #fff)' }}>{variant.save}</span>
                   )}
                 </div>
-                <div className="text-[13px] font-brand font-semibold mt-2" style={{ color: C.coral }}>
+                {pdp.priceNote && (
+                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border-2 border-dashed px-4 py-2 text-[13px] font-brand font-bold uppercase tracking-wide" style={{ borderColor: 'var(--lp-accText, var(--lp-acc))', color: 'var(--lp-accText, var(--lp-acc))' }}>
+                    <span aria-hidden="true">✦</span>{pdp.priceNote}
+                  </div>
+                )}
+                <div className="text-[13px] font-brand font-semibold mt-2" style={{ color: 'var(--lp-accText, var(--lp-acc))' }}>
                   {servings * (variant.units || 1)} servings · {price(Math.round(variant.price / (servings * (variant.units || 1))))} per serving
                 </div>
                 <div className="text-[12px] mt-0.5" style={{ color: C.muted }}>MRP inclusive of all taxes · {variant.sub}</div>
               </>
             )}
 
-            <p className="text-[18px] leading-relaxed mt-5" style={{ color: '#3B3631' }}>{pdp.heroClaim}</p>
+            <p className="text-[18px] leading-relaxed mt-5" style={{ color: 'var(--lp-body, #3B3631)' }}>{pdp.heroClaim}</p>
 
             {/* Flavour */}
             {pdp.flavour && (
@@ -233,7 +238,7 @@ export default function LightProductDetail({ productId }) {
                         aria-pressed={active}
                         className="inline-flex flex-col items-center"
                       >
-                        <div className={`relative w-[92px] h-[92px] rounded-2xl overflow-hidden border-2 transition ${active ? 'border-[#141414]' : 'border-transparent opacity-80 hover:opacity-100 hover:border-[#141414]/40'}`} style={{ background: C.card }}>
+                        <div className={`relative w-[92px] h-[92px] rounded-2xl overflow-hidden border-2 transition ${active ? 'lp-sel border-[#141414]' : 'border-transparent opacity-80 hover:opacity-100 hover:border-[#141414]/40'}`} style={{ background: C.card }}>
                           <Picture src={f.image} alt={f.label} className="w-full h-full object-cover" />
                           {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#141414] text-white text-[11px] flex items-center justify-center">✓</span>}
                           {f.comingSoon && (
@@ -250,7 +255,7 @@ export default function LightProductDetail({ productId }) {
 
             {/* Stats bar + nutrition toggle */}
             {pdp.quickStats && (
-              <div className="mt-7 rounded-[22px] border overflow-hidden" style={{ borderColor: C.line, background: '#fff' }}>
+              <div className="lp-card mt-7 rounded-[22px] border overflow-hidden" style={{ borderColor: C.line, background: '#fff' }}>
                 <div className="grid grid-cols-2 sm:grid-cols-[repeat(4,1fr)_auto]">
                   {pdp.quickStats.map((s, i) => (
                     <div key={s.label} className={`px-4 py-4 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t sm:border-t-0' : ''} ${i > 0 ? 'sm:border-l' : ''}`} style={{ borderColor: C.line }}>
@@ -296,7 +301,7 @@ export default function LightProductDetail({ productId }) {
                 </p>
               </div>
             ) : (
-              <div className="mt-7 rounded-[24px] p-4 sm:p-5 bg-white border" style={{ borderColor: C.line }}>
+              <div className="lp-card mt-7 rounded-[24px] p-4 sm:p-5 bg-white border" style={{ borderColor: C.line }}>
                 {product.variants.length > 1 && (
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2.5 px-1">
@@ -379,7 +384,7 @@ export default function LightProductDetail({ productId }) {
             {pdp.trustBadges?.length > 0 ? (
               <div className="mt-4 grid grid-cols-3 gap-2" aria-label="Certifications">
                 {pdp.trustBadges.map((b) => (
-                  <div key={b.title} className="rounded-2xl bg-white border px-2.5 py-3 text-center" style={{ borderColor: C.line }}>
+                  <div key={b.title} className="lp-card rounded-2xl bg-white border px-2.5 py-3 text-center" style={{ borderColor: C.line }}>
                     {b.logo ? (
                       <span className="mx-auto h-10 flex items-center justify-center">
                         <Picture src={b.logo} alt={`${b.title} logo`} className="max-h-10 max-w-[84px] w-auto object-contain" />
@@ -454,7 +459,14 @@ export default function LightProductDetail({ productId }) {
               <ol className="mt-8 space-y-3">
                 {[pdp.protocol.when, pdp.protocol.how, pdp.protocol.withWhat].filter(Boolean).map((s, i) => (
                   <li key={i} className="flex items-center gap-4 rounded-2xl p-4 shadow-sm" style={{ background: 'var(--lp-tint2)', color: C.ink }}>
-                    <span className="shrink-0 w-12 h-12 rounded-xl bg-[#141414] text-white font-display text-[24px] flex items-center justify-center">0{i + 1}</span>
+                    {pdp.protocol.icons?.[i] ? (
+                      <span className="relative shrink-0">
+                        <Hex name={pdp.protocol.icons[i]} fancy className="w-[68px] h-[68px]" />
+                        <span className="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-[#141414] text-white text-[11px] font-bold flex items-center justify-center">{i + 1}</span>
+                      </span>
+                    ) : (
+                      <span className="shrink-0 w-12 h-12 rounded-xl bg-[#141414] text-white font-display text-[24px] flex items-center justify-center">0{i + 1}</span>
+                    )}
                     <span className="text-[16px]">{s}</span>
                   </li>
                 ))}
@@ -948,16 +960,25 @@ const HEX_ICONS = {
   vat: <><path d="M6 4h12v13a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><path d="M6 9h12" /><circle cx="10" cy="13" r="1" fill="currentColor" /><circle cx="14" cy="15.5" r="1" fill="currentColor" /></>,
   extract: <><circle cx="7" cy="12" r="4.5" /><path d="M13 12h8M18 9l3 3-3 3" /></>,
   filter: <path d="M4 4h16l-6 8v6l-4 2v-8z" />,
+  scoop: <><path d="M3 9h10v4a5 5 0 0 1-10 0z" /><path d="M13 10.5h8" /></>,
+  glass: <><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z" /><path d="M6.6 9.5h10.8" /></>,
+  shaker: <><path d="M8 8h8l-1 13H9z" /><path d="M7 5h10v3H7z" /><path d="M10 2h4v3h-4z" /><path d="M10.5 12.5h3" /></>,
+  milk: <><path d="M10 2h4v4l2.5 3.5V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9.5L10 6z" /><path d="M7.5 13.5h9" /></>,
+  sprout: <><path d="M12 21v-8" /><path d="M12 12.5c0-4-3-6.5-7.5-6.5 0 4 3 6.5 7.5 6.5z" /><path d="M12 15c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z" /><path d="M7 21h10" /></>,
   test: <><path d="M9 2h6M10 2v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V2" /><path d="m9 15.5 2 2 4-4" /></>,
 }
 
-function Hex({ name, className = 'w-16 h-16' }) {
+// `fancy` = retro badge: double outline, tinted glyph and a sparkle.
+function Hex({ name, className = 'w-16 h-16', fancy }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" style={{ overflow: 'visible' }}>
+      {fancy && <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="var(--lp-acc5)" transform="translate(2.5 3)" />}
       <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="var(--lp-pop)" stroke="var(--lp-acc)" strokeWidth="2.5" strokeLinejoin="round" />
-      <g transform="translate(18 18) scale(1.1667)" fill="none" stroke="var(--lp-acc)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--lp-acc)' }}>
+      {fancy && <path d="M32 8.5 52.3 20.2v23.6L32 55.5 11.7 43.8V20.2z" fill="none" stroke="var(--lp-acc)" strokeWidth="1" strokeDasharray="2 2.6" strokeLinejoin="round" />}
+      <g transform={fancy ? 'translate(17 17) scale(1.25)' : 'translate(18 18) scale(1.1667)'} fill={fancy ? 'rgba(22,80,194,0.16)' : 'none'} stroke="var(--lp-acc)" strokeWidth={fancy ? 1.9 : 1.8} strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--lp-acc)' }}>
         {HEX_ICONS[name]}
       </g>
+      {fancy && <path d="M55 2c.6 3.6 1.4 4.4 5 5-3.6.6-4.4 1.4-5 5-.6-3.6-1.4-4.4-5-5 3.6-.6 4.4-1.4 5-5z" fill="var(--lp-pop)" stroke="var(--lp-acc)" strokeWidth="1" strokeLinejoin="round" />}
     </svg>
   )
 }
@@ -1009,7 +1030,7 @@ function MadeHow({ data }) {
         <ol className="mt-10 rounded-[28px] border-2 divide-y-2" style={{ borderColor: 'var(--lp-pop)' }}>
           {data.steps.map((st, i) => (
             <li key={st.h} className="flex items-center gap-5 px-5 sm:px-8 py-6" style={{ borderColor: 'var(--lp-pop)' }}>
-              <Hex name={st.icon} className="shrink-0 w-14 h-14 sm:w-16 sm:h-16" />
+              <Hex name={st.icon} fancy className="shrink-0 w-[68px] h-[68px] sm:w-[84px] sm:h-[84px]" />
               <div>
                 <div className="lp-step font-display text-[30px] leading-none" style={{ color: 'var(--lp-pop)' }}>
                   <span className="opacity-60 mr-2">0{i + 1}</span>{st.h}
@@ -1086,8 +1107,12 @@ function Compare3({ data, packImage }) {
               <Picture src={packImage} alt="PROTON pouch" loading="lazy" className="mx-auto h-[72px] sm:h-[96px] w-auto object-contain mix-blend-multiply" />
               <div className="mt-1">{data.cols[0]}</div>
             </div>
-            <div className="pb-3">{data.cols[1]}</div>
-            <div className="pb-3">{data.cols[2]}</div>
+            {[1, 2].map((n) => (
+              <div key={n} className="pb-3">
+                {data.colIcons?.[n] && <Hex name={data.colIcons[n]} fancy className="mx-auto w-[58px] h-[58px] sm:w-[72px] sm:h-[72px] mb-2" />}
+                {data.cols[n]}
+              </div>
+            ))}
           </div>
           {data.rows.map(([label, a, b, c], i) => (
             <div key={label} className={`${grid} items-stretch text-center border-t border-dashed`} style={{ borderColor: 'var(--lp-acc)' }}>
