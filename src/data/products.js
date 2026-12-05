@@ -2089,6 +2089,8 @@ const allProducts = [
       training: {
         eyebrow: 'For lifters, runners and players',
         title: 'Built for people who train',
+        image: '/products/proton/runners.jpg',
+        imageAlt: 'A woman and a man sprinting side by side under a clear blue sky',
         mascot: '/products/proton/mascot/jetpack.jpg',
         caption: 'For men and women who train.',
         tiles: [
