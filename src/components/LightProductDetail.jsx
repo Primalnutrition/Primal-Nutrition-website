@@ -195,7 +195,7 @@ export default function LightProductDetail({ productId }) {
                 loading="eager"
                 fetchPriority="high"
               />
-              {product.badge && (
+              {product.badge && idx === 0 && (
                 <span className="absolute top-4 left-4 text-[11px] font-brand font-bold uppercase tracking-widest text-white rounded-full px-3 py-1" style={{ background: C.coral }}>
                   {product.badge}
                 </span>
