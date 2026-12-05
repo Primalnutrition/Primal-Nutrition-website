@@ -6,8 +6,14 @@ import { usePage } from '../context/RouterContext.jsx'
    crop (1920×820, product on the right, open sky left) and a mobile crop
    (~1030×1526, product low, open sky on top), each as avif/webp/jpg. */
 const SLIDES = [
-  // MAMMOTH banners carry their own text and button in the artwork, so they
+  // PROTON and MAMMOTH banners carry their own text and button in the artwork, so they
   // render image-only and the whole slide is the link.
+  {
+    base: '/home/hero-proton',
+    baked: true,
+    alt: 'PROTON fermented yeast protein isolate: more than protein. 25 g protein, 3 g creatine, low purine. New launch price ₹2,499. Shop PROTON.',
+    to: { page: 'product', id: 'proton-fermented-yeast-protein' },
+  },
   {
     base: '/home/hero-mammoth-tart',
     baked: true,
