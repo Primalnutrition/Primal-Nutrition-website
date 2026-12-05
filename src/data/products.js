@@ -1956,6 +1956,10 @@ const allProducts = [
       // Wide retro headings (Michroma, close to the pouch's Eurostile Extended).
       wide: true,
       heroDark: true,
+      stripes: true,
+      hideWhoFor: true,
+      priceNoteShort: 'New launch price · first 100 orders',
+      ticker: ['25 g protein', 'Yeast protein isolate', 'Best tasting protein', '3 g creatine', 'Chocolate hazelnut crunch', 'Low purine', 'Added digestive enzymes', 'Added multivitamins'],
       priceNote: 'New launch price · first 100 orders only',
       // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
       wordmark: '/products/proton/wordmark-clear.png',
@@ -2115,6 +2119,10 @@ const allProducts = [
       pills: ['No sucralose', '0 g sugar', 'Vegetarian'],
       flavours: [
         { id: 'proton-fermented-yeast-protein', label: 'Chocolate Hazelnut Crunch', image: '/products/proton/01-front-sq.jpg' },
+        // No pouch art yet: colour tiles with initials until renders exist.
+        { id: 'proton-shaken-espresso', label: 'Shaken Espresso Coffee', swatch: '#6B4226', comingSoon: true },
+        { id: 'proton-iced-strawberry-milk', label: 'Iced Strawberry Milk', swatch: '#E58AA4', comingSoon: true },
+        { id: 'proton-saffron-pistachio-kulfi', label: 'Saffron Pistachio Kulfi', swatch: '#B9A23A', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 heaping scoop (36 g)',
       nutrition: {
@@ -2156,6 +2164,20 @@ const allProducts = [
       },
       ingredients: 'Fermented Yeast Protein, Creatine Monohydrate, Cocoa Powder, Digestive Enzymes (Protease, Lactase, Amylase, Lipase and Cellulase), Vitamins, Minerals, Sweetener (INS 960), Monk Fruit (Siraitia grosvenorii) and Nature Identical Flavouring Substances.',
       allergens: 'Manufactured in a facility which processes milk, soy and nut. This contains steviol glycosides (non-caloric sweetener). Not to exceed the recommended daily usage. Not for medicinal use.',
+      // Tests as stated by the brand (2026-12-05). Facility line is from the pack.
+      testing: {
+        eyebrow: 'Every batch',
+        title: 'Tested before it ships',
+        items: [
+          { icon: 'test', h: 'Heavy metals testing', b: 'Every batch is tested for lead, arsenic, mercury and cadmium.' },
+          { icon: 'shield', h: 'Aflatoxins testing', b: 'Every batch is tested for aflatoxins, toxins made by moulds that can grow on raw ingredients.' },
+          { icon: 'leaf', h: 'Pesticides screening', b: 'Every batch is screened for pesticide residues.' },
+          { icon: 'yeast', h: 'Microbial safety testing', b: 'Every batch is tested for harmful bacteria, yeast and mould.' },
+          { icon: 'filter', h: 'Low purine', b: 'PROTON uses RNA-reduced yeast protein, and every batch is tested.' },
+          { icon: 'vat', h: 'Made in a US FDA-registered facility', b: 'Manufactured in a US FDA-registered facility (Registration No. 15355341406) that is ISO 22000:2018 certified. FSSAI Lic. No. 13326998000382.' },
+        ],
+        note: 'Scan the QR code on the pouch for the batch report.',
+      },
       boughtTogether: {
         eyebrow: 'Protein + carbs',
         title: 'Frequently bought together',

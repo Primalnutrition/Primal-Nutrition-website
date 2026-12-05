@@ -464,3 +464,8 @@
   --lp-rule: var(--lp-line);
 }
 .lp-hero-dark .lp-sel { border-color: var(--lp-pop); }
+
+/* Hazard stripes from the top of the PROTON pouch. */
+.lp-stripes {
+  background-image: repeating-linear-gradient(-55deg, var(--lp-pop) 0 16px, var(--lp-acc4) 16px 32px);
+}

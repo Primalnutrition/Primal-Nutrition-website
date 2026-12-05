@@ -114,6 +114,18 @@ export default function LightProductDetail({ productId }) {
     }
   }, [productId])
 
+  // Benefit cards light up one at a time as they pass the middle of the screen.
+  useEffect(() => {
+    const cards = document.querySelectorAll('[data-litcard]')
+    if (!cards.length || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => (e.isIntersecting ? e.target.setAttribute('data-lit', '') : e.target.removeAttribute('data-lit'))),
+      { rootMargin: '-42% 0px -42% 0px' },
+    )
+    cards.forEach((c) => io.observe(c))
+    return () => io.disconnect()
+  }, [productId])
+
   useEffect(() => {
     const onScroll = () => setShowBar(!comingSoon && window.scrollY > 760)
     onScroll()
@@ -227,8 +239,11 @@ export default function LightProductDetail({ productId }) {
                   )}
                 </div>
                 {pdp.priceNote && (
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-full border-2 border-dashed px-4 py-2 text-[13px] font-brand font-bold uppercase tracking-wide" style={{ borderColor: 'var(--lp-accText, var(--lp-acc))', color: 'var(--lp-accText, var(--lp-acc))' }}>
-                    <span aria-hidden="true">✦</span>{pdp.priceNote}
+                  <div className="mt-4 inline-block max-w-full rounded-xl overflow-hidden shadow-[0_8px_18px_-10px_rgba(0,0,0,0.5)]">
+                    <div className="lp-stripes h-2.5" />
+                    <div className="px-4 py-2 text-[12.5px] sm:text-[13px] font-brand font-extrabold uppercase tracking-wide" style={{ background: 'var(--lp-pop)', color: 'var(--lp-acc5)' }}>
+                      {pdp.priceNote}
+                    </div>
                   </div>
                 )}
                 <div className="text-[13px] font-brand font-semibold mt-2" style={{ color: 'var(--lp-accText, var(--lp-acc))' }}>
@@ -244,10 +259,7 @@ export default function LightProductDetail({ productId }) {
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 border-y" style={{ borderColor: 'var(--lp-rule, var(--lp-line))' }}>
                 {pdp.heroIcons.map((h, n) => (
                   <div key={h.label} className={`py-4 px-2 text-center ${n % 2 ? 'border-l' : ''} ${n > 1 ? 'border-t sm:border-t-0' : ''} ${n > 0 ? 'sm:border-l' : ''}`} style={{ borderColor: 'var(--lp-rule, var(--lp-line))' }}>
-                    <svg viewBox="0 0 48 48" className="mx-auto w-12 h-12" aria-hidden="true" style={{ color: 'var(--lp-accText, var(--lp-acc))' }}>
-                      <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                      <g transform="translate(12 12)" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{HEX_ICONS[h.icon]}</g>
-                    </svg>
+                    <Hex name={h.icon} fancy className="mx-auto w-[60px] h-[60px]" />
                     <div className="text-[13.5px] font-brand font-bold mt-2 leading-tight">{h.label}</div>
                   </div>
                 ))}
@@ -266,13 +278,15 @@ export default function LightProductDetail({ productId }) {
                     return (
                       <button
                         key={f.id}
-                        onClick={() => !active && navigate('product', { id: f.id })}
+                        onClick={() => !active && productById(f.id) && navigate('product', { id: f.id })}
                         aria-label={`${f.label}${f.comingSoon ? ' (coming soon)' : ''}`}
                         aria-pressed={active}
                         className="inline-flex flex-col items-center"
                       >
                         <div className={`relative w-[92px] h-[92px] rounded-2xl overflow-hidden border-2 transition ${active ? 'lp-sel border-[#141414]' : 'border-transparent opacity-80 hover:opacity-100 hover:border-[#141414]/40'}`} style={{ background: C.card }}>
-                          <Picture src={f.image} alt={f.label} className="w-full h-full object-cover" />
+                          {f.image
+                            ? <Picture src={f.image} alt={f.label} className="w-full h-full object-cover" />
+                            : <span className="absolute inset-0 flex items-center justify-center pb-4 font-display text-[30px] text-white/95" style={{ background: f.swatch }}>{f.label.split(' ').map((w) => w[0]).join('').slice(0, 3)}</span>}
                           {active && <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#141414] text-white text-[11px] flex items-center justify-center">✓</span>}
                           {f.comingSoon && (
                             <span className="absolute inset-x-0 bottom-0 bg-[#141414]/85 text-white text-[9px] font-brand font-bold uppercase tracking-[0.15em] py-1 text-center">Coming soon</span>
@@ -313,11 +327,11 @@ export default function LightProductDetail({ productId }) {
             )}
 
             {/* Pills */}
-            <div className="flex flex-wrap items-center gap-2.5 mt-4">
+            <div className={`flex flex-wrap items-center gap-2.5 mt-4 ${pdp.wide ? 'justify-center' : ''}`}>
               {(pdp.pills || []).map((p) => (
-                <span key={p} className="text-[14px] font-semibold rounded-full px-4 py-2 bg-[#E8F3EC] text-[#1F6B3A]">✓ {p}</span>
+                <span key={p} className="text-[14px] font-semibold rounded-full px-4 py-2 bg-[#E8F3EC] text-[#1F6B3A] whitespace-nowrap">✓ {p}</span>
               ))}
-              {pdp.servingNote && <span className="text-[14px] ml-1" style={{ color: C.muted }}>{pdp.servingNote}</span>}
+              {pdp.servingNote && <span className={`text-[14px] ${pdp.wide ? 'basis-full text-center' : 'ml-1'}`} style={{ color: C.muted }}>{pdp.servingNote}</span>}
             </div>
 
             {/* Purchase */}
@@ -378,12 +392,12 @@ export default function LightProductDetail({ productId }) {
                 )}
 
                 <div className="grid grid-cols-2 gap-2 rounded-2xl p-1.5" style={{ background: C.page }}>
-                  <div className="rounded-xl bg-white shadow-sm px-4 py-3">
-                    <div className="font-brand font-bold text-[15px]">Cash on delivery</div>
+                  <div className="rounded-xl bg-white shadow-sm px-3 sm:px-4 py-3">
+                    <div className="font-brand font-bold text-[13.5px] sm:text-[15px] whitespace-nowrap">Cash on delivery</div>
                     <div className="text-[15px] mt-0.5">{price(variant.price)}</div>
                   </div>
-                  <div className="rounded-xl px-4 py-3">
-                    <div className="font-brand font-bold text-[15px]">Pay online</div>
+                  <div className="rounded-xl px-3 sm:px-4 py-3">
+                    <div className="font-brand font-bold text-[13.5px] sm:text-[15px] whitespace-nowrap">Pay online</div>
                     <div className="text-[15px] mt-0.5">
                       {price(variant.price - PREPAID_SAVING)}{' '}
                       <span className="text-[11px] font-bold text-white rounded-full px-2 py-0.5 ml-1" style={{ background: C.coral }}>−{price(PREPAID_SAVING)}</span>
@@ -400,9 +414,9 @@ export default function LightProductDetail({ productId }) {
                   </div>
                   <button
                     onClick={add}
-                    className="flex-1 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.15em] text-[15px] py-4 hover:bg-black transition"
+                    className="flex-1 min-w-0 rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-[13px] sm:text-[15px] px-3 py-4 whitespace-nowrap hover:bg-black transition"
                   >
-                    {adding ? '✓ Added' : `Add to cart · ${price(variant.price * qty)}`}
+                    {adding ? '✓ Added' : <><span className="sm:hidden">Add · {price(variant.price * qty)}</span><span className="hidden sm:inline">Add to cart · {price(variant.price * qty)}</span></>}
                   </button>
                 </div>
 
@@ -440,6 +454,9 @@ export default function LightProductDetail({ productId }) {
       </div>
       </section>
 
+      {pdp.stripes && <div className="lp-stripes h-5" />}
+      {pdp.ticker && <Ticker items={pdp.ticker} />}
+
       {pdp.inside && <InsideSlider data={pdp.inside} />}
 
       {/* ── Why it works ─────────────────────────────────── */}
@@ -455,7 +472,8 @@ export default function LightProductDetail({ productId }) {
               {pdp.benefits.map((b) => (
                 <div
                   key={b.title}
-                  className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_var(--lp-glow)] hover:bg-gradient-to-br hover:from-[var(--lp-acc)] hover:via-[var(--lp-acc2)] hover:to-[var(--lp-acc4)]"
+                  data-litcard={pdp.wide ? '' : undefined}
+                  className="group rounded-[22px] p-6 bg-white cursor-default transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_var(--lp-glow)] hover:bg-gradient-to-br hover:from-[var(--lp-acc)] hover:via-[var(--lp-acc2)] hover:to-[var(--lp-acc4)] data-[lit]:-translate-y-1 data-[lit]:shadow-[0_18px_40px_-18px_var(--lp-glow)] data-[lit]:bg-gradient-to-br data-[lit]:from-[var(--lp-acc)] data-[lit]:via-[var(--lp-acc2)] data-[lit]:to-[var(--lp-acc4)]"
                 >
                   {b.hex ? (
                     <Hex name={b.hex} fancy className="w-[68px] h-[68px] transition-transform duration-300 group-hover:scale-110" />
@@ -466,8 +484,8 @@ export default function LightProductDetail({ productId }) {
                     </svg>
                   </div>
                   )}
-                  <div className="font-display text-[28px] leading-none mt-4 transition-colors duration-300 group-hover:text-white">{b.title}</div>
-                  <p className="text-[15px] mt-2 text-[color:var(--lp-muted)] transition-colors duration-300 group-hover:text-white/90">{b.line}</p>
+                  <div className="font-display text-[28px] leading-none mt-4 transition-colors duration-300 group-hover:text-white group-data-[lit]:text-white">{b.title}</div>
+                  <p className="text-[15px] mt-2 text-[color:var(--lp-muted)] transition-colors duration-300 group-hover:text-white/90 group-data-[lit]:text-white/90">{b.line}</p>
                 </div>
               ))}
             </div>
@@ -519,11 +537,13 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
+      {pdp.compare3 && <Compare3 data={pdp.compare3} packImage={product.image} />}
+
       {/* ── Who it's for + full label ────────────────────── */}
       <section className="py-20">
         <div className="container-x grid lg:grid-cols-2 gap-6">
           <div className="flex flex-col gap-6">
-          <div className="rounded-[24px] bg-white border p-7" style={{ borderColor: C.line }}>
+          {!pdp.hideWhoFor && <div className="rounded-[24px] bg-white border p-7" style={{ borderColor: C.line }}>
             <div className="font-display text-[34px] leading-none">Made for</div>
             <ul className="mt-5 space-y-3">
               {(pdp.whoFor || []).map((w) => (
@@ -540,7 +560,7 @@ export default function LightProductDetail({ productId }) {
                 </ul>
               </>
             )}
-          </div>
+          </div>}
           {pdp.aplus?.nutrition && (
             <Picture src={pdp.aplus.nutrition.src} alt={pdp.aplus.nutrition.alt} loading="lazy" className="w-full rounded-[24px]" />
           )}
@@ -559,7 +579,6 @@ export default function LightProductDetail({ productId }) {
       </section>
 
       {pdp.comparison && <Comparison data={pdp.comparison} />}
-      {pdp.compare3 && <Compare3 data={pdp.compare3} packImage={product.image} />}
 
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
@@ -583,6 +602,7 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
+      {pdp.testing && <Testing data={pdp.testing} />}
       {pdp.boughtTogether && <BoughtTogether data={pdp.boughtTogether} />}
 
       {/* ── Closing CTA ──────────────────────────────────── */}
@@ -614,13 +634,14 @@ export default function LightProductDetail({ productId }) {
         <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-32px)] max-w-[420px]">
           <button
             onClick={add}
-            className="w-full flex items-center justify-between gap-3 rounded-full pl-6 pr-2 py-2 text-white shadow-[0_18px_40px_-12px_var(--lp-shadow)] transition hover:scale-[1.02]"
+            className={`relative overflow-hidden w-full flex items-center justify-between gap-3 rounded-full pl-6 pr-2 text-white shadow-[0_18px_40px_-12px_var(--lp-shadow)] transition hover:scale-[1.02] ${pdp.stripes ? 'pt-3.5 pb-2' : 'py-2'}`}
             style={{ background: `linear-gradient(135deg, ${C.coral}, var(--lp-acc3))` }}
             aria-label={`Buy now: ${product.name} ${variant.label}, ${price(variant.price)}`}
           >
+            {pdp.stripes && <span className="lp-stripes absolute inset-x-0 top-0 h-2" aria-hidden="true" />}
             <span className="text-left leading-tight min-w-0">
               <span className="block font-brand font-extrabold uppercase tracking-[0.14em] text-[15px]">{adding ? '✓ Added to cart' : 'Buy now'}</span>
-              <span className="block text-[12px] text-white/85 truncate">{variant.label} · {pdp.flavour}</span>
+              <span className="block text-[12px] text-white/85 truncate">{pdp.priceNote ? pdp.priceNoteShort || pdp.priceNote : `${variant.label} · ${pdp.flavour}`}</span>
             </span>
             <span className="shrink-0 rounded-full bg-[#141414] font-brand font-bold text-[15px] px-5 py-3">{price(variant.price)}</span>
           </button>
@@ -1065,8 +1086,9 @@ function InsideSlider({ data }) {
 /* ── How the protein is made: boxed steps on the deep pouch colour ── */
 function MadeHow({ data }) {
   return (
-    <section className="py-20 text-white" style={{ background: 'linear-gradient(160deg, var(--lp-acc3), var(--lp-acc5))' }}>
-      <div className="container-x max-w-4xl">
+    <section className="text-white" style={{ background: 'linear-gradient(160deg, var(--lp-acc3), var(--lp-acc5))' }}>
+      <div className="lp-stripes h-5" />
+      <div className="container-x max-w-4xl py-20">
         <SectionHead eyebrow={data.eyebrow} title={data.title} light />
         {data.sub && <p className="text-center text-[17px] mt-4 max-w-2xl mx-auto text-white/90">{data.sub}</p>}
         <ol className="mt-10 rounded-[28px] border-2 divide-y-2" style={{ borderColor: 'var(--lp-pop)' }}>
@@ -1084,6 +1106,7 @@ function MadeHow({ data }) {
         </ol>
         {data.note && <p className="text-center text-[12px] mt-4 text-white/70">{data.note}</p>}
       </div>
+      <div className="lp-stripes h-5" />
     </section>
   )
 }
@@ -1227,6 +1250,51 @@ function BoughtTogether({ data }) {
             {data.note && <p className="text-[11px] mt-3 text-center" style={{ color: C.muted }}>{data.note}</p>}
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ── Scrolling ticker in the pouch's cream strip ── */
+function Ticker({ items }) {
+  const run = [...items, ...items, ...items, ...items]
+  return (
+    <div className="overflow-hidden border-y-2" style={{ background: 'var(--lp-pop)', borderColor: 'var(--lp-acc5)', color: 'var(--lp-acc5)' }} aria-label={items.join(', ')}>
+      <div className="flex w-max animate-marquee py-2.5" aria-hidden="true">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0">
+            {run.map((t, i) => (
+              <span key={i} className="flex items-center font-brand font-extrabold uppercase tracking-[0.12em] text-[13px] sm:text-[14px] whitespace-nowrap">
+                <span className="px-5">{t}</span><span aria-hidden="true">•</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ── Batch testing accordion ── */
+function Testing({ data }) {
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="py-20" style={{ background: 'var(--lp-page)' }}>
+      <div className="container-x max-w-3xl">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
+        <div className="mt-10 space-y-3">
+          {data.items.map((it, i) => (
+            <div key={it.h} className="rounded-[20px] bg-white border-2 overflow-hidden" style={{ borderColor: open === i ? 'var(--lp-acc)' : 'var(--lp-line)' }}>
+              <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="w-full flex items-center gap-4 px-4 sm:px-5 py-3.5 text-left">
+                <Hex name={it.icon} fancy className="shrink-0 w-12 h-12" />
+                <span className="flex-1 font-brand font-extrabold uppercase tracking-wide text-[15px] sm:text-[16px]">{it.h}</span>
+                <span className="text-2xl leading-none" style={{ color: 'var(--lp-acc)' }}>{open === i ? '−' : '+'}</span>
+              </button>
+              {open === i && <p className="px-5 pb-5 pl-[84px] text-[15px] leading-relaxed" style={{ color: C.muted }}>{it.b}</p>}
+            </div>
+          ))}
+        </div>
+        {data.note && <p className="text-center text-[12px] mt-5" style={{ color: C.muted }}>{data.note}</p>}
       </div>
     </section>
   )
