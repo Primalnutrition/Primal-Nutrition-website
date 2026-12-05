@@ -1,6 +1,11 @@
 import { useRef } from 'react'
 import { products } from '../data/products.js'
 import ProductCard from './ProductCard.jsx'
+import HomeBrands from './HomeBrands.jsx'
+
+// Flagships lead the row; everything else keeps its catalogue order.
+const LEAD = ['trex-liquid', 'proton-fermented-yeast-protein', 'mammoth-cream-of-rice']
+const ordered = [...LEAD.map((id) => products.find((p) => p.id === id)).filter(Boolean), ...products.filter((p) => !LEAD.includes(p.id))]
 
 /* Every product in one swipeable row (scroll-snap on touch, arrows on desktop). */
 export default function HomeRange() {
@@ -12,6 +17,7 @@ export default function HomeRange() {
 
   return (
     <section id="range" className="py-20 lg:py-28 scroll-mt-20">
+      <HomeBrands />
       <div className="container-x">
         <div className="flex items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
@@ -30,7 +36,7 @@ export default function HomeRange() {
         ref={row}
         className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 lg:px-10 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {products.map((p) => (
+        {ordered.map((p) => (
           <div key={p.id} className="snap-start shrink-0 w-[78%] sm:w-[320px] flex [&>*]:w-full">
             <ProductCard product={p} />
           </div>

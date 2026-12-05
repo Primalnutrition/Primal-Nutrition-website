@@ -2256,14 +2256,21 @@ export const categories = [
 export const shopCategories = [
   { id: 'all', label: 'All products' },
   { id: 'trex', label: 'T-REX', sub: 'Shilajit 7-in-1 liquid' },
+  { id: 'protein', label: 'Protein', sub: 'PROTON yeast protein isolate' },
   { id: 'cream-of-rice', label: 'Cream of Rice', sub: 'MAMMOTH fast carbs' },
+  // A series, not a single shopCategory: listed by product id.
+  { id: 'rare-herbs', label: 'Rare Herb Series', sub: 'Herbal capsules', ids: ['trex-ginseng', 'trex-cordyceps', 'trex-tongkat', 'trex-royal-jelly', 'trex-maca', 'trex-liver'] },
   { id: 'strength', label: 'Strength & Performance', sub: 'Train harder, recover' },
   { id: 'vitality', label: 'Vitality & Sex Drive', sub: 'Drive, stamina, energy' },
   { id: 'liver', label: 'Liver Health & Detox', sub: 'Liver support' },
-  { id: 'protein', label: 'Protein', sub: 'PROTON yeast protein isolate' },
   { id: 'peptide', label: 'Muscle Peptide', sub: 'Coming soon', soon: true },
 ]
-export const productsInShopCategory = (id) => (id === 'all' ? products : products.filter((p) => p.shopCategory === id))
+export const productsInShopCategory = (id) => {
+  if (id === 'all') return products
+  const cat = shopCategories.find((c) => c.id === id)
+  if (cat?.ids) return cat.ids.map((pid) => products.find((p) => p.id === pid)).filter(Boolean)
+  return products.filter((p) => p.shopCategory === id)
+}
 
 /* Funnel tier reference for portfolio strategy */
 export const tiers = {
