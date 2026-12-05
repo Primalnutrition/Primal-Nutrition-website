@@ -200,9 +200,9 @@ export default function LightProductDetail({ productId }) {
                   {product.badge}
                 </span>
               )}
-              <button onClick={() => go(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow flex items-center justify-center hover:bg-white">‹</button>
-              <button onClick={() => go(1)} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow flex items-center justify-center hover:bg-white">›</button>
-              <span className="absolute bottom-4 right-4 text-[13px] font-brand font-semibold bg-white/95 rounded-full px-3.5 py-1.5 shadow-sm">
+              <button onClick={() => go(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#141414] shadow flex items-center justify-center hover:bg-white">‹</button>
+              <button onClick={() => go(1)} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-[#141414] shadow flex items-center justify-center hover:bg-white">›</button>
+              <span className="lp-card absolute bottom-4 right-4 text-[13px] font-brand font-semibold bg-white/95 rounded-full px-3.5 py-1.5 shadow-sm">
                 {idx + 1} <span style={{ color: C.muted }}>/ {gallery.length}</span>
               </span>
             </div>
@@ -1373,7 +1373,6 @@ function LowPurine({ data }) {
           ))}
         </ol>
       </div>
-      <div className="lp-stripes h-5" />
     </section>
   )
 }
@@ -1385,8 +1384,8 @@ function Training({ data }) {
       <div className="container-x">
         <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
         <div className="mt-10 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-5">
-          <div className="relative rounded-[28px] overflow-hidden min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
-            <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
+          <div className="relative rounded-[28px] overflow-hidden aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
+            <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover object-[center_30%]' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
             {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
           </div>
           <div className="grid sm:grid-cols-2 gap-5">
