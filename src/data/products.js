@@ -1962,14 +1962,15 @@ const allProducts = [
       inside: {
         eyebrow: 'Inside PROTON',
         title: 'What is in every scoop',
+        mascot: '/products/proton/mascot/scoop.jpg',
         items: [
-          { icon: 'yeast', name: 'Yeast protein isolate', amount: '25 g protein', line: 'The protein source: fermented yeast protein, 25.92 g protein per scoop.' },
-          { icon: 'cocoa', name: 'Organic alkalised cocoa powder', line: 'The chocolate in chocolate hazelnut crunch.' },
-          { icon: 'leaf', name: 'Monk fruit & stevia', line: 'The sweeteners. No sucralose and 0 g sugar.' },
-          { icon: 'enzyme', name: 'Digestive enzyme blend', amount: '299.7 mg', line: 'Protease, lactase, amylase, lipase and cellulase.' },
-          { icon: 'bolt', name: 'Creatine monohydrate', amount: '3 g', line: 'Built in, so no separate creatine tub is needed.' },
-          { icon: 'molecule', name: 'VitaPeak™ multivitamin', amount: '16 nutrients', line: '16 essential vitamins & minerals in every scoop.' },
-          { icon: 'shield', name: 'Low purine', line: 'RNA-reduced yeast protein, every batch tested.' },
+          { icon: 'yeast', image: '/products/proton/inside/yeast.jpg', name: 'Yeast protein isolate', amount: '25 g protein', line: 'The protein source: fermented yeast protein, 25.92 g protein per scoop.' },
+          { icon: 'cocoa', image: '/products/proton/inside/cocoa.jpg', name: 'Organic alkalised cocoa powder', line: 'The chocolate in chocolate hazelnut crunch.' },
+          { icon: 'leaf', image: '/products/proton/inside/monk-stevia.jpg', name: 'Monk fruit & stevia', line: 'The sweeteners. No sucralose and 0 g sugar.' },
+          { icon: 'enzyme', image: '/products/proton/inside/enzymes.jpg', name: 'Digestive enzyme blend', amount: '299.7 mg', line: 'Protease, lactase, amylase, lipase and cellulase.' },
+          { icon: 'bolt', image: '/products/proton/inside/creatine.jpg', name: 'Creatine monohydrate', amount: '3 g', line: 'Built in, so no separate creatine tub is needed.' },
+          { icon: 'molecule', image: '/products/proton/inside/vitamins.jpg', name: 'VitaPeak™ multivitamin', amount: '16 nutrients', line: '16 essential vitamins & minerals in every scoop.' },
+          { icon: 'shield', image: '/products/proton/inside/low-purine.jpg', name: 'Low purine', line: 'RNA-reduced yeast protein, every batch tested.' },
         ],
       },
       madeHow: {
@@ -1988,6 +1989,7 @@ const allProducts = [
       complete: {
         eyebrow: 'All nine essentials',
         title: 'A complete protein',
+        mascot: '/products/proton/mascot/flex.jpg',
         body: 'Your body cannot make the nine essential amino acids, so they have to come from food. PROTON has all nine in every scoop, including the three BCAAs: leucine, isoleucine and valine.',
         stats: [
           { value: '12.2', unit: 'g', label: 'Essential amino acids' },
@@ -2011,6 +2013,7 @@ const allProducts = [
       compare3: {
         eyebrow: 'Why switch',
         title: 'PROTON vs whey vs plant',
+        mascot: '/products/proton/mascot/thumbs.jpg',
         cols: ['PROTON', 'Whey', 'Plant'],
         rows: [
           ['All 9 essential amino acids', true, true, 'Depends on the blend'],

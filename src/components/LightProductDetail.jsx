@@ -971,7 +971,10 @@ function InsideSlider({ data }) {
     <section className="py-16 lg:py-20 bg-white">
       <div className="container-x">
         <div className="flex items-end justify-between gap-6">
-          <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} left />
+          <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+            {data.mascot && <Picture src={data.mascot} alt="" loading="lazy" className="shrink-0 w-[92px] sm:w-[130px] h-auto mix-blend-multiply" />}
+            <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} left />
+          </div>
           <div className="hidden sm:flex gap-2 shrink-0" style={{ color: 'var(--lp-acc)' }}>
             <button onClick={() => move(-1)} aria-label="Previous" className={arrow} style={{ borderColor: 'var(--lp-acc)' }}>←</button>
             <button onClick={() => move(1)} aria-label="Next" className={arrow} style={{ borderColor: 'var(--lp-acc)' }}>→</button>
@@ -1031,7 +1034,8 @@ function CompleteProtein({ data }) {
         <div>
           <SectionHead eyebrow={data.eyebrow} title={data.title} left />
           <p className="text-[17px] mt-4 leading-relaxed" style={{ color: '#2B3442' }}>{data.body}</p>
-          <div className="grid grid-cols-2 gap-3 mt-7 max-w-md">
+          {data.mascot && <Picture src={data.mascot} alt="" loading="lazy" className="float-right w-[120px] sm:w-[170px] h-auto mix-blend-multiply -mt-4 ml-3" />}
+          <div className="grid grid-cols-2 gap-3 mt-7 max-w-md clear-both">
             {data.stats.map((st) => (
               <div key={st.label} className="rounded-[22px] border-2 px-5 py-4" style={{ background: 'var(--lp-pop)', borderColor: 'var(--lp-acc)' }}>
                 <div className="font-display text-[44px] leading-none" style={{ color: 'var(--lp-acc)' }}>{st.value}<span className="text-[22px] ml-1">{st.unit}</span></div>
@@ -1073,6 +1077,7 @@ function Compare3({ data, packImage }) {
   return (
     <section className="py-20" style={{ background: 'var(--lp-popSoft)' }}>
       <div className="container-x max-w-4xl">
+        {data.mascot && <Picture src={data.mascot} alt="" loading="lazy" className="mx-auto w-[130px] sm:w-[160px] h-auto mix-blend-multiply mb-2" />}
         <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
         <div className="mt-10">
           <div className={`${grid} items-end text-center font-brand font-extrabold uppercase tracking-wider text-[12px] sm:text-[14px]`}>
