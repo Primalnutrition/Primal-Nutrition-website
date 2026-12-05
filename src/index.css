@@ -409,3 +409,63 @@
     transform: none !important;
   }
 }
+
+
+/* ── Light PDP, "wide" retro headings (PROTON) ─────────────────────────────
+   Michroma (a Eurostile Extended revival) stands in for the pouch's Eurostile Extended Black. Headings on the
+   light canvas are butter-cream with a blue outline + hard shadow (sticker
+   look); headings on blue bands are plain butter-cream. */
+.lp-wide .lp-h,
+.lp-wide .lp-h-on,
+.lp-wide .lp-step {
+  font-family: 'Michroma', 'Sora', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.lp-wide .lp-h {
+  font-size: clamp(25px, 3.5vw, 40px);
+  line-height: 1.15;
+  color: var(--lp-acc);
+  -webkit-text-stroke: 1.2px var(--lp-acc);
+}
+.lp-wide .lp-h-on {
+  font-size: clamp(25px, 3.5vw, 40px);
+  line-height: 1.15;
+  color: var(--lp-pop);
+  -webkit-text-stroke: 1.2px var(--lp-pop);
+}
+.lp-wide .lp-step { font-size: clamp(16px, 2vw, 21px); line-height: 1.15; -webkit-text-stroke: 0.8px currentColor; }
+
+/* Blue hero (PROTON): pouch blue with soft ring shapes, light text. White
+   cards inside it (.lp-card) switch back to the normal dark-on-white colours. */
+.lp-hero-dark {
+  color: #fff;
+  --lp-ink: #fff;
+  --lp-muted: #C7D6F5;
+  --lp-body: #EAF0FC;
+  --lp-accText: var(--lp-pop);
+  --lp-chip: var(--lp-pop);
+  --lp-chipText: var(--lp-acc5);
+  --lp-rule: rgba(255,255,255,0.28);
+  background-color: var(--lp-acc);
+  background-image:
+    radial-gradient(circle at 82% 30%, transparent 0 21%, rgba(255,255,255,0.09) 21.2% 33%, transparent 33.2%),
+    radial-gradient(circle at 12% 88%, transparent 0 26%, rgba(255,255,255,0.07) 26.2% 40%, transparent 40.2%),
+    radial-gradient(ellipse 60% 45% at 45% 10%, rgba(255,255,255,0.10), transparent 70%),
+    linear-gradient(180deg, var(--lp-acc) 0%, var(--lp-acc2) 100%);
+}
+.lp-hero-dark .lp-card {
+  color: #141414;
+  --lp-ink: #141414;
+  --lp-muted: #566177;
+  --lp-accText: var(--lp-acc);
+  --lp-chip: var(--lp-acc);
+  --lp-chipText: #fff;
+  --lp-rule: var(--lp-line);
+}
+.lp-hero-dark .lp-sel { border-color: var(--lp-pop); }
+
+/* Hazard stripes from the top of the PROTON pouch. */
+.lp-stripes {
+  background-image: repeating-linear-gradient(-55deg, var(--lp-pop) 0 16px, var(--lp-acc4) 16px 32px);
+}
