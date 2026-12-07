@@ -11,19 +11,25 @@ const SLIDES = [
   {
     base: '/home/hero-proton',
     baked: true,
-    alt: 'PROTON fermented yeast protein isolate: more than protein. 25 g protein, 3 g creatine, low purine. New launch price ₹2,499. Shop PROTON.',
+    alt: 'PROTON fermented yeast protein isolate: more than protein. 25 g protein and 3 g creatine in every scoop, with digestive enzymes, a multivitamin matrix, monk fruit and stevia. Low purine. Chocolate Hazelnut Crunch, 27 servings.',
     to: { page: 'product', id: 'proton-fermented-yeast-protein' },
   },
   {
-    base: '/home/hero-mammoth-tart',
+    base: '/home/hero-mammoth-athlete',
     baked: true,
-    alt: 'MAMMOTH Cream of Rice, Hazelnut Praline Tart: dessert for breakfast. 22 g fast carbs, 0 g added sugar, ready in 60 seconds. Shop now.',
+    alt: 'Fast carb fuel: MAMMOTH Cream of Rice gives you 22 g of fast-digesting carbohydrates per serve, with zero added sugar.',
     to: { page: 'product', id: 'mammoth-cream-of-rice' },
   },
   {
-    base: '/home/hero-mammoth-fuel',
+    base: '/home/hero-mammoth-flavours',
     baked: true,
-    alt: 'MAMMOTH Cream of Rice: tastes like dessert, fuels like a meal. Hazelnut Praline Tart. Shop now.',
+    alt: 'MAMMOTH Cream of Rice: rich texture, dessert taste. Ready in 60 seconds, smooth texture, zero added sugar, gluten free.',
+    to: { page: 'product', id: 'mammoth-cream-of-rice' },
+  },
+  {
+    base: '/home/hero-mammoth-gym',
+    baked: true,
+    alt: 'MAMMOTH Cream of Rice: fast carbs, zero added sugar, no more bland meals. 22 g of fast-digesting carbohydrates per serve.',
     to: { page: 'product', id: 'mammoth-cream-of-rice' },
   },
   {

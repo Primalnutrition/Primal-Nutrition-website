@@ -115,6 +115,7 @@ export default function LightProductDetail({ productId }) {
     const later = [
       ...(pdp.inside?.items || []).map((it) => it.image),
       ...(pdp.ways?.items || []).map((it) => it.image),
+      ...(pdp.process?.items || []).map((it) => it.image),
       pdp.training?.image,
       ...Object.values(pdp.aplus || {}).map((a) => a?.src),
       ...(pdp.recipes?.items || []).map((it) => it.image),
@@ -498,6 +499,8 @@ export default function LightProductDetail({ productId }) {
       {pdp.hooks && <Hooks data={pdp.hooks} />}
 
       {pdp.inside && <InsideSlider data={pdp.inside} />}
+      {pdp.fuelFirst && pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
+      {pdp.fuelFirst && pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
 
       {/* ── Why it works ─────────────────────────────────── */}
       {pdp.benefits && (
@@ -534,14 +537,14 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
-      {pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
+      {!pdp.fuelFirst && pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
       {pdp.madeHow && <MadeHow data={pdp.madeHow} />}
       {pdp.complete && <CompleteProtein data={pdp.complete} />}
       {pdp.training && <Training data={pdp.training} />}
       {pdp.ways && <Ways data={pdp.ways} />}
 
       {/* ── Recipes: scrolling image + recipe rows ───────── */}
-      {pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
+      {!pdp.fuelFirst && pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
 
       {/* ── How to prepare ───────────────────────────────── */}
       {pdp.protocol && (
@@ -626,6 +629,7 @@ export default function LightProductDetail({ productId }) {
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
       {/* ── FAQ ──────────────────────────────────────────── */}
+      {pdp.process && <Ways data={pdp.process} />}
       {pdp.testing && <Testing data={pdp.testing} />}
 
       {pdp.faq?.length > 0 && (
@@ -1004,6 +1008,21 @@ function UseTile({ u }) {
 
 // Generic, unbranded oats pouch drawn in SVG: a comparison with "regular oats"
 // as a category, never a specific competitor's pack.
+function OatsBowl() {
+  return (
+    <svg viewBox="0 0 96 80" className="h-[64px] sm:h-[84px] w-auto shrink-0" aria-hidden="true">
+      <ellipse cx="48" cy="34" rx="38" ry="12" fill="#F3E3BF" stroke="#5C4A2A" strokeWidth="2.5" />
+      <g fill="#D9B872" stroke="#8A6B2E" strokeWidth="1">
+        <ellipse cx="30" cy="32" rx="6" ry="3" transform="rotate(-20 30 32)" /><ellipse cx="44" cy="29" rx="6" ry="3" transform="rotate(15 44 29)" />
+        <ellipse cx="58" cy="33" rx="6" ry="3" transform="rotate(-10 58 33)" /><ellipse cx="68" cy="30" rx="5" ry="2.5" transform="rotate(25 68 30)" />
+        <ellipse cx="38" cy="37" rx="5.5" ry="2.8" transform="rotate(30 38 37)" /><ellipse cx="52" cy="38" rx="5.5" ry="2.8" transform="rotate(-25 52 38)" />
+      </g>
+      <path d="M10 36c2 22 16 36 38 36s36-14 38-36" fill="#C99A4A" stroke="#5C4A2A" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M34 74h28" stroke="#5C4A2A" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function OatsPack() {
   return (
     <svg viewBox="0 0 80 100" className="h-[84px] sm:h-[104px] w-auto" aria-hidden="true">
@@ -1025,7 +1044,7 @@ function Comparison({ data }) {
     <section className="py-20 bg-white">
       <div className="container-x max-w-5xl">
         <SectionHead eyebrow={data.eyebrow} title={data.title} />
-        <div className="mt-10 rounded-[28px] border overflow-hidden" style={{ borderColor: C.line }}>
+        <div className="mt-10 rounded-[28px] border-2 border-[#141414] overflow-hidden shadow-[6px_7px_0_var(--lp-acc4)]">
           <div className="grid grid-cols-[1fr_1.3fr_1.3fr] text-[12px] sm:text-[14px] font-brand font-bold uppercase tracking-wider">
             <div className="px-4 sm:px-6 py-4" style={{ background: C.page }} />
             <div className="px-3 sm:px-6 py-4 text-white flex flex-col sm:flex-row items-center sm:items-center gap-2 sm:gap-4 text-center sm:text-left" style={{ background: C.coral }}>
@@ -1036,21 +1055,21 @@ function Comparison({ data }) {
               )}
               <span>{data.cols[0]}</span>
             </div>
-            <div className="px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left" style={{ background: '#EFE9E2', color: C.muted }}>
-              <OatsPack />
+            <div className="px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left" style={{ background: '#E9D7B4', color: '#5C4A2A' }}>
+              <OatsBowl />
               <span>{data.cols[1]}</span>
             </div>
           </div>
           {data.rows.map(([label, icon, a, b]) => (
             <div key={label} className="grid grid-cols-[1fr_1.3fr_1.3fr] border-t text-[13px] sm:text-[15px]" style={{ borderColor: C.line }}>
               <div className="px-3 sm:px-6 py-4 font-brand font-bold flex items-start gap-2.5" style={{ background: C.page }}>
-                <span className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-[color:var(--lp-tint3)] text-[color:var(--lp-acc)]">
-                  <RIcon name={icon} className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
+                <span className="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white border-2 border-[#141414] shadow-[2px_3px_0_#141414]" style={{ background: 'var(--lp-acc)' }}>
+                  <RIcon name={icon} className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]" />
                 </span>
-                <span className="pt-1.5">{label}</span>
+                <span className="pt-1.5 sm:pt-2 font-display text-[19px] sm:text-[24px] leading-none tracking-wide uppercase">{label}</span>
               </div>
-              <div className="px-3 sm:px-6 py-4 flex gap-2.5 bg-[color:var(--lp-tint2)]"><span className="shrink-0 font-bold pt-0.5" style={{ color: '#1F6B3A' }}>✓</span><span className="pt-0.5">{a}</span></div>
-              <div className="px-3 sm:px-6 py-4 flex gap-2.5" style={{ color: C.muted }}><span className="shrink-0 pt-0.5">–</span><span className="pt-0.5">{b}</span></div>
+              <div className="px-3 sm:px-6 py-4 flex gap-2.5 bg-[color:var(--lp-tint2)] font-semibold"><span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-white text-[13px] font-bold" style={{ background: '#1F8A4C' }}>✓</span><span className="pt-0.5">{a}</span></div>
+              <div className="px-3 sm:px-6 py-4 flex gap-2.5" style={{ color: '#6B5A3C', background: '#FBF5E8' }}><span className="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold" style={{ background: '#E9D7B4', color: '#7A6238' }}>✕</span><span className="pt-0.5">{b}</span></div>
             </div>
           ))}
         </div>
@@ -1099,6 +1118,13 @@ const HEX_ICONS = {
   shaker: <><path d="M8 8h8l-1 13H9z" /><path d="M7 5h10v3H7z" /><path d="M10 2h4v3h-4z" /><path d="M10.5 12.5h3" /></>,
   milk: <><path d="M10 2h4v4l2.5 3.5V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9.5L10 6z" /><path d="M7.5 13.5h9" /></>,
   sprout: <><path d="M12 21v-8" /><path d="M12 12.5c0-4-3-6.5-7.5-6.5 0 4 3 6.5 7.5 6.5z" /><path d="M12 15c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5z" /><path d="M7 21h10" /></>,
+  grain: <><path d="M12 22V9" /><path d="M12 9c-2.5-1-3.5-3-3.5-5.5C11 4 12 6 12 9zM12 9c2.5-1 3.5-3 3.5-5.5C13 4 12 6 12 9z" /><path d="M12 14c-3 0-5-1.5-6-4 3 0 5 1.5 6 4zM12 14c3 0 5-1.5 6-4-3 0-5 1.5-6 4zM12 19c-3 0-5-1.5-6-4 3 0 5 1.5 6 4zM12 19c3 0 5-1.5 6-4-3 0-5 1.5-6 4z" /></>,
+  bowl: <><path d="M3 11h18a9 9 0 0 1-18 0z" /><path d="M8 21h8M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
+  flame: <path d="M12 22c-4 0-6.5-2.8-6.5-6.3 0-3.5 2.7-5.4 3.8-8.7.800 2 1.9 2.8 3 2.8C12.3 7.5 13 5 15 3c0 4 3.5 6 3.5 10.5C18.5 18.5 16 22 12 22z" />,
+  sun: <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>,
+  mill: <><circle cx="12" cy="12" r="3.5" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /><circle cx="12" cy="12" r="8" /></>,
+  nut: <><path d="M5 10a7 7 0 0 1 14 0" /><path d="M5.5 10h13c0 6-3 11-6.5 11S5.5 16 5.5 10z" /><path d="M12 3V1.5" /></>,
   helix: <><path d="M7 3c0 6 10 6 10 12s-10 3-10 6" /><path d="M17 3c0 6-10 6-10 12s10 3 10 6" /><path d="M9 7h6M9 17h6" /></>,
   dumbbell: <path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" />,
   drop: <path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" />,
@@ -1294,7 +1320,7 @@ function BoughtTogether({ data }) {
               <div key={p.id} className="contents">
                 {i > 0 && <span className="self-center shrink-0 w-10 h-10 rounded-full bg-white border-2 flex items-center justify-center text-xl font-bold" style={{ borderColor: 'var(--lp-acc)', color: 'var(--lp-acc)' }}>+</span>}
                 <label className={`relative flex-1 rounded-[22px] bg-white border-2 p-4 cursor-pointer transition ${on[p.id] ? '' : 'opacity-55'}`} style={{ borderColor: on[p.id] ? 'var(--lp-acc)' : 'var(--lp-line)' }}>
-                  <input type="checkbox" checked={!!on[p.id]} onChange={() => setOn((o) => ({ ...o, [p.id]: !o[p.id] }))} className="absolute top-4 left-4 w-5 h-5 accent-[#1650C2]" aria-label={`Include ${p.name}`} />
+                  <input type="checkbox" checked={!!on[p.id]} onChange={() => setOn((o) => ({ ...o, [p.id]: !o[p.id] }))} className="absolute top-4 left-4 w-5 h-5 accent-[color:var(--lp-acc)]" aria-label={`Include ${p.name}`} />
                   <Picture src={p.image} alt={`${p.name} ${p.subtitle}`} loading="lazy" className="mx-auto w-full max-w-[190px] aspect-square object-cover rounded-2xl" />
                   <div className="font-brand font-extrabold uppercase tracking-wide text-[15px] leading-tight mt-3">{p.name}</div>
                   <div className="text-[13px] leading-snug mt-0.5" style={{ color: C.muted }}>{p.subtitle}</div>
@@ -1399,7 +1425,7 @@ function LowPurine({ data }) {
       <div className="container-x py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-center">
         <div>
           <div className="flex items-center gap-4">
-            <Hex name="shield" fancy className="shrink-0 w-[84px] h-[84px]" />
+            <Hex name={data.icon || 'shield'} fancy className="shrink-0 w-[84px] h-[84px]" />
             <SectionHead eyebrow={data.eyebrow} title={data.title} left />
           </div>
           <p className="text-[18px] mt-6 leading-relaxed" style={{ color: 'var(--lp-acc5)' }}>{data.body}</p>
@@ -1427,10 +1453,21 @@ function Training({ data }) {
       <div className="container-x">
         <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
         <div className="mt-10 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-5">
-          <div className="relative rounded-[28px] overflow-hidden aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
-            <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover object-[center_30%]' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
-            {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
-          </div>
+          {data.images ? (
+            <div className="relative rounded-[28px] overflow-hidden aspect-[8/5] lg:aspect-auto lg:min-h-[320px] grid grid-cols-2 gap-1.5">
+              {data.images.map((im) => (
+                <div key={im.src} className="relative overflow-hidden">
+                  <Picture src={im.src} alt={im.alt || ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[center_25%]" />
+                </div>
+              ))}
+              {data.caption && <div className="absolute inset-x-0 bottom-0 p-6 text-[15px] font-brand font-bold text-white" style={{ background: 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' }}>{data.caption}</div>}
+            </div>
+          ) : (
+            <div className="relative rounded-[28px] overflow-hidden aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
+              <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover object-[center_30%]' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
+              {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
+            </div>
+          )}
           <div className="grid sm:grid-cols-2 gap-5">
             {data.tiles.map((t) => (
               <div key={t.h} className="rounded-[26px] border-2 p-6" style={{ borderColor: 'var(--lp-line)', background: 'var(--lp-page)' }}>

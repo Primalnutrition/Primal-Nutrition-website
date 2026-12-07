@@ -1511,6 +1511,9 @@ const allProducts = [
     image: '/products/mammoth/12-front-gradient.jpg',
     gallery: [
       '/products/mammoth/12-front-gradient.jpg',
+      '/products/mammoth/aplus/fast-carb-fuel.jpg',
+      '/products/mammoth/aplus/rich-texture.jpg',
+      '/products/mammoth/aplus/three-flavours-gym.jpg',
       '/products/mammoth/14-pouring.jpg',
       '/products/mammoth/23-breakdown-square.jpg',
       '/products/mammoth/24-why-it-works.jpg',
@@ -1546,6 +1549,7 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      favicon: '/products/mammoth/favicon.png',
       heroClaim: 'Pre-cooked, finely milled rice that turns into a creamy bowl in minutes. 22 g fast-digesting carbs per serve, zero added sugar, and the taste of a hazelnut praline tart.',
       metrics: [
         { label: 'Carbs per serve', value: '22 g' },
@@ -1580,11 +1584,11 @@ const allProducts = [
         cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
       },
       recipes: {
-        leadImage: '/products/mammoth/aplus/kitchen-breakfast.jpg',
-        leadImageAlt: 'A woman enjoying a bowl of MAMMOTH Cream of Rice at breakfast',
+        leadImage: '/products/mammoth/recipes/three-ways.jpg',
+        leadImageAlt: 'MAMMOTH Cream of Rice as a hot bowl, a frozen dessert and a smoothie',
         eyebrow: 'Hazelnut praline tart',
-        title: ['One scoop.', 'Five ways to love it.'],
-        sub: 'Hot, frozen, blended or loaded with toppings. Same 30 g scoop, your way.',
+        title: ['One scoop.', 'Six ways to love it.'],
+        sub: 'Hot, frozen, blended, baked or loaded with toppings. Same scoop, your way.',
         note: 'Serving ideas. Extra ingredients and toppings change the nutrition values shown on the label.',
         // Strip under the carousel. Lines come from the pack; no health claims.
         uses: [
@@ -1597,7 +1601,7 @@ const allProducts = [
         items: [
           {
             n: '01', tag: 'The classic', name: 'The hot bowl', time: '1 min',
-            image: '/products/mammoth/22-kitchen-counter.jpg', alt: 'A warm bowl of MAMMOTH Cream of Rice beside the pouch on a marble kitchen counter',
+            image: '/products/mammoth/recipes/hot-bowl.jpg', alt: 'A steaming bowl of MAMMOTH Cream of Rice topped with chopped hazelnuts',
             blurb: 'How it was made to be eaten: warm, smooth and ready in a minute.',
             tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Chopped hazelnuts, if you like'],
@@ -1609,7 +1613,7 @@ const allProducts = [
           },
           {
             n: '02', tag: 'The dessert', name: 'Frozen hazelnut dessert', time: '30 min',
-            image: '/products/mammoth/recipes/frozen-dessert.jpg', alt: 'Frozen hazelnut praline dessert made with MAMMOTH Cream of Rice',
+            image: '/products/mammoth/recipes/frozen-dessert-v2.jpg', alt: 'Frozen hazelnut praline dessert made with MAMMOTH Cream of Rice',
             blurb: 'Make it thicker, chill it, and it eats like a hazelnut custard.',
             tags: [{ icon: 'dessert', label: 'Dessert fix' }, { icon: 'grain', label: '0 g added sugar' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', 'A little less milk than usual (about 100 ml)', 'Crushed hazelnuts to finish'],
@@ -1621,7 +1625,7 @@ const allProducts = [
           },
           {
             n: '03', tag: 'The blend', name: 'Praline smoothie', time: '2 min',
-            image: '/products/mammoth/recipes/smoothie.jpg', alt: 'A MAMMOTH Cream of Rice hazelnut praline smoothie',
+            image: '/products/mammoth/recipes/smoothie-v2.jpg', alt: 'A MAMMOTH Cream of Rice hazelnut praline smoothie',
             blurb: 'Cold, creamy and quick when you are out of the door.',
             tags: [{ icon: 'bolt', label: 'Pre-workout energy' }, { icon: 'sun', label: 'On the go' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '1 banana', '200 ml cold milk', 'A few ice cubes'],
@@ -1633,7 +1637,7 @@ const allProducts = [
           },
           {
             n: '04', tag: 'The fresh one', name: 'Fruit bowl', time: '2 min',
-            image: '/products/mammoth/recipes/fruit-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl topped with strawberries and banana',
+            image: '/products/mammoth/recipes/fruit-bowl-v2.jpg', alt: 'MAMMOTH Cream of Rice bowl topped with strawberries, blueberries and banana',
             blurb: 'Hazelnut praline and fresh fruit is a combination that just works.',
             tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Strawberries, banana or blueberries'],
@@ -1645,7 +1649,7 @@ const allProducts = [
           },
           {
             n: '05', tag: 'The loaded one', name: 'Granola, nuts & peanut butter bowl', time: '2 min',
-            image: '/products/mammoth/recipes/granola-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl with granola, nuts and peanut butter',
+            image: '/products/mammoth/recipes/granola-bowl-v2.jpg', alt: 'MAMMOTH Cream of Rice bowl with granola, nuts and peanut butter',
             blurb: 'A bowl with crunch, for the mornings you want it to be a proper meal.',
             tags: [{ icon: 'dumbbell', label: 'Muscle fuel' }, { icon: 'bolt', label: 'Post-workout refuel' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Granola and crushed nuts', '1 tsp peanut butter'],
@@ -1653,6 +1657,18 @@ const allProducts = [
               { icon: 'bowl', text: 'Make the classic hot bowl.' },
               { icon: 'crunch', text: 'Top with granola and crushed nuts.' },
               { icon: 'drizzle', text: 'Finish with a drizzle of peanut butter.' },
+            ],
+          },
+          {
+            n: '06', tag: 'The baked one', name: 'Baked rice bread', time: '15 min',
+            image: '/products/mammoth/recipes/rice-bread.jpg', alt: 'A sliced loaf of baked rice bread made with MAMMOTH Cream of Rice, with the pouch behind it',
+            blurb: 'A soft, hazelnut-scented loaf for when you want your carbs in a slice.',
+            tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
+            ingredients: ['2 scoops (60 g) MAMMOTH', '1 egg', '3 tbsp milk', '½ tsp baking powder'],
+            steps: [
+              { icon: 'stir', text: 'Whisk everything into a thick, smooth batter.' },
+              { icon: 'pour', text: 'Pour into a small greased loaf tin or mug.' },
+              { icon: 'crunch', text: 'Bake at 180 °C for about 15 minutes, cool, then slice.' },
             ],
           },
         ],
@@ -1693,10 +1709,93 @@ const allProducts = [
       },
       teaser: {
         id: 'mammoth-strawberry-cheesecake',
-        image: '/products/mammoth/strawberry-cheesecake-render.jpg',
+        image: '/products/mammoth/strawberry-cheesecake-front.jpg',
         eyebrow: 'New flavour',
         title: 'Strawberry Cheesecake',
         line: 'Juicy strawberries, smooth vanilla cream and soft, golden layers. Coming soon.',
+      },
+      // Hooks, slider, process, fuel band, training, testing, bundle: same section
+      // components as PROTON. Numbers are from the pouch. No GI / insulin / blood
+      // sugar claims: they are not on the pack and not substantiated.
+      hooks: [
+        { h: 'Tastes like cheating. Isn\'t.', b: 'Hazelnut praline tart flavour with 0 g added sugar. Dessert for breakfast, and still on the plan.' },
+        { h: 'Oats had their chance.', b: 'Smooth, creamy and ready in 60 seconds. No cooking, and no chewing your way through a bowl.' },
+        { h: 'A treat that trains with you.', b: '22 g fast-digesting carbs and only 0.6 g fibre per serve, so it sits light before a session.' },
+      ],
+      inside: {
+        eyebrow: 'Inside MAMMOTH',
+        title: 'What is in every scoop',
+        items: [
+          { icon: 'grain', image: '/products/mammoth/inside/rice-flour.jpg', name: 'Pre-cooked rice flour', amount: '22 g carbs', line: 'Finely milled, so it turns creamy in a minute.' },
+          { icon: 'milk', image: '/products/mammoth/inside/milk-powder.jpg', name: 'Skimmed milk powder', line: 'For the creamy, pudding-like texture.' },
+          { icon: 'cocoa', image: '/products/mammoth/inside/cocoa.jpg', name: 'Cocoa powder', line: 'The rich chocolate notes in the tart.' },
+          { icon: 'nut', image: '/products/mammoth/inside/hazelnut-praline.jpg', name: 'Hazelnut praline flavour', line: 'Silky hazelnut cream and caramelised praline.' },
+          { icon: 'drop', image: '/products/mammoth/inside/zero-sugar.jpg', name: 'Zero added sugar', amount: '0 g', line: 'Sweetened with sucralose, a non-caloric sweetener.' },
+          { icon: 'shield', image: '/products/mammoth/inside/gluten-free.jpg', name: 'Gluten free', line: 'With no added preservatives.' },
+        ],
+      },
+      // Fast-carbs band and recipes sit right after the ingredient slider;
+      // the process slider sits near the bottom, above testing.
+      fuelFirst: true,
+      process: {
+        eyebrow: 'From grain to bowl',
+        title: 'How cream of rice is made',
+        sub: 'Six steps turn plain rice into a bowl that is ready in a minute.',
+        items: [
+          { icon: 'grain', image: '/products/mammoth/process/select.jpg', alt: 'Raw rice spilling from a wooden scoop', h: 'Select', b: 'It starts with rice, chosen for a clean, neutral taste.' },
+          { icon: 'flame', image: '/products/mammoth/process/pre-cook.jpg', alt: 'A steaming pot of cooked rice', h: 'Pre-cook', b: 'The rice is cooked first, so you never have to.' },
+          { icon: 'sun', image: '/products/mammoth/process/dry.jpg', alt: 'Cooked rice spread on a steel tray to dry', h: 'Dry', b: 'It is dried back down to lock in the cooked texture.' },
+          { icon: 'mill', image: '/products/mammoth/process/mill.jpg', alt: 'A mound of finely milled rice flour beside a sieve', h: 'Mill', b: 'Then milled fine, which is what makes it smooth, not grainy.' },
+          { icon: 'bowl', image: '/products/mammoth/process/blend.jpg', alt: 'Rice flour, cocoa and milk powder with hazelnuts', h: 'Blend', b: 'Blended with milk powder, cocoa and hazelnut praline flavour.' },
+          { icon: 'test', image: '/products/mammoth/process/pack.jpg', alt: 'The MAMMOTH pouch beside a jar of the powder', h: 'Test & pack', b: 'Tested, then sealed in a 1 kg resealable pouch.' },
+        ],
+      },
+      lowPurine: {
+        icon: 'bolt',
+        eyebrow: 'Smart carbs',
+        title: 'Fast carbs. On purpose.',
+        body: 'MAMMOTH is pre-cooked, finely milled rice: carbohydrates that digest fast and sit light. 22 g per serve, with zero added sugar.',
+        points: [
+          { h: 'Any time of day', b: 'Ideal to start your day, or to recharge after a workout.' },
+          { h: 'Fuel for training', b: '22 g carbohydrates per serve for ready energy.' },
+          { h: 'Zero added sugar', b: '0 g added sugar per serve. The 3.7 g of sugar is naturally occurring, from the milk powder.' },
+        ],
+      },
+      training: {
+        eyebrow: 'Trusted by athletes globally',
+        title: 'Built to make consistency easy',
+        sub: 'Cream of rice is trusted by athletes globally. Most carb sources are either bland or loaded with sugar. MAMMOTH gives you 22 g of fast-digesting carbohydrates with zero added sugar, in a flavour you actually look forward to. No added sugar. No cooking. Just carbs that work.',
+        images: [
+          { src: '/products/mammoth/training/athlete-her.jpg', alt: 'A woman eating a bowl of cream of rice on a gym bench after training' },
+          { src: '/products/mammoth/training/athlete-him.jpg', alt: 'A man eating a bowl of cream of rice on a gym bench after training' },
+        ],
+        caption: 'Breakfast, pre-workout or post-workout.',
+        tiles: [
+          { h: 'Energy', value: '22 g', b: 'Carbohydrates per serve. Carbs are the fuel your muscles reach for first when you train.' },
+          { h: 'Light on the gut', value: '0.6 g', b: 'Fibre per serve. Pre-cooked, finely milled rice is easy to digest.' },
+          { h: 'Added sugar', value: '0 g', b: 'A dessert flavour with zero added sugar.' },
+          { h: 'Ready in', value: '60 sec', b: 'Hot water or milk, stir, done. No cooking.' },
+        ],
+        note: 'Values per 30 g serve, from the pack.',
+      },
+      // Tests as stated by the brand (2026-12-07). Facility line is from the pack.
+      testing: {
+        eyebrow: 'Every batch',
+        title: 'Tested before it ships',
+        items: [
+          { icon: 'test', h: 'Heavy metals testing', b: 'Every batch is tested for lead, arsenic, mercury and cadmium.' },
+          { icon: 'shield', h: 'Aflatoxins testing', b: 'Every batch is tested for aflatoxins, toxins made by moulds that can grow on grains.' },
+          { icon: 'leaf', h: 'Pesticides screening', b: 'Every batch is screened for pesticide residues.' },
+          { icon: 'yeast', h: 'Microbial safety testing', b: 'Every batch is tested for harmful bacteria, yeast and mould.' },
+          { icon: 'vat', h: 'Made in a US FDA-registered facility', b: 'Manufactured in a US FDA-registered facility (Registration No. 15355341406) that is ISO 22000:2018 certified. FSSAI Lic. No. 13326998000382.' },
+        ],
+        note: 'Scan the QR code on the pouch for manufacturer and product details.',
+      },
+      boughtTogether: {
+        eyebrow: 'Carbs + protein',
+        title: 'Frequently bought together',
+        ids: ['mammoth-cream-of-rice', 'proton-fermented-yeast-protein'],
+        note: 'Pay online and save a further ₹200 at checkout.',
       },
       benefitsHeading: 'What MAMMOTH does for you.',
       benefits: [
@@ -1737,7 +1836,8 @@ const allProducts = [
       pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
@@ -1773,7 +1873,7 @@ const allProducts = [
   /* ============================================================
      FUEL LAYER · MAMMOTH Cream of Rice · Strawberry Cheesecake
      COMING SOON. Copy is from the print file
-     (Primal_Mammoth_Strawberry_Cheesecake_Pouch_1kg_FINAL_Print.pdf).
+     (Primal_Mammoth_Strawberry_Cheesecake_Pouch_1kg_Print.pdf, Dec 2026).
      Not listed in the shop and cannot be added to the cart.
      The price below is never shown while comingSoon is set.
   ============================================================ */
@@ -1782,8 +1882,9 @@ const allProducts = [
     theme: 'light',
     comingSoon: true,
     unlisted: true,
-    image: '/products/mammoth/strawberry-cheesecake-render.jpg',
-    gallery: ['/products/mammoth/strawberry-cheesecake-render.jpg'],
+    shopCategory: 'cream-of-rice',
+    image: '/products/mammoth/strawberry-cheesecake-front.jpg',
+    gallery: ['/products/mammoth/strawberry-cheesecake-front.jpg', '/products/mammoth/strawberry-cheesecake-back.jpg'],
     name: 'MAMMOTH',
     subtitle: 'Cream of Rice · Strawberry Cheesecake',
     tagline: '22 g fast carbs · 0 g added sugar',
@@ -1805,6 +1906,16 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      favicon: '/products/mammoth/favicon.png',
+      // Pouch colours from the print file: white top fading to pink, raspberry, plum.
+      palette: {
+        page: '#FDF6F8', card: '#FBE6EC', line: '#F2D3DC', muted: '#6E5161',
+        acc: '#CC2566', acc2: '#B81F5C', acc3: '#A01A52', acc4: '#721A4C', acc5: '#4A1838',
+        tint: '#FBCFD7', tint2: '#FEF2F5', tint3: '#FCE4EA', tint4: '#FDF0F3', tint5: '#FEF4F6', tint6: '#F590A5',
+        select: '#FEF4F6', onAcc: '#FBCFD7',
+        glow: 'rgba(204,37,102,0.45)', shadow: 'rgba(60,15,40,0.5)',
+        pop: '#FBCFD7', popSoft: '#FEF2F5',
+      },
       heroClaim: 'The taste of a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers, with zero added sugar. Pre-cooked, finely milled rice that turns into a creamy bowl in minutes.',
       metrics: [
         { label: 'Carbs per serve', value: '22 g' },
@@ -1850,7 +1961,7 @@ const allProducts = [
         { q: 'When is Strawberry Cheesecake available?', a: 'It is coming soon. Hazelnut Praline Tart is available now.' },
         { q: 'What does it taste like?', a: 'Like a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers.' },
         { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
-        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes milk, soy and nuts.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes soy and nuts.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
       // Wording matches the printed pack. The FDA mark sits beside the
@@ -1869,34 +1980,181 @@ const allProducts = [
         { value: '0', unit: 'g', label: 'Added sugar' },
         { value: '33', unit: '', label: 'Servings' },
       ],
-      pills: ['Gluten free', '0 g added sugar'],
+      pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
         cols: ['Per 100 g', 'Per serve', '%RDA'],
         rows: [
           ['Energy (kcal)', '384.59', '115.38', '5.77'],
-          ['Protein (g)', '11.75', '3.53', '6.53'],
+          ['Protein (g)', '11.75', '3.53', '7.67'],
           ['Carbohydrates (g)', '74.34', '22.30', '--'],
           ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
           ['  Total Sugar (g)', '12.25', '3.68', '--'],
-          ['  Added Sugar (g)', '0', '0', '--'],
+          ['  Added Sugar (g)', '0', '0', '0.00'],
           ['Total Fat (g)', '4.47', '1.34', '2.00'],
-          ['  Saturated Fat (g)', '2.68', '0.80', '3.65'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.64'],
           ['  PUFA (g)', '0.23', '0.07', '--'],
           ['  MUFA (g)', '1.56', '0.47', '--'],
-          ['  Trans Fat (g)', '0', '0', '--'],
+          ['  Trans Fat (g)', '0', '0', '0.00'],
           ['Cholesterol (mg)', '0', '0', '--'],
           ['Sodium (mg)', '196.7', '59.01', '2.95'],
         ],
-        note: 'Serving size 30 g · 33 servings. %RDA values as printed on the pack. -- RDA not established.',
+        note: 'Serving size 30 g · 33 servings. *%RDA as per ICMR guideline 2020; #%RDA per serving for an average adult per day, FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
       },
-      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Cocoa Solids, Sweetener (INS 955), Anticaking Agent (INS 551), Digestive Enzyme (Alpha Amylase), Nature Identical Flavouring Substances.',
-      allergens: 'Contains milk. Manufactured in a facility which processes milk, soy and nut. Contains added flavour (nature identical flavouring substances: strawberry). This contains sucralose (artificial sweetener).',
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Sweetener (INS 955), Anticaking Agent (INS 551) and Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in the same facility which processes soy & nuts. Contains naturally occurring sugars. This contains sucralose (non-caloric sweetener).',
       ctaLine: 'Strawberry Cheesecake is coming soon.',
+      stackWith: ['hydra-muscle', 'trex-liquid'],
+      reviews: [],
+    },
+  },
+
+  /* ============================================================
+     FUEL LAYER · MAMMOTH Cream of Rice · Cookie Dough
+     COMING SOON. Copy is from the print file
+     (Primal_Mammoth_Cookie_Dough_Pouch_1kg_Print_BLUE.pdf, Dec 2026).
+     The front's "with real cookie chunks" badge is not repeated in page copy:
+     the printed ingredient list has no cookie pieces.
+     Not listed in the shop and cannot be added to the cart.
+     The price below is never shown while comingSoon is set.
+  ============================================================ */
+  {
+    id: 'mammoth-cookie-dough',
+    theme: 'light',
+    comingSoon: true,
+    unlisted: true,
+    shopCategory: 'cream-of-rice',
+    image: '/products/mammoth/cookie-dough-front.jpg',
+    gallery: ['/products/mammoth/cookie-dough-front.jpg', '/products/mammoth/cookie-dough-back.jpg'],
+    name: 'MAMMOTH',
+    subtitle: 'Cream of Rice · Cookie Dough',
+    tagline: '22 g fast carbs · 0 g added sugar',
+    category: 'fuel',
+    categoryLabel: 'Fuel',
+    tier: 'PERFORMANCE',
+    accent: 'from-amber-light to-rust',
+    bottleType: 'pouch',
+    badge: 'Coming soon',
+    description: 'Instant cream of rice in cookie dough flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
+    variants: [
+      { id: 'mammoth-cd-1kg', label: '1 kg pouch', sub: '33 servings · cookie dough', price: 1599, units: 1 },
+    ],
+    mckinsey: {
+      who: 'Breakfast and training days',
+      pain: 'Quick, easy-to-digest carbs before or after training',
+      proof: '22 g carbohydrates per serve, 0 g added sugar',
+      protocol: '1 scoop (30 g) in hot water or milk',
+      partner: 'Hydra Muscle',
+    },
+    pdp: {
+      favicon: '/products/mammoth/favicon.png',
+      // Pouch colours from the print file: white top fading to sky blue, deep blue.
+      palette: {
+        page: '#F2F9FD', card: '#E3F2FA', line: '#CDE6F3', muted: '#4F6573',
+        acc: '#1F95D9', acc2: '#1A86C9', acc3: '#187DC4', acc4: '#146AA8', acc5: '#0F5688',
+        tint: '#DFF4FA', tint2: '#F2FAFD', tint3: '#E3F4FB', tint4: '#EEF8FC', tint5: '#F2FAFD', tint6: '#ABE3F2',
+        select: '#F2FAFD', onAcc: '#DFF4FA',
+        glow: 'rgba(31,149,217,0.45)', shadow: 'rgba(15,60,100,0.45)',
+        pop: '#DFF4FA', popSoft: '#F2FAFD',
+      },
+      heroClaim: 'The taste of cookie dough: buttery vanilla dough, warm brown-sugar notes and rich chocolate chips, with zero added sugar. Pre-cooked, finely milled rice that turns into a creamy bowl in minutes.',
+      metrics: [
+        { label: 'Carbs per serve', value: '22 g' },
+        { label: 'Added sugar', value: '0 g' },
+        { label: 'Servings', value: '33' },
+        { label: 'Ready in', value: '60 sec' },
+        { label: 'Gluten', value: 'Free' },
+      ],
+      mechanism: {
+        eyebrow: 'Clean carbs. Real fuel.',
+        title: 'Why MAMMOTH works',
+        steps: [],
+      },
+      protocol: {
+        early: true,
+        eyebrow: 'How to prepare',
+        title: 'One scoop. One minute.',
+        labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
+        when: '1 scoop (30 g) into a bowl.',
+        how: 'Add 150–200 ml hot water or milk and stir well.',
+        withWhat: 'Rest 1 minute, stir again and enjoy.',
+        cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
+      },
+      whoFor: [
+        'Breakfast before an early session',
+        'A recharge after your workout',
+        'Anyone who wants easy-to-digest carbs with no added sugar',
+      ],
+      whoNotFor: [
+        'Milk allergy (contains milk)',
+        'Anyone who avoids sucralose',
+      ],
+      benefitsHeading: 'What MAMMOTH does for you.',
+      benefits: [
+        { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
+        { icon: 'bolt', title: 'Ready Energy', line: '22 g carbohydrates per serve.' },
+        { icon: 'dumbbell', title: 'Refill & Recover', line: 'Designed for post-workout nutritional replenishment.' },
+        { icon: 'shield', title: 'Zero Added Sugar', line: '0 g added sugar per serve.' },
+        { icon: 'pot', title: 'Ready in 60 Seconds', line: 'Hot water or milk, stir, done.' },
+        { icon: 'heart', title: 'Tastes Like Dessert', line: 'Buttery vanilla dough, brown-sugar notes, chocolate chips.' },
+      ],
+      faq: [
+        { q: 'When is Cookie Dough available?', a: 'It is coming soon. Hazelnut Praline Tart is available now.' },
+        { q: 'What does it taste like?', a: 'Like cookie dough: buttery vanilla dough, warm brown-sugar notes and rich chocolate chips.' },
+        { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes soy and nuts.' },
+      ],
+      trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      // Wording matches the printed pack. The FDA mark sits beside the
+      // "registered facility" wording only: never "FDA approved".
+      trustBadges: [
+        { logo: '/brand/certs/fssai.jpg', icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { logo: '/brand/certs/fda.jpg', icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
+      ],
+      eyebrow: 'Primal Nutrition · Cream of Rice',
+      flavour: 'Cookie Dough',
+      flavourNote: 'Buttery vanilla dough, warm brown-sugar notes and rich chocolate chips.',
+      quickStats: [
+        { value: '115', unit: '', label: 'Calories' },
+        { value: '22', unit: 'g', label: 'Carbs' },
+        { value: '0', unit: 'g', label: 'Added sugar' },
+        { value: '33', unit: '', label: 'Servings' },
+      ],
+      pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
+      flavours: [
+        { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
+      ],
+      servingNote: 'Per serving: 1 scoop (30 g)',
+      nutrition: {
+        cols: ['Per 100 g', 'Per serve', '%RDA'],
+        rows: [
+          ['Energy (kcal)', '384.59', '115.38', '5.77'],
+          ['Protein (g)', '11.75', '3.53', '7.67'],
+          ['Carbohydrates (g)', '74.34', '22.30', '--'],
+          ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
+          ['  Total Sugar (g)', '12.25', '3.68', '--'],
+          ['  Added Sugar (g)', '0', '0', '0.00'],
+          ['Total Fat (g)', '4.47', '1.34', '2.00'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.64'],
+          ['  PUFA (g)', '0.23', '0.07', '--'],
+          ['  MUFA (g)', '1.56', '0.47', '--'],
+          ['  Trans Fat (g)', '0', '0', '0.00'],
+          ['Cholesterol (mg)', '0', '0', '--'],
+          ['Sodium (mg)', '196.7', '59.01', '2.95'],
+        ],
+        note: 'Serving size 30 g · 33 servings. *%RDA as per ICMR guideline 2020; #%RDA per serving for an average adult per day, FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
+      },
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Sweetener (INS 955), Anticaking Agent (INS 551) and Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in the same facility which processes soy & nuts. Contains naturally occurring sugars. This contains sucralose (non-caloric sweetener).',
+      ctaLine: 'Cookie Dough is coming soon.',
       stackWith: ['hydra-muscle', 'trex-liquid'],
       reviews: [],
     },
@@ -1965,7 +2223,7 @@ const allProducts = [
       priceNote: 'New launch price · first 100 orders only',
       // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
       wordmark: '/products/proton/wordmark-clear.png',
-      favicon: '/products/proton/favicon.png',
+      favicon: '/products/proton/favicon-p.png',
       // Slider under the hero. Add `image: '/products/proton/inside/…jpg'` to an
       // item to replace its hexagon icon with a photo.
       inside: {
@@ -2269,7 +2527,12 @@ export const productsInShopCategory = (id) => {
   if (id === 'all') return products
   const cat = shopCategories.find((c) => c.id === id)
   if (cat?.ids) return cat.ids.map((pid) => products.find((p) => p.id === pid)).filter(Boolean)
-  return products.filter((p) => p.shopCategory === id)
+  // A category's own page also shows its coming-soon flavours (unlisted
+  // everywhere else), after the products that are on sale.
+  return [
+    ...products.filter((p) => p.shopCategory === id),
+    ...allProducts.filter((p) => p.unlisted && p.comingSoon && p.shopCategory === id),
+  ]
 }
 
 /* Funnel tier reference for portfolio strategy */
