@@ -1621,7 +1621,7 @@ const allProducts = [
           },
           {
             n: '03', tag: 'The blend', name: 'Praline smoothie', time: '2 min',
-            image: '/products/mammoth/recipes/smoothie.jpg', alt: 'A MAMMOTH Cream of Rice hazelnut praline smoothie',
+            image: '/products/mammoth/recipes/smoothie-v2.jpg', alt: 'A MAMMOTH Cream of Rice hazelnut praline smoothie',
             blurb: 'Cold, creamy and quick when you are out of the door.',
             tags: [{ icon: 'bolt', label: 'Pre-workout energy' }, { icon: 'sun', label: 'On the go' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '1 banana', '200 ml cold milk', 'A few ice cubes'],
@@ -1655,7 +1655,6 @@ const allProducts = [
               { icon: 'drizzle', text: 'Finish with a drizzle of peanut butter.' },
             ],
           },
-          // Draft recipe, not yet confirmed by the brand.
           {
             n: '06', tag: 'The baked one', name: 'Baked rice bread', time: '15 min',
             image: '/products/mammoth/recipes/rice-bread.jpg', alt: 'A sliced loaf of baked rice bread made with MAMMOTH Cream of Rice, with the pouch behind it',
@@ -1733,7 +1732,7 @@ const allProducts = [
       },
       process: {
         eyebrow: 'From grain to bowl',
-        title: 'How MAMMOTH is made',
+        title: 'How cream of rice is made',
         sub: 'Six steps turn plain rice into a bowl that is ready in a minute.',
         items: [
           { icon: 'grain', image: '/products/mammoth/process/select.jpg', alt: 'Raw rice spilling from a wooden scoop', h: 'Select', b: 'It starts with rice, chosen for a clean, neutral taste.' },
