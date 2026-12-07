@@ -1722,12 +1722,12 @@ const allProducts = [
         eyebrow: 'Inside MAMMOTH',
         title: 'What is in every scoop',
         items: [
-          { icon: 'grain', name: 'Pre-cooked rice flour', amount: '22 g carbs', line: 'Finely milled, so it turns creamy in a minute.' },
-          { icon: 'milk', name: 'Skimmed milk powder', line: 'For the creamy, pudding-like texture.' },
-          { icon: 'cocoa', name: 'Cocoa powder', line: 'The rich chocolate notes in the tart.' },
-          { icon: 'nut', name: 'Hazelnut praline flavour', line: 'Silky hazelnut cream and caramelised praline.' },
-          { icon: 'drop', name: 'Zero added sugar', amount: '0 g', line: 'Sweetened with sucralose, a non-caloric sweetener.' },
-          { icon: 'shield', name: 'Gluten free', line: 'With no added preservatives.' },
+          { icon: 'grain', image: '/products/mammoth/inside/rice-flour.jpg', name: 'Pre-cooked rice flour', amount: '22 g carbs', line: 'Finely milled, so it turns creamy in a minute.' },
+          { icon: 'milk', image: '/products/mammoth/inside/milk-powder.jpg', name: 'Skimmed milk powder', line: 'For the creamy, pudding-like texture.' },
+          { icon: 'cocoa', image: '/products/mammoth/inside/cocoa.jpg', name: 'Cocoa powder', line: 'The rich chocolate notes in the tart.' },
+          { icon: 'nut', image: '/products/mammoth/inside/hazelnut-praline.jpg', name: 'Hazelnut praline flavour', line: 'Silky hazelnut cream and caramelised praline.' },
+          { icon: 'drop', image: '/products/mammoth/inside/zero-sugar.jpg', name: 'Zero added sugar', amount: '0 g', line: 'Sweetened with sucralose, a non-caloric sweetener.' },
+          { icon: 'shield', image: '/products/mammoth/inside/gluten-free.jpg', name: 'Gluten free', line: 'With no added preservatives.' },
         ],
       },
       process: {
@@ -1755,8 +1755,9 @@ const allProducts = [
         ],
       },
       training: {
-        eyebrow: 'For lifters, runners and early risers',
-        title: 'Fuel for everyone who moves',
+        eyebrow: 'Trusted by athletes globally',
+        title: 'Built to make consistency easy',
+        sub: 'Cream of rice is trusted by athletes globally. Most carb sources are either bland or loaded with sugar. MAMMOTH gives you 22 g of fast-digesting carbohydrates with zero added sugar, in a flavour you actually look forward to. No added sugar. No cooking. Just carbs that work.',
         images: [
           { src: '/products/mammoth/training/athlete-her.jpg', alt: 'A woman eating a bowl of cream of rice on a gym bench after training' },
           { src: '/products/mammoth/training/athlete-him.jpg', alt: 'A man eating a bowl of cream of rice on a gym bench after training' },
