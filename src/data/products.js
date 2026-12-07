@@ -1693,7 +1693,7 @@ const allProducts = [
       },
       teaser: {
         id: 'mammoth-strawberry-cheesecake',
-        image: '/products/mammoth/strawberry-cheesecake-render.jpg',
+        image: '/products/mammoth/strawberry-cheesecake-front.jpg',
         eyebrow: 'New flavour',
         title: 'Strawberry Cheesecake',
         line: 'Juicy strawberries, smooth vanilla cream and soft, golden layers. Coming soon.',
@@ -1737,7 +1737,8 @@ const allProducts = [
       pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
@@ -1773,7 +1774,7 @@ const allProducts = [
   /* ============================================================
      FUEL LAYER · MAMMOTH Cream of Rice · Strawberry Cheesecake
      COMING SOON. Copy is from the print file
-     (Primal_Mammoth_Strawberry_Cheesecake_Pouch_1kg_FINAL_Print.pdf).
+     (Primal_Mammoth_Strawberry_Cheesecake_Pouch_1kg_Print.pdf, Dec 2026).
      Not listed in the shop and cannot be added to the cart.
      The price below is never shown while comingSoon is set.
   ============================================================ */
@@ -1782,8 +1783,8 @@ const allProducts = [
     theme: 'light',
     comingSoon: true,
     unlisted: true,
-    image: '/products/mammoth/strawberry-cheesecake-render.jpg',
-    gallery: ['/products/mammoth/strawberry-cheesecake-render.jpg'],
+    image: '/products/mammoth/strawberry-cheesecake-front.jpg',
+    gallery: ['/products/mammoth/strawberry-cheesecake-front.jpg', '/products/mammoth/strawberry-cheesecake-back.jpg'],
     name: 'MAMMOTH',
     subtitle: 'Cream of Rice · Strawberry Cheesecake',
     tagline: '22 g fast carbs · 0 g added sugar',
@@ -1805,6 +1806,15 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      // Pouch colours from the print file: white top fading to pink, raspberry, plum.
+      palette: {
+        page: '#FDF6F8', card: '#FBE6EC', line: '#F2D3DC', muted: '#6E5161',
+        acc: '#CC2566', acc2: '#B81F5C', acc3: '#A01A52', acc4: '#721A4C', acc5: '#4A1838',
+        tint: '#FBCFD7', tint2: '#FEF2F5', tint3: '#FCE4EA', tint4: '#FDF0F3', tint5: '#FEF4F6', tint6: '#F590A5',
+        select: '#FEF4F6', onAcc: '#FBCFD7',
+        glow: 'rgba(204,37,102,0.45)', shadow: 'rgba(60,15,40,0.5)',
+        pop: '#FBCFD7', popSoft: '#FEF2F5',
+      },
       heroClaim: 'The taste of a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers, with zero added sugar. Pre-cooked, finely milled rice that turns into a creamy bowl in minutes.',
       metrics: [
         { label: 'Carbs per serve', value: '22 g' },
@@ -1850,7 +1860,7 @@ const allProducts = [
         { q: 'When is Strawberry Cheesecake available?', a: 'It is coming soon. Hazelnut Praline Tart is available now.' },
         { q: 'What does it taste like?', a: 'Like a strawberry cheesecake: juicy strawberries, smooth vanilla cream and soft, golden layers.' },
         { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
-        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes milk, soy and nuts.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes soy and nuts.' },
       ],
       trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
       // Wording matches the printed pack. The FDA mark sits beside the
@@ -1869,34 +1879,179 @@ const allProducts = [
         { value: '0', unit: 'g', label: 'Added sugar' },
         { value: '33', unit: '', label: 'Servings' },
       ],
-      pills: ['Gluten free', '0 g added sugar'],
+      pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
       flavours: [
         { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
-        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-render.jpg', comingSoon: true },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
       ],
       servingNote: 'Per serving: 1 scoop (30 g)',
       nutrition: {
         cols: ['Per 100 g', 'Per serve', '%RDA'],
         rows: [
           ['Energy (kcal)', '384.59', '115.38', '5.77'],
-          ['Protein (g)', '11.75', '3.53', '6.53'],
+          ['Protein (g)', '11.75', '3.53', '7.67'],
           ['Carbohydrates (g)', '74.34', '22.30', '--'],
           ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
           ['  Total Sugar (g)', '12.25', '3.68', '--'],
-          ['  Added Sugar (g)', '0', '0', '--'],
+          ['  Added Sugar (g)', '0', '0', '0.00'],
           ['Total Fat (g)', '4.47', '1.34', '2.00'],
-          ['  Saturated Fat (g)', '2.68', '0.80', '3.65'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.64'],
           ['  PUFA (g)', '0.23', '0.07', '--'],
           ['  MUFA (g)', '1.56', '0.47', '--'],
-          ['  Trans Fat (g)', '0', '0', '--'],
+          ['  Trans Fat (g)', '0', '0', '0.00'],
           ['Cholesterol (mg)', '0', '0', '--'],
           ['Sodium (mg)', '196.7', '59.01', '2.95'],
         ],
-        note: 'Serving size 30 g · 33 servings. %RDA values as printed on the pack. -- RDA not established.',
+        note: 'Serving size 30 g · 33 servings. *%RDA as per ICMR guideline 2020; #%RDA per serving for an average adult per day, FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
       },
-      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Cocoa Solids, Sweetener (INS 955), Anticaking Agent (INS 551), Digestive Enzyme (Alpha Amylase), Nature Identical Flavouring Substances.',
-      allergens: 'Contains milk. Manufactured in a facility which processes milk, soy and nut. Contains added flavour (nature identical flavouring substances: strawberry). This contains sucralose (artificial sweetener).',
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Sweetener (INS 955), Anticaking Agent (INS 551) and Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in the same facility which processes soy & nuts. Contains naturally occurring sugars. This contains sucralose (non-caloric sweetener).',
       ctaLine: 'Strawberry Cheesecake is coming soon.',
+      stackWith: ['hydra-muscle', 'trex-liquid'],
+      reviews: [],
+    },
+  },
+
+  /* ============================================================
+     FUEL LAYER · MAMMOTH Cream of Rice · Cookie Dough
+     COMING SOON. Copy is from the print file
+     (Primal_Mammoth_Cookie_Dough_Pouch_1kg_Print_BLUE.pdf, Dec 2026).
+     The front's "with real cookie chunks" badge is not repeated in page copy:
+     the printed ingredient list has no cookie pieces.
+     Not listed in the shop and cannot be added to the cart.
+     The price below is never shown while comingSoon is set.
+  ============================================================ */
+  {
+    id: 'mammoth-cookie-dough',
+    theme: 'light',
+    comingSoon: true,
+    unlisted: true,
+    image: '/products/mammoth/cookie-dough-front.jpg',
+    gallery: ['/products/mammoth/cookie-dough-front.jpg', '/products/mammoth/cookie-dough-back.jpg'],
+    name: 'MAMMOTH',
+    subtitle: 'Cream of Rice · Cookie Dough',
+    tagline: '22 g fast carbs · 0 g added sugar',
+    category: 'fuel',
+    categoryLabel: 'Fuel',
+    tier: 'PERFORMANCE',
+    accent: 'from-amber-light to-rust',
+    bottleType: 'pouch',
+    badge: 'Coming soon',
+    description: 'Instant cream of rice in cookie dough flavour. 22 g fast-digesting carbs per serve, zero added sugar. 1 kg, 33 servings.',
+    variants: [
+      { id: 'mammoth-cd-1kg', label: '1 kg pouch', sub: '33 servings · cookie dough', price: 1599, units: 1 },
+    ],
+    mckinsey: {
+      who: 'Breakfast and training days',
+      pain: 'Quick, easy-to-digest carbs before or after training',
+      proof: '22 g carbohydrates per serve, 0 g added sugar',
+      protocol: '1 scoop (30 g) in hot water or milk',
+      partner: 'Hydra Muscle',
+    },
+    pdp: {
+      // Pouch colours from the print file: white top fading to sky blue, deep blue.
+      palette: {
+        page: '#F2F9FD', card: '#E3F2FA', line: '#CDE6F3', muted: '#4F6573',
+        acc: '#1F95D9', acc2: '#1A86C9', acc3: '#187DC4', acc4: '#146AA8', acc5: '#0F5688',
+        tint: '#DFF4FA', tint2: '#F2FAFD', tint3: '#E3F4FB', tint4: '#EEF8FC', tint5: '#F2FAFD', tint6: '#ABE3F2',
+        select: '#F2FAFD', onAcc: '#DFF4FA',
+        glow: 'rgba(31,149,217,0.45)', shadow: 'rgba(15,60,100,0.45)',
+        pop: '#DFF4FA', popSoft: '#F2FAFD',
+      },
+      heroClaim: 'The taste of cookie dough: buttery vanilla dough, warm brown-sugar notes and rich chocolate chips, with zero added sugar. Pre-cooked, finely milled rice that turns into a creamy bowl in minutes.',
+      metrics: [
+        { label: 'Carbs per serve', value: '22 g' },
+        { label: 'Added sugar', value: '0 g' },
+        { label: 'Servings', value: '33' },
+        { label: 'Ready in', value: '60 sec' },
+        { label: 'Gluten', value: 'Free' },
+      ],
+      mechanism: {
+        eyebrow: 'Clean carbs. Real fuel.',
+        title: 'Why MAMMOTH works',
+        steps: [],
+      },
+      protocol: {
+        early: true,
+        eyebrow: 'How to prepare',
+        title: 'One scoop. One minute.',
+        labels: ['Scoop', 'Add', 'Rest', 'Microwave'],
+        when: '1 scoop (30 g) into a bowl.',
+        how: 'Add 150–200 ml hot water or milk and stir well.',
+        withWhat: 'Rest 1 minute, stir again and enjoy.',
+        cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
+      },
+      whoFor: [
+        'Breakfast before an early session',
+        'A recharge after your workout',
+        'Anyone who wants easy-to-digest carbs with no added sugar',
+      ],
+      whoNotFor: [
+        'Milk allergy (contains milk)',
+        'Anyone who avoids sucralose',
+      ],
+      benefitsHeading: 'What MAMMOTH does for you.',
+      benefits: [
+        { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
+        { icon: 'bolt', title: 'Ready Energy', line: '22 g carbohydrates per serve.' },
+        { icon: 'dumbbell', title: 'Refill & Recover', line: 'Designed for post-workout nutritional replenishment.' },
+        { icon: 'shield', title: 'Zero Added Sugar', line: '0 g added sugar per serve.' },
+        { icon: 'pot', title: 'Ready in 60 Seconds', line: 'Hot water or milk, stir, done.' },
+        { icon: 'heart', title: 'Tastes Like Dessert', line: 'Buttery vanilla dough, brown-sugar notes, chocolate chips.' },
+      ],
+      faq: [
+        { q: 'When is Cookie Dough available?', a: 'It is coming soon. Hazelnut Praline Tart is available now.' },
+        { q: 'What does it taste like?', a: 'Like cookie dough: buttery vanilla dough, warm brown-sugar notes and rich chocolate chips.' },
+        { q: 'How do I make it?', a: 'Add 1 scoop (30 g) to a bowl, pour in 150–200 ml hot water or milk, stir, rest 1 minute and stir again. In the microwave, heat for 60–90 seconds.' },
+        { q: 'Does it contain allergens?', a: 'It contains milk. It is made in a facility that also processes soy and nuts.' },
+      ],
+      trustLine: 'FSSAI Lic. No. 13326998000382 · US FDA-registered, ISO 22000:2018 certified facility',
+      // Wording matches the printed pack. The FDA mark sits beside the
+      // "registered facility" wording only: never "FDA approved".
+      trustBadges: [
+        { logo: '/brand/certs/fssai.jpg', icon: 'fssai', title: 'FSSAI licensed', sub: 'Lic. No. 13326998000382' },
+        { logo: '/brand/certs/fda.jpg', icon: 'factory', title: 'US FDA-registered facility', sub: 'Reg. No. 15355341406' },
+        { icon: 'globe', title: 'ISO 22000:2018', sub: 'Certified facility' },
+      ],
+      eyebrow: 'Primal Nutrition · Cream of Rice',
+      flavour: 'Cookie Dough',
+      flavourNote: 'Buttery vanilla dough, warm brown-sugar notes and rich chocolate chips.',
+      quickStats: [
+        { value: '115', unit: '', label: 'Calories' },
+        { value: '22', unit: 'g', label: 'Carbs' },
+        { value: '0', unit: 'g', label: 'Added sugar' },
+        { value: '33', unit: '', label: 'Servings' },
+      ],
+      pills: ['Gluten free', '0 g added sugar', 'No added preservatives'],
+      flavours: [
+        { id: 'mammoth-cream-of-rice', label: 'Hazelnut Praline Tart', image: '/products/mammoth/12-front-gradient.jpg' },
+        { id: 'mammoth-strawberry-cheesecake', label: 'Strawberry Cheesecake', image: '/products/mammoth/strawberry-cheesecake-front.jpg', comingSoon: true },
+        { id: 'mammoth-cookie-dough', label: 'Cookie Dough', image: '/products/mammoth/cookie-dough-front.jpg', comingSoon: true },
+      ],
+      servingNote: 'Per serving: 1 scoop (30 g)',
+      nutrition: {
+        cols: ['Per 100 g', 'Per serve', '%RDA'],
+        rows: [
+          ['Energy (kcal)', '384.59', '115.38', '5.77'],
+          ['Protein (g)', '11.75', '3.53', '7.67'],
+          ['Carbohydrates (g)', '74.34', '22.30', '--'],
+          ['  Dietary Fibre (g)', '1.87', '0.56', '1.87'],
+          ['  Total Sugar (g)', '12.25', '3.68', '--'],
+          ['  Added Sugar (g)', '0', '0', '0.00'],
+          ['Total Fat (g)', '4.47', '1.34', '2.00'],
+          ['  Saturated Fat (g)', '2.68', '0.80', '3.64'],
+          ['  PUFA (g)', '0.23', '0.07', '--'],
+          ['  MUFA (g)', '1.56', '0.47', '--'],
+          ['  Trans Fat (g)', '0', '0', '0.00'],
+          ['Cholesterol (mg)', '0', '0', '--'],
+          ['Sodium (mg)', '196.7', '59.01', '2.95'],
+        ],
+        note: 'Serving size 30 g · 33 servings. *%RDA as per ICMR guideline 2020; #%RDA per serving for an average adult per day, FSSAI (Labeling and Display) Regulation, 2020. -- RDA not established.',
+      },
+      ingredients: 'Rice Flour, Skimmed Milk Powder, Sodium Chloride, Sweetener (INS 955), Anticaking Agent (INS 551) and Nature Identical Flavouring Substances.',
+      allergens: 'Contains milk. Manufactured in the same facility which processes soy & nuts. Contains naturally occurring sugars. This contains sucralose (non-caloric sweetener).',
+      ctaLine: 'Cookie Dough is coming soon.',
       stackWith: ['hydra-muscle', 'trex-liquid'],
       reviews: [],
     },
