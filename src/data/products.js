@@ -1698,6 +1698,83 @@ const allProducts = [
         title: 'Strawberry Cheesecake',
         line: 'Juicy strawberries, smooth vanilla cream and soft, golden layers. Coming soon.',
       },
+      // Hooks, slider, process, fuel band, training, testing, bundle: same section
+      // components as PROTON. Numbers are from the pouch. No GI / insulin / blood
+      // sugar claims: they are not on the pack and not substantiated.
+      hooks: [
+        { h: 'Tastes like cheating. Isn\'t.', b: 'Hazelnut praline tart flavour with 0 g added sugar. Dessert for breakfast, and still on the plan.' },
+        { h: 'Oats had their chance.', b: 'Smooth, creamy and ready in 60 seconds. No cooking, and no chewing your way through a bowl.' },
+        { h: 'A treat that trains with you.', b: '22 g fast-digesting carbs and only 0.6 g fibre per serve, so it sits light before a session.' },
+      ],
+      inside: {
+        eyebrow: 'Inside MAMMOTH',
+        title: 'What is in every scoop',
+        items: [
+          { icon: 'grain', name: 'Pre-cooked rice flour', amount: '22 g carbs', line: 'Finely milled, so it turns creamy in a minute.' },
+          { icon: 'milk', name: 'Skimmed milk powder', line: 'For the creamy, pudding-like texture.' },
+          { icon: 'cocoa', name: 'Cocoa powder', line: 'The rich chocolate notes in the tart.' },
+          { icon: 'nut', name: 'Hazelnut praline flavour', line: 'Silky hazelnut cream and caramelised praline.' },
+          { icon: 'drop', name: 'Zero added sugar', amount: '0 g', line: 'Sweetened with sucralose, a non-caloric sweetener.' },
+          { icon: 'shield', name: 'Gluten free', line: 'With no added preservatives.' },
+        ],
+      },
+      process: {
+        eyebrow: 'From grain to bowl',
+        title: 'How MAMMOTH is made',
+        sub: 'Six steps turn plain rice into a bowl that is ready in a minute.',
+        items: [
+          { icon: 'grain', h: 'Select', b: 'It starts with rice, chosen for a clean, neutral taste.' },
+          { icon: 'flame', h: 'Pre-cook', b: 'The rice is cooked first, so you never have to.' },
+          { icon: 'sun', h: 'Dry', b: 'It is dried back down to lock in the cooked texture.' },
+          { icon: 'mill', h: 'Mill', b: 'Then milled fine, which is what makes it smooth, not grainy.' },
+          { icon: 'bowl', h: 'Blend', b: 'Blended with milk powder, cocoa and hazelnut praline flavour.' },
+          { icon: 'test', h: 'Test & pack', b: 'Tested, then sealed in a 1 kg resealable pouch.' },
+        ],
+      },
+      lowPurine: {
+        icon: 'bolt',
+        eyebrow: 'Smart carbs',
+        title: 'Fast carbs. On purpose.',
+        body: 'MAMMOTH is pre-cooked, finely milled rice: carbohydrates that digest fast and sit light. 22 g per serve, with zero added sugar.',
+        points: [
+          { h: 'Any time of day', b: 'Ideal to start your day, or to recharge after a workout.' },
+          { h: 'Fuel for training', b: '22 g carbohydrates per serve for ready energy.' },
+          { h: 'Zero added sugar', b: '0 g added sugar per serve. The 3.7 g of sugar is naturally occurring, from the milk powder.' },
+        ],
+      },
+      training: {
+        eyebrow: 'For lifters, runners and early risers',
+        title: 'Fuel for everyone who moves',
+        image: '/products/mammoth/aplus/real-fuel.jpg',
+        imageAlt: 'A hand holding a bowl of MAMMOTH Cream of Rice',
+        caption: 'Breakfast, pre-workout or post-workout.',
+        tiles: [
+          { h: 'Energy', value: '22 g', b: 'Carbohydrates per serve. Carbs are the fuel your muscles reach for first when you train.' },
+          { h: 'Light on the gut', value: '0.6 g', b: 'Fibre per serve. Pre-cooked, finely milled rice is easy to digest.' },
+          { h: 'Added sugar', value: '0 g', b: 'A dessert flavour with zero added sugar.' },
+          { h: 'Ready in', value: '60 sec', b: 'Hot water or milk, stir, done. No cooking.' },
+        ],
+        note: 'Values per 30 g serve, from the pack.',
+      },
+      // Tests as stated by the brand (2026-12-07). Facility line is from the pack.
+      testing: {
+        eyebrow: 'Every batch',
+        title: 'Tested before it ships',
+        items: [
+          { icon: 'test', h: 'Heavy metals testing', b: 'Every batch is tested for lead, arsenic, mercury and cadmium.' },
+          { icon: 'shield', h: 'Aflatoxins testing', b: 'Every batch is tested for aflatoxins, toxins made by moulds that can grow on grains.' },
+          { icon: 'leaf', h: 'Pesticides screening', b: 'Every batch is screened for pesticide residues.' },
+          { icon: 'yeast', h: 'Microbial safety testing', b: 'Every batch is tested for harmful bacteria, yeast and mould.' },
+          { icon: 'vat', h: 'Made in a US FDA-registered facility', b: 'Manufactured in a US FDA-registered facility (Registration No. 15355341406) that is ISO 22000:2018 certified. FSSAI Lic. No. 13326998000382.' },
+        ],
+        note: 'Scan the QR code on the pouch for manufacturer and product details.',
+      },
+      boughtTogether: {
+        eyebrow: 'Carbs + protein',
+        title: 'Frequently bought together',
+        ids: ['mammoth-cream-of-rice', 'proton-fermented-yeast-protein'],
+        note: 'Pay online and save a further ₹200 at checkout.',
+      },
       benefitsHeading: 'What MAMMOTH does for you.',
       benefits: [
         { icon: 'leaf', title: 'Easy to Digest', line: 'Pre-cooked rice, finely milled.' },
