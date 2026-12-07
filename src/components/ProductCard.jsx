@@ -11,7 +11,8 @@ export default function ProductCard({ product }) {
   const { navigate } = usePage()
 
   const variant = product.variants.find((v) => v.id === variantId)
-  const hasMultiple = product.variants.length > 1
+  const soon = !!product.comingSoon
+  const hasMultiple = !soon && product.variants.length > 1
 
   const handleAdd = (e) => {
     e.stopPropagation()
@@ -75,7 +76,14 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {!hasMultiple && (
+        {soon && (
+          <div className="mb-4">
+            <div className="text-[10px] uppercase tracking-widest text-bone/45 mb-0.5">{product.subtitle}</div>
+            <div className="font-display font-bold text-2xl text-bone">Coming soon</div>
+          </div>
+        )}
+
+        {!soon && !hasMultiple && (
           <div className="flex items-center justify-between mb-4">
             <div>
               <div className="text-[10px] uppercase tracking-widest text-bone/45 mb-0.5">{variant.label} · {variant.sub}</div>
@@ -97,13 +105,13 @@ export default function ProductCard({ product }) {
             View
           </button>
           <button
-            onClick={handleAdd}
-            disabled={adding}
+            onClick={soon ? (e) => e.stopPropagation() : handleAdd}
+            disabled={adding || soon}
             className={`py-3 rounded-full text-sm font-semibold transition-all ${
-              adding ? 'bg-forest text-bone' : 'bg-amber text-ink hover:bg-amber-light'
+              soon ? 'bg-bone/10 text-bone/50 cursor-not-allowed' : adding ? 'bg-forest text-bone' : 'bg-amber text-ink hover:bg-amber-light'
             }`}
           >
-            {adding ? '✓ Added' : 'Add'}
+            {soon ? 'Coming soon' : adding ? '✓ Added' : 'Add'}
           </button>
         </div>
       </div>

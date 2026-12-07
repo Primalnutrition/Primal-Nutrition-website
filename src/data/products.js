@@ -1882,6 +1882,7 @@ const allProducts = [
     theme: 'light',
     comingSoon: true,
     unlisted: true,
+    shopCategory: 'cream-of-rice',
     image: '/products/mammoth/strawberry-cheesecake-front.jpg',
     gallery: ['/products/mammoth/strawberry-cheesecake-front.jpg', '/products/mammoth/strawberry-cheesecake-back.jpg'],
     name: 'MAMMOTH',
@@ -2027,6 +2028,7 @@ const allProducts = [
     theme: 'light',
     comingSoon: true,
     unlisted: true,
+    shopCategory: 'cream-of-rice',
     image: '/products/mammoth/cookie-dough-front.jpg',
     gallery: ['/products/mammoth/cookie-dough-front.jpg', '/products/mammoth/cookie-dough-back.jpg'],
     name: 'MAMMOTH',
@@ -2525,7 +2527,12 @@ export const productsInShopCategory = (id) => {
   if (id === 'all') return products
   const cat = shopCategories.find((c) => c.id === id)
   if (cat?.ids) return cat.ids.map((pid) => products.find((p) => p.id === pid)).filter(Boolean)
-  return products.filter((p) => p.shopCategory === id)
+  // A category's own page also shows its coming-soon flavours (unlisted
+  // everywhere else), after the products that are on sale.
+  return [
+    ...products.filter((p) => p.shopCategory === id),
+    ...allProducts.filter((p) => p.unlisted && p.comingSoon && p.shopCategory === id),
+  ]
 }
 
 /* Funnel tier reference for portfolio strategy */
