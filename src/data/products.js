@@ -1730,6 +1730,9 @@ const allProducts = [
           { icon: 'shield', image: '/products/mammoth/inside/gluten-free.jpg', name: 'Gluten free', line: 'With no added preservatives.' },
         ],
       },
+      // Fast-carbs band and recipes sit right after the ingredient slider;
+      // the process slider sits near the bottom, above testing.
+      fuelFirst: true,
       process: {
         eyebrow: 'From grain to bowl',
         title: 'How cream of rice is made',

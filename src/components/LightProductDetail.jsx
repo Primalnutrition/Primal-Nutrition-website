@@ -499,7 +499,8 @@ export default function LightProductDetail({ productId }) {
       {pdp.hooks && <Hooks data={pdp.hooks} />}
 
       {pdp.inside && <InsideSlider data={pdp.inside} />}
-      {pdp.process && <Ways data={pdp.process} />}
+      {pdp.fuelFirst && pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
+      {pdp.fuelFirst && pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
 
       {/* ── Why it works ─────────────────────────────────── */}
       {pdp.benefits && (
@@ -536,14 +537,14 @@ export default function LightProductDetail({ productId }) {
         </section>
       )}
 
-      {pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
+      {!pdp.fuelFirst && pdp.lowPurine && <LowPurine data={pdp.lowPurine} />}
       {pdp.madeHow && <MadeHow data={pdp.madeHow} />}
       {pdp.complete && <CompleteProtein data={pdp.complete} />}
       {pdp.training && <Training data={pdp.training} />}
       {pdp.ways && <Ways data={pdp.ways} />}
 
       {/* ── Recipes: scrolling image + recipe rows ───────── */}
-      {pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
+      {!pdp.fuelFirst && pdp.recipes?.items?.length > 0 && <Recipes recipes={pdp.recipes} />}
 
       {/* ── How to prepare ───────────────────────────────── */}
       {pdp.protocol && (
@@ -628,6 +629,7 @@ export default function LightProductDetail({ productId }) {
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
       {/* ── FAQ ──────────────────────────────────────────── */}
+      {pdp.process && <Ways data={pdp.process} />}
       {pdp.testing && <Testing data={pdp.testing} />}
 
       {pdp.faq?.length > 0 && (
