@@ -11,7 +11,7 @@ const SLIDES = [
   {
     base: '/home/hero-proton',
     baked: true,
-    alt: 'PROTON fermented yeast protein isolate: more than protein. 25 g protein, 3 g creatine, low purine. New launch price ₹2,499. Shop PROTON.',
+    alt: 'PROTON fermented yeast protein isolate: more than protein. 25 g protein and 3 g creatine in every scoop, with digestive enzymes, a multivitamin matrix, monk fruit and stevia. Low purine. Chocolate Hazelnut Crunch, 27 servings.',
     to: { page: 'product', id: 'proton-fermented-yeast-protein' },
   },
   {
