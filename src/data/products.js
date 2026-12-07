@@ -1511,6 +1511,9 @@ const allProducts = [
     image: '/products/mammoth/12-front-gradient.jpg',
     gallery: [
       '/products/mammoth/12-front-gradient.jpg',
+      '/products/mammoth/aplus/fast-carb-fuel.jpg',
+      '/products/mammoth/aplus/rich-texture.jpg',
+      '/products/mammoth/aplus/three-flavours-gym.jpg',
       '/products/mammoth/14-pouring.jpg',
       '/products/mammoth/23-breakdown-square.jpg',
       '/products/mammoth/24-why-it-works.jpg',
@@ -1546,6 +1549,7 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      favicon: '/products/mammoth/favicon.png',
       heroClaim: 'Pre-cooked, finely milled rice that turns into a creamy bowl in minutes. 22 g fast-digesting carbs per serve, zero added sugar, and the taste of a hazelnut praline tart.',
       metrics: [
         { label: 'Carbs per serve', value: '22 g' },
@@ -1901,6 +1905,7 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      favicon: '/products/mammoth/favicon.png',
       // Pouch colours from the print file: white top fading to pink, raspberry, plum.
       palette: {
         page: '#FDF6F8', card: '#FBE6EC', line: '#F2D3DC', muted: '#6E5161',
@@ -2045,6 +2050,7 @@ const allProducts = [
       partner: 'Hydra Muscle',
     },
     pdp: {
+      favicon: '/products/mammoth/favicon.png',
       // Pouch colours from the print file: white top fading to sky blue, deep blue.
       palette: {
         page: '#F2F9FD', card: '#E3F2FA', line: '#CDE6F3', muted: '#4F6573',
@@ -2215,7 +2221,7 @@ const allProducts = [
       priceNote: 'New launch price · first 100 orders only',
       // The pouch's own PROTON wordmark (cropped from the print file) as the page title.
       wordmark: '/products/proton/wordmark-clear.png',
-      favicon: '/products/proton/favicon.png',
+      favicon: '/products/proton/favicon-p.png',
       // Slider under the hero. Add `image: '/products/proton/inside/…jpg'` to an
       // item to replace its hexagon icon with a photo.
       inside: {
