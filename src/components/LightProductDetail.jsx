@@ -115,6 +115,7 @@ export default function LightProductDetail({ productId }) {
     const later = [
       ...(pdp.inside?.items || []).map((it) => it.image),
       ...(pdp.ways?.items || []).map((it) => it.image),
+      ...(pdp.process?.items || []).map((it) => it.image),
       pdp.training?.image,
       ...Object.values(pdp.aplus || {}).map((a) => a?.src),
       ...(pdp.recipes?.items || []).map((it) => it.image),
@@ -1450,10 +1451,21 @@ function Training({ data }) {
       <div className="container-x">
         <SectionHead eyebrow={data.eyebrow} title={data.title} sub={data.sub} />
         <div className="mt-10 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-5">
-          <div className="relative rounded-[28px] overflow-hidden aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
-            <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover object-[center_30%]' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
-            {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
-          </div>
+          {data.images ? (
+            <div className="relative rounded-[28px] overflow-hidden aspect-[8/5] lg:aspect-auto lg:min-h-[320px] grid grid-cols-2 gap-1.5">
+              {data.images.map((im) => (
+                <div key={im.src} className="relative overflow-hidden">
+                  <Picture src={im.src} alt={im.alt || ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[center_25%]" />
+                </div>
+              ))}
+              {data.caption && <div className="absolute inset-x-0 bottom-0 p-6 text-[15px] font-brand font-bold text-white" style={{ background: 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' }}>{data.caption}</div>}
+            </div>
+          ) : (
+            <div className="relative rounded-[28px] overflow-hidden aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[320px] flex items-end" style={{ background: data.image ? '#0A2C6E' : 'var(--lp-popSoft)' }}>
+              <Picture src={data.image || data.mascot} alt={data.imageAlt || ''} loading="lazy" className={data.image ? 'absolute inset-0 w-full h-full object-cover object-[center_30%]' : 'absolute inset-0 w-full h-full object-contain p-8 mix-blend-multiply'} />
+              {data.caption && <div className="relative w-full p-6 text-[15px] font-brand font-bold" style={{ color: data.image ? '#fff' : 'var(--lp-acc5)', background: data.image ? 'linear-gradient(0deg, rgba(0,0,0,0.65), transparent)' : undefined }}>{data.caption}</div>}
+            </div>
+          )}
           <div className="grid sm:grid-cols-2 gap-5">
             {data.tiles.map((t) => (
               <div key={t.h} className="rounded-[26px] border-2 p-6" style={{ borderColor: 'var(--lp-line)', background: 'var(--lp-page)' }}>

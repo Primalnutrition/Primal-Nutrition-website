@@ -1580,11 +1580,11 @@ const allProducts = [
         cycle: 'Or mix 1 scoop with 150–200 ml water or milk in a microwave-safe bowl and heat for 60–90 seconds.',
       },
       recipes: {
-        leadImage: '/products/mammoth/aplus/kitchen-breakfast.jpg',
-        leadImageAlt: 'A woman enjoying a bowl of MAMMOTH Cream of Rice at breakfast',
+        leadImage: '/products/mammoth/recipes/three-ways.jpg',
+        leadImageAlt: 'MAMMOTH Cream of Rice as a hot bowl, a frozen dessert and a smoothie',
         eyebrow: 'Hazelnut praline tart',
-        title: ['One scoop.', 'Five ways to love it.'],
-        sub: 'Hot, frozen, blended or loaded with toppings. Same 30 g scoop, your way.',
+        title: ['One scoop.', 'Six ways to love it.'],
+        sub: 'Hot, frozen, blended, baked or loaded with toppings. Same scoop, your way.',
         note: 'Serving ideas. Extra ingredients and toppings change the nutrition values shown on the label.',
         // Strip under the carousel. Lines come from the pack; no health claims.
         uses: [
@@ -1597,7 +1597,7 @@ const allProducts = [
         items: [
           {
             n: '01', tag: 'The classic', name: 'The hot bowl', time: '1 min',
-            image: '/products/mammoth/22-kitchen-counter.jpg', alt: 'A warm bowl of MAMMOTH Cream of Rice beside the pouch on a marble kitchen counter',
+            image: '/products/mammoth/recipes/hot-bowl.jpg', alt: 'A steaming bowl of MAMMOTH Cream of Rice topped with chopped hazelnuts',
             blurb: 'How it was made to be eaten: warm, smooth and ready in a minute.',
             tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Chopped hazelnuts, if you like'],
@@ -1609,7 +1609,7 @@ const allProducts = [
           },
           {
             n: '02', tag: 'The dessert', name: 'Frozen hazelnut dessert', time: '30 min',
-            image: '/products/mammoth/recipes/frozen-dessert.jpg', alt: 'Frozen hazelnut praline dessert made with MAMMOTH Cream of Rice',
+            image: '/products/mammoth/recipes/frozen-dessert-v2.jpg', alt: 'Frozen hazelnut praline dessert made with MAMMOTH Cream of Rice',
             blurb: 'Make it thicker, chill it, and it eats like a hazelnut custard.',
             tags: [{ icon: 'dessert', label: 'Dessert fix' }, { icon: 'grain', label: '0 g added sugar' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', 'A little less milk than usual (about 100 ml)', 'Crushed hazelnuts to finish'],
@@ -1633,7 +1633,7 @@ const allProducts = [
           },
           {
             n: '04', tag: 'The fresh one', name: 'Fruit bowl', time: '2 min',
-            image: '/products/mammoth/recipes/fruit-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl topped with strawberries and banana',
+            image: '/products/mammoth/recipes/fruit-bowl-v2.jpg', alt: 'MAMMOTH Cream of Rice bowl topped with strawberries, blueberries and banana',
             blurb: 'Hazelnut praline and fresh fruit is a combination that just works.',
             tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Strawberries, banana or blueberries'],
@@ -1645,7 +1645,7 @@ const allProducts = [
           },
           {
             n: '05', tag: 'The loaded one', name: 'Granola, nuts & peanut butter bowl', time: '2 min',
-            image: '/products/mammoth/recipes/granola-bowl.jpg', alt: 'MAMMOTH Cream of Rice bowl with granola, nuts and peanut butter',
+            image: '/products/mammoth/recipes/granola-bowl-v2.jpg', alt: 'MAMMOTH Cream of Rice bowl with granola, nuts and peanut butter',
             blurb: 'A bowl with crunch, for the mornings you want it to be a proper meal.',
             tags: [{ icon: 'dumbbell', label: 'Muscle fuel' }, { icon: 'bolt', label: 'Post-workout refuel' }],
             ingredients: ['1 scoop (30 g) MAMMOTH', '150–200 ml hot water or milk', 'Granola and crushed nuts', '1 tsp peanut butter'],
@@ -1653,6 +1653,19 @@ const allProducts = [
               { icon: 'bowl', text: 'Make the classic hot bowl.' },
               { icon: 'crunch', text: 'Top with granola and crushed nuts.' },
               { icon: 'drizzle', text: 'Finish with a drizzle of peanut butter.' },
+            ],
+          },
+          // Draft recipe, not yet confirmed by the brand.
+          {
+            n: '06', tag: 'The baked one', name: 'Baked rice bread', time: '15 min',
+            image: '/products/mammoth/recipes/rice-bread.jpg', alt: 'A sliced loaf of baked rice bread made with MAMMOTH Cream of Rice, with the pouch behind it',
+            blurb: 'A soft, hazelnut-scented loaf for when you want your carbs in a slice.',
+            tags: [{ icon: 'sun', label: 'Breakfast fuel' }, { icon: 'grain', label: 'Clean carbs' }],
+            ingredients: ['2 scoops (60 g) MAMMOTH', '1 egg', '3 tbsp milk', '½ tsp baking powder'],
+            steps: [
+              { icon: 'stir', text: 'Whisk everything into a thick, smooth batter.' },
+              { icon: 'pour', text: 'Pour into a small greased loaf tin or mug.' },
+              { icon: 'crunch', text: 'Bake at 180 °C for about 15 minutes, cool, then slice.' },
             ],
           },
         ],
@@ -1723,12 +1736,12 @@ const allProducts = [
         title: 'How MAMMOTH is made',
         sub: 'Six steps turn plain rice into a bowl that is ready in a minute.',
         items: [
-          { icon: 'grain', h: 'Select', b: 'It starts with rice, chosen for a clean, neutral taste.' },
-          { icon: 'flame', h: 'Pre-cook', b: 'The rice is cooked first, so you never have to.' },
-          { icon: 'sun', h: 'Dry', b: 'It is dried back down to lock in the cooked texture.' },
-          { icon: 'mill', h: 'Mill', b: 'Then milled fine, which is what makes it smooth, not grainy.' },
-          { icon: 'bowl', h: 'Blend', b: 'Blended with milk powder, cocoa and hazelnut praline flavour.' },
-          { icon: 'test', h: 'Test & pack', b: 'Tested, then sealed in a 1 kg resealable pouch.' },
+          { icon: 'grain', image: '/products/mammoth/process/select.jpg', alt: 'Raw rice spilling from a wooden scoop', h: 'Select', b: 'It starts with rice, chosen for a clean, neutral taste.' },
+          { icon: 'flame', image: '/products/mammoth/process/pre-cook.jpg', alt: 'A steaming pot of cooked rice', h: 'Pre-cook', b: 'The rice is cooked first, so you never have to.' },
+          { icon: 'sun', image: '/products/mammoth/process/dry.jpg', alt: 'Cooked rice spread on a steel tray to dry', h: 'Dry', b: 'It is dried back down to lock in the cooked texture.' },
+          { icon: 'mill', image: '/products/mammoth/process/mill.jpg', alt: 'A mound of finely milled rice flour beside a sieve', h: 'Mill', b: 'Then milled fine, which is what makes it smooth, not grainy.' },
+          { icon: 'bowl', image: '/products/mammoth/process/blend.jpg', alt: 'Rice flour, cocoa and milk powder with hazelnuts', h: 'Blend', b: 'Blended with milk powder, cocoa and hazelnut praline flavour.' },
+          { icon: 'test', image: '/products/mammoth/process/pack.jpg', alt: 'The MAMMOTH pouch beside a jar of the powder', h: 'Test & pack', b: 'Tested, then sealed in a 1 kg resealable pouch.' },
         ],
       },
       lowPurine: {
@@ -1745,8 +1758,10 @@ const allProducts = [
       training: {
         eyebrow: 'For lifters, runners and early risers',
         title: 'Fuel for everyone who moves',
-        image: '/products/mammoth/aplus/real-fuel.jpg',
-        imageAlt: 'A hand holding a bowl of MAMMOTH Cream of Rice',
+        images: [
+          { src: '/products/mammoth/training/athlete-her.jpg', alt: 'A woman eating a bowl of cream of rice on a gym bench after training' },
+          { src: '/products/mammoth/training/athlete-him.jpg', alt: 'A man eating a bowl of cream of rice on a gym bench after training' },
+        ],
         caption: 'Breakfast, pre-workout or post-workout.',
         tiles: [
           { h: 'Energy', value: '22 g', b: 'Carbohydrates per serve. Carbs are the fuel your muscles reach for first when you train.' },
