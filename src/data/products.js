@@ -2174,6 +2174,8 @@ const allProducts = [
     image: '/products/proton/00-front-v2.jpg',
     gallery: [
       '/products/proton/00-front-v2.jpg',
+      '/products/proton/aplus/isolate-facts.jpg',
+      '/products/proton/aplus/no-sucralose.jpg',
       '/products/proton/aplus/more-than-protein.jpg',
       '/products/proton/aplus/dessert.jpg',
       '/products/proton/aplus/stone-sq.jpg',
@@ -2181,6 +2183,7 @@ const allProducts = [
       '/products/proton/aplus/compare.jpg',
       '/products/proton/aplus/tested.jpg',
       '/products/proton/aplus/macro.jpg',
+      '/products/proton/aplus/nutrition-facts.jpg',
       '/products/proton/02-angle.jpg',
       '/products/proton/03-back.jpg',
     ],

@@ -30,6 +30,9 @@ export default {
         /* Display + stencil = Bebas Neue (industrial label aesthetic) */
         display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
         /* Sporty condensed (home hero banners) */
+        /* Poster banner text (T-REX hero): heavy upright grotesk + clean geometric body */
+        poster: ['"Barlow Semi Condensed"', '"Barlow Condensed"', 'Impact', 'sans-serif'],
+        posterBody: ['Figtree', 'Inter', 'system-ui', 'sans-serif'],
         sport: ['"Barlow Condensed"', '"Bebas Neue"', 'Impact', 'sans-serif'],
         stencil: ['"Bebas Neue"', 'Impact', 'sans-serif'],
         /* Wordmark = Sora (geometric brand) */
