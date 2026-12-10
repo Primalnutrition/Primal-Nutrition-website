@@ -2174,11 +2174,11 @@ const allProducts = [
     image: '/products/proton/00-front-v2.jpg',
     gallery: [
       // Gallery v2 (Dec 2026): one selling point per image.
-      // Slot 5 (athlete, "Complete protein") is added once the image is final.
       '/products/proton/aplus-v2/01-front.png',
       '/products/proton/aplus-v2/02-taste.jpg',
       '/products/proton/aplus-v2/03-one-scoop.jpg',
       '/products/proton/aplus-v2/04-nutrition-facts.jpg',
+      '/products/proton/aplus-v2/05-complete-protein.jpg',
       '/products/proton/aplus-v2/06-low-purine.jpg',
       '/products/proton/02-angle.jpg',
       '/products/proton/03-back.jpg',
