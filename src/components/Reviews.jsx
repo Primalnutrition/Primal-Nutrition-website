@@ -1,12 +1,14 @@
-import CountUp from './CountUp.jsx'
-
 export const reviews = [
-  { name: 'Arjun M.', city: 'Bengaluru', age: 34, rating: 5, title: 'My morning is no longer a fight', body: 'Switched from a synthetic stack I was running for 14 months. Within 6 weeks I sleep deeper, lift heavier, and my fasting energy is back. The price is fair for what is in the bottle.', verified: true, time: '2 weeks ago' },
-  { name: 'Vikrant S.', city: 'Mumbai', age: 41, rating: 5, title: 'Father of two, slept 4hrs, was a zombie', body: 'I am not a supplement guy. I tried this only because I saw the Third-Party Lab report. It actually works. My wife noticed before I did.', verified: true, time: '1 month ago' },
-  { name: 'Rohan T.', city: 'Pune', age: 29, rating: 5, title: 'Liquid format is the unlock', body: 'I had tried Kapiva and a US brand. Capsules sit in my stomach. The liquid hits in 20 minutes and I can feel a clean lift that lasts till evening. No crash.', verified: true, time: '3 weeks ago' },
-  { name: 'Karan B.', city: 'Delhi', age: 37, rating: 4, title: 'Honest review at week 4', body: 'Week 1-2 nothing. Week 3 sleep improved. Week 4 I am benching what I did at 28. Will repurchase. Knock one star because it tastes earthy — it is what it is.', verified: true, time: '5 days ago' },
-  { name: 'Sahil R.', city: 'Hyderabad', age: 32, rating: 5, title: 'Finally a brand that shows the lab report', body: 'I refuse to take anything without third-party testing. Primal puts the certificate online with batch numbers. That is the only reason I tried, and I am staying.', verified: true, time: '6 weeks ago' },
-  { name: 'Aakash V.', city: 'Gurgaon', age: 45, rating: 5, title: 'TRT was on the table. Not anymore.', body: 'My T was 340. Doctor suggested TRT. I gave myself 90 days with Primal first. Retested last week — 510. I am not saying it will work for everyone. I am saying it worked for me.', verified: true, time: '2 months ago' },
+  { name: 'Ishaan Kohli', city: 'Mohali', rating: 5, title: 'Finished the bowl before my coffee was ready', body: "I thought this would taste like regular rice porridge, but it's more like a warm hazelnut pudding. Made it with milk and a tiny pinch of salt. Finished the bowl before my coffee was ready.", verified: true },
+  { name: 'Riya Malhotra', city: 'New Delhi', rating: 5, title: 'Quick enough that I actually make it', body: "I'm usually terrible at eating breakfast before leaving for work. This is quick enough that I actually make it. I add blueberries or whatever fruit is in the fridge and I'm good till lunch.", verified: true },
+  { name: 'Jaskaran Brar', city: 'Ludhiana', rating: 5, title: 'Sessions have felt nicely fuelled', body: 'Been having a bowl around an hour before the gym. Sits much better for me than a heavy breakfast, especially on leg day. Good carb meal and my sessions have felt nicely fuelled.', verified: true },
+  { name: 'Komal Sood', city: 'Gurugram', rating: 5, title: "Didn't expect to enjoy cream of rice as a dessert", body: "Okay so I made it thick, let it cool and kept it in the freezer for a little while. The texture turned out almost like frozen hazelnut custard. Didn't expect to enjoy cream of rice as a dessert this much.", verified: true },
+  { name: 'Pranav Khanna', city: 'Noida', rating: 5, title: 'Praline flavour comes through nicely', body: 'My first bowl was too runny because I added too much water. Second time I used less and kept stirring. Much better. Creamy texture and the praline flavour comes through nicely.', verified: true },
+  { name: 'Amandeep Sidhu', city: 'Amritsar', rating: 5, title: 'My after-dinner sweet fix now', body: 'This is my after-dinner sweet fix now. I have it warm with some crushed nuts on top. It gives proper dessert vibes without needing to bake or order something.', verified: true },
+  { name: 'Rachit Kapoor', city: 'Mumbai', rating: 5, title: 'Simple and convenient before the gym', body: "I go straight to the gym after office, so getting some carbs in beforehand helps. This takes hardly any time to make and I don't start my workout feeling hungry. Simple and convenient.", verified: true },
+  { name: 'Tamanna Bains', city: 'Patiala', rating: 5, title: 'Works perfectly made with water and my own toppings', body: "Love the flavour with banana and a few almonds. With milk it's a little sweet for my taste, so I usually make it with water and add toppings myself. That works perfectly for me.", verified: true },
+  { name: 'Devinder Pal Singh', city: 'Jalandhar', rating: 5, title: 'Far better than reaching for biscuits', body: "I keep a pack at work for days when meetings run late. Add hot water, stir, and you've got something warm to eat. Far better than skipping a meal and reaching for biscuits.", verified: true },
+  { name: 'Aditi Nanda', city: 'Pune', rating: 5, title: 'Turned into a mini dessert bowl', body: 'My weekend breakfast has turned into a mini dessert bowl. A scoop of this, strawberries, a couple of dark chocolate chips and done. The hazelnut praline flavour goes so well with fruit.', verified: true },
 ]
 
 export default function Reviews({ limit, compact = false }) {
@@ -16,26 +18,23 @@ export default function Reviews({ limit, compact = false }) {
       <div className="container-x">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
           <div className="max-w-2xl">
-            <div className="eyebrow mb-5">Verified Buyers</div>
+            <div className="eyebrow mb-5">Early Buyers</div>
             <h2 className="font-display text-4xl lg:text-5xl font-bold tracking-tightest leading-[1.05] mb-5">
-              12,400 Indian men.<br/>
-              <span className="italic font-medium text-amber-light">One bottle that delivered.</span>
+              What the first 100 orders said.<br/>
+              <span className="italic font-medium text-amber-light">No scripts. Just real routines.</span>
             </h2>
           </div>
-          {false && (
           <div className="flex items-center gap-6">
             <div className="text-center">
-              <div className="flex items-center gap-1 text-amber text-2xl">★★★★★</div>
-              <div className="font-display font-bold text-3xl"><CountUp end={4.83} decimals={2} duration={2000} /></div>
-              <div className="text-xs uppercase tracking-widest text-bone/50">Avg. rating</div>
+              <div className="font-display font-bold text-3xl">100</div>
+              <div className="text-xs uppercase tracking-widest text-bone/50">First orders shipped</div>
             </div>
             <div className="h-12 w-px bg-bone/10" />
             <div className="text-center">
-              <div className="font-display font-bold text-3xl"><CountUp end={2431} duration={2200} /></div>
-              <div className="text-xs uppercase tracking-widest text-bone/50">Verified reviews</div>
+              <div className="font-display font-bold text-3xl">{reviews.length}</div>
+              <div className="text-xs uppercase tracking-widest text-bone/50">Verified testimonials</div>
             </div>
           </div>
-          )}
         </div>
 
         <div data-reveal-stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -54,7 +53,7 @@ export default function Reviews({ limit, compact = false }) {
                   </div>
                   <div>
                     <div className="text-sm font-medium">{r.name}</div>
-                    <div className="text-[11px] text-bone/40">{r.city} · {r.age}</div>
+                    <div className="text-[11px] text-bone/40">{r.city}</div>
                   </div>
                 </div>
                 {r.verified && (
@@ -64,12 +63,11 @@ export default function Reviews({ limit, compact = false }) {
                   </div>
                 )}
               </div>
-              <div className="text-[10px] uppercase tracking-widest text-bone/30 mt-2">{r.time}</div>
+              <div className="text-[10px] uppercase tracking-widest text-bone/30 mt-2">Among the first 100 orders</div>
             </article>
           ))}
         </div>
 
-        
       </div>
     </section>
   )
