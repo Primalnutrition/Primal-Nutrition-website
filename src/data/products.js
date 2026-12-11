@@ -1867,6 +1867,7 @@ const allProducts = [
       ctaLine: '22 g carbs per serve. Zero added sugar. Ready in a minute.',
       ctaBadge: '0 g added sugar',
       stackWith: ['hydra-muscle', 'trex-liquid'],
+      reviewPhotos: ['/products/proton/lifestyle/proton-mammoth-box.jpg'],
       showTestimonials: true,
       reviews: [],
     },
@@ -2491,6 +2492,12 @@ const allProducts = [
       ctaLine: '25 g protein. +3 g creatine. No sucralose.',
       ctaBadge: 'No sucralose',
       stackWith: ['mammoth-cream-of-rice'],
+      reviewPhotos: [
+        '/products/proton/lifestyle/pouch-and-shaker.jpg',
+        '/products/proton/lifestyle/blender-shake.jpg',
+        '/products/proton/lifestyle/unboxing.jpg',
+        '/products/proton/lifestyle/proton-mammoth-box.jpg',
+      ],
       // Customer reviews supplied by Primal (Dec 2026). No star ratings were given.
       testimonials: [
         { name: "Arjun Malhotra", city: "New Delhi", body: "Wasn't expecting a yeast protein to taste this good. Chocolate and hazelnut come through really nicely, and with chilled milk it's almost like a café milkshake. Zero effort to finish the shaker." },
