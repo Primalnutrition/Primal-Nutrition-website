@@ -6,6 +6,7 @@ import { BENEFIT_ICONS } from '../lib/benefitIcons.jsx'
 import { track } from '../lib/metaPixel.js'
 import Picture from './Picture.jsx'
 import Footer from './Footer.jsx'
+import { reviews as testimonials } from './Reviews.jsx'
 
 /*
  * Light (cream / white) product page, used for products with `theme: 'light'`
@@ -80,6 +81,7 @@ export default function LightProductDetail({ productId }) {
   const comingSoon = !!product?.comingSoon
   const variant = product?.variants.find((v) => v.id === variantId) || product?.variants[0]
   const pdp = product?.pdp || {}
+  const quotes = pdp.testimonials || (pdp.showTestimonials ? testimonials : [])
   const gallery = product?.gallery?.length ? product.gallery : [product?.image]
   const servings = product?.servings || 33
   // Where the coming-soon state sends people (defaults to MAMMOTH's live flavour).
@@ -627,6 +629,25 @@ export default function LightProductDetail({ productId }) {
       {pdp.comparison && <Comparison data={pdp.comparison} />}
 
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
+
+      {quotes.length > 0 && (
+        <section id="pdp-reviews" className="py-20 bg-white">
+          <div className="container-x">
+            <SectionHead eyebrow="Customer reviews" title="From the first 100 orders." />
+            <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {quotes.map((r) => (
+                <figure key={r.name} className="rounded-[24px] border p-6 flex flex-col" style={{ borderColor: C.line }}>
+                  <blockquote className="flex-1 text-[15px] leading-relaxed">“{r.body}”</blockquote>
+                  <figcaption className="mt-5 pt-4 border-t" style={{ borderColor: C.line }}>
+                    <div className="text-[15px] font-brand font-semibold">{r.name}</div>
+                    <div className="text-[12px]" style={{ color: C.muted }}>{r.city}</div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── FAQ ──────────────────────────────────────────── */}
       {pdp.process && <Ways data={pdp.process} />}
