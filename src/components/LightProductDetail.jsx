@@ -634,6 +634,15 @@ export default function LightProductDetail({ productId }) {
         <section id="pdp-reviews" className="py-20 bg-white">
           <div className="container-x">
             <SectionHead eyebrow="Customer reviews" title="From the first 100 orders." />
+            {pdp.reviewPhotos?.length > 0 && (
+              <div className="mt-10 flex gap-3 overflow-x-auto pb-1">
+                {pdp.reviewPhotos.map((src) => (
+                  <a key={src} href={src} target="_blank" rel="noreferrer" className="w-36 sm:w-48 aspect-square shrink-0 rounded-[20px] overflow-hidden border" style={{ borderColor: C.line }}>
+                    <Picture src={src} alt={`${product.name} photo`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  </a>
+                ))}
+              </div>
+            )}
             <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {quotes.map((r) => (
                 <figure key={r.name} className="rounded-[24px] border p-6 flex flex-col" style={{ borderColor: C.line }}>
