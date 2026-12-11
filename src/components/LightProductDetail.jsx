@@ -630,33 +630,7 @@ export default function LightProductDetail({ productId }) {
 
       {pdp.teaser && <Teaser t={pdp.teaser} onOpen={() => navigate('product', { id: pdp.teaser.id })} />}
 
-      {quotes.length > 0 && (
-        <section id="pdp-reviews" className="py-20 bg-white">
-          <div className="container-x">
-            <SectionHead eyebrow="Customer reviews" title="From the first 100 orders." />
-            {pdp.reviewPhotos?.length > 0 && (
-              <div className="mt-10 flex gap-3 overflow-x-auto pb-1">
-                {pdp.reviewPhotos.map((src) => (
-                  <a key={src} href={src} target="_blank" rel="noreferrer" className="w-36 sm:w-48 aspect-square shrink-0 rounded-[20px] overflow-hidden border" style={{ borderColor: C.line }}>
-                    <Picture src={src} alt={`${product.name} photo`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                  </a>
-                ))}
-              </div>
-            )}
-            <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {quotes.map((r) => (
-                <figure key={r.name} className="rounded-[24px] border p-6 flex flex-col" style={{ borderColor: C.line }}>
-                  <blockquote className="flex-1 text-[15px] leading-relaxed">“{r.body}”</blockquote>
-                  <figcaption className="mt-5 pt-4 border-t" style={{ borderColor: C.line }}>
-                    <div className="text-[15px] font-brand font-semibold">{r.name}</div>
-                    <div className="text-[12px]" style={{ color: C.muted }}>{r.city}</div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {quotes.length > 0 && <CustomerReviews key={product.id} quotes={quotes} photos={pdp.reviewPhotos} name={product.name} />}
 
       {/* ── FAQ ──────────────────────────────────────────── */}
       {pdp.process && <Ways data={pdp.process} />}
@@ -730,6 +704,63 @@ export default function LightProductDetail({ productId }) {
         </div>
       )}
     </div>
+  )
+}
+
+/* Reviews as one swipeable row, so the section stays one screen tall however
+   many there are. Every quote stays in the page; arrows move a viewful. */
+function CustomerReviews({ quotes, photos, name }) {
+  const row = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const measure = () => {
+    const el = row.current
+    if (el) setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 })
+  }
+  useEffect(() => {
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+  const page = (dir) => row.current?.scrollBy({ left: dir * row.current.clientWidth, behavior: 'smooth' })
+
+  return (
+    <section id="pdp-reviews" className="py-14 lg:py-16 bg-white">
+      <div className="container-x">
+        <div className="flex items-end justify-between gap-6">
+          <SectionHead left eyebrow="Customer reviews" title="From the first 100 orders." />
+          <div className="hidden sm:flex gap-2 shrink-0">
+            {[[-1, '‹', 'Previous reviews', edge.start], [1, '›', 'Next reviews', edge.end]].map(([dir, glyph, label, off]) => (
+              <button key={label} type="button" onClick={() => page(dir)} disabled={off} aria-label={label}
+                className="w-11 h-11 rounded-full border text-2xl leading-none transition disabled:opacity-30" style={{ borderColor: C.line }}>
+                {glyph}
+              </button>
+            ))}
+          </div>
+        </div>
+        {photos?.length > 0 && (
+          <div className="mt-6 flex gap-2.5 overflow-x-auto">
+            {photos.map((src) => (
+              <a key={src} href={src} target="_blank" rel="noreferrer" className="w-[76px] h-[76px] sm:w-24 sm:h-24 shrink-0 rounded-2xl overflow-hidden border" style={{ borderColor: C.line }}>
+                <Picture src={src} alt={`${name} photo`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              </a>
+            ))}
+          </div>
+        )}
+        <div ref={row} onScroll={measure} tabIndex={0} role="region" aria-label="Customer reviews, scroll sideways for more"
+          className="mt-6 flex gap-4 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {quotes.map((r) => (
+            <figure key={r.name} className="snap-start shrink-0 w-[82%] sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)] rounded-[24px] border p-6 flex flex-col" style={{ borderColor: C.line }}>
+              <blockquote className="flex-1 text-[15px] leading-relaxed">“{r.body}”</blockquote>
+              <figcaption className="mt-5 pt-4 border-t" style={{ borderColor: C.line }}>
+                <div className="text-[15px] font-brand font-semibold">{r.name}</div>
+                <div className="text-[12px]" style={{ color: C.muted }}>{r.city}</div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-4 text-[12px]" style={{ color: C.muted }}>{quotes.length} reviews<span className="sm:hidden"> · swipe for more</span></div>
+      </div>
+    </section>
   )
 }
 
