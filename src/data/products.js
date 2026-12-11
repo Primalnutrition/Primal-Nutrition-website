@@ -1500,8 +1500,8 @@ const allProducts = [
 
   /* ============================================================
      FUEL LAYER · MAMMOTH Cream of Rice
-     All copy is taken from the printed pouch (front + back). No
-     reviews yet: it is a new launch, so none are shown.
+     All copy is taken from the printed pouch (front + back). The
+     customer testimonials are shared with the homepage (Reviews.jsx).
   ============================================================ */
   {
     id: 'mammoth-cream-of-rice',
@@ -1523,6 +1523,7 @@ const allProducts = [
       '/products/mammoth/gallery-benefits.jpg',
       '/products/mammoth/19-nutrition.jpg',
       '/products/mammoth/20-back.jpg',
+      '/products/proton/lifestyle/proton-mammoth-box.jpg',
     ],
     name: 'MAMMOTH',
     subtitle: 'Cream of Rice · Hazelnut Praline Tart',
@@ -1866,6 +1867,7 @@ const allProducts = [
       ctaLine: '22 g carbs per serve. Zero added sugar. Ready in a minute.',
       ctaBadge: '0 g added sugar',
       stackWith: ['hydra-muscle', 'trex-liquid'],
+      showTestimonials: true,
       reviews: [],
     },
   },
@@ -2182,6 +2184,10 @@ const allProducts = [
       '/products/proton/aplus-v2/06-low-purine.jpg',
       '/products/proton/02-angle.jpg',
       '/products/proton/03-back.jpg',
+      '/products/proton/lifestyle/pouch-and-shaker.jpg',
+      '/products/proton/lifestyle/blender-shake.jpg',
+      '/products/proton/lifestyle/unboxing.jpg',
+      '/products/proton/lifestyle/proton-mammoth-box.jpg',
     ],
     name: 'PROTON',
     subtitle: 'Fermented Yeast Protein Isolate · Chocolate Hazelnut Crunch',
@@ -2485,6 +2491,24 @@ const allProducts = [
       ctaLine: '25 g protein. +3 g creatine. No sucralose.',
       ctaBadge: 'No sucralose',
       stackWith: ['mammoth-cream-of-rice'],
+      // Customer reviews supplied by Primal (Dec 2026). No star ratings were given.
+      testimonials: [
+        { name: "Arjun Malhotra", city: "New Delhi", body: "Wasn't expecting a yeast protein to taste this good. Chocolate and hazelnut come through really nicely, and with chilled milk it's almost like a café milkshake. Zero effort to finish the shaker." },
+        { name: "Gurkirat Singh", city: "Ludhiana", body: "I've tried a couple of yeast proteins before and the taste was always the deal-breaker. This one's easily the best tasting I've tried so far. No weird aftertaste for me." },
+        { name: "Simran Kaur", city: "Chandigarh", body: "Made it with ice and milk after my workout and genuinely forgot I was drinking a protein shake. Proper chocolate-hazelnut dessert vibes. I'm a fan." },
+        { name: "Rohit Batra", city: "Gurugram", body: "What I like most is how light it feels after drinking. Some shakes leave me feeling overly full, but this one has been comfortable in my routine. Flavour is a big bonus." },
+        { name: "Jaspreet Gill", city: "Amritsar", body: "Honestly thought 'fermented yeast protein' would have a strong taste. I was wrong 😂 The chocolate hazelnut flavour is really smooth. I'd happily drink this even on a rest day." },
+        { name: "Nikhil Sethi", city: "Noida", body: "Mixed it with cold water because I was out of milk. Still tasted good, which surprised me. With milk it's richer and much closer to a shake-shop drink." },
+        { name: "Mehak Arora", city: "Patiala", body: "The crunch-style chocolate hazelnut flavour is lovely. I usually blend mine with a few ice cubes. It's like having something sweet after training without making a whole dessert." },
+        { name: "Karanveer Sandhu", city: "Mohali", body: "The big win for me is that it doesn't have that typical protein-powder taste. Smooth, chocolaty and easy to sip. Already looking forward to my evening shake." },
+        { name: "Riya Kapoor", city: "Mumbai", body: "First time trying protein made from yeast and I wasn't sure what to expect. Really enjoyed it. The flavour reminds me of a hazelnut milkshake, not a health drink." },
+        { name: "Amanpreet Brar", city: "Bathinda", body: "I take my shake after an early morning session. This tastes good even when I'm not in the mood for breakfast, and it sits pretty light for me. Nice change from my usual powders." },
+        { name: "Devansh Khanna", city: "Jaipur", body: "The chocolate flavour isn't flat or boring; the hazelnut note actually comes through. I like it thicker with less milk. Tastes more like a dessert shake that way." },
+        { name: "Navjot Kaur", city: "Jalandhar", body: "I gave it to my brother without telling him it was yeast protein. He thought it was a regular chocolate milkshake. That pretty much says everything about the taste." },
+        { name: "Sahil Oberoi", city: "Pune", body: "Finally a protein drink where I don't feel like I'm forcing down the last few sips. The flavour is genuinely enjoyable and the texture works well with cold milk." },
+        { name: "Harleen Chawla", city: "New Delhi", body: "I don't usually love protein powders, especially ones with a strong aftertaste. This one's surprisingly pleasant. Chocolate, hazelnut, nice creamy feel — simple as that." },
+        { name: "Prabhjot Singh", city: "Chandigarh", body: "Bought it mainly to try something different from whey. The flavour has been the highlight for me, and I like that the pack includes creatine in the serving. Really enjoyable post-gym shake." },
+      ],
       reviews: [],
     },
   },
