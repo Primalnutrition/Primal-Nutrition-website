@@ -48,9 +48,10 @@ const allProducts = [
     badge: 'Bestseller',
     description: 'Our flagship liquid sublingual T-booster. 3× faster absorption than capsules.',
     variants: [
+      // Bundle prices confirmed 2026-12-12: pack of 2 ₹3,799, pack of 3 ₹5,499 (must match Supabase `variants`).
       { id: 'trex-1', label: 'Pack of 1 · 500ml', sub: '50 servings', price: 1999, compareAt: 2200 },
-      { id: 'trex-2', label: 'Pack of 2 · 1L', sub: '100 servings', price: 3999, compareAt: 4400, save: 'Save ₹401', popular: true },
-      { id: 'trex-3', label: 'Pack of 3 · 1.5L', sub: '150 servings', price: 5999, compareAt: 6600, save: 'Best value' },
+      { id: 'trex-2', label: 'Pack of 2 · 1L', sub: '100 servings', price: 3799, compareAt: 4400, save: 'Save ₹601', popular: true },
+      { id: 'trex-3', label: 'Pack of 3 · 1.5L', sub: '150 servings', price: 5499, compareAt: 6600, save: 'Save ₹1,101' },
     ],
     mckinsey: {
       who: 'Executive lifter, 32–52',
@@ -1552,6 +1553,14 @@ const allProducts = [
     pdp: {
       favicon: '/products/mammoth/favicon.png',
       heroClaim: 'Pre-cooked, finely milled rice that turns into a creamy bowl in minutes. 22 g fast-digesting carbs per serve, zero added sugar, and the taste of a hazelnut praline tart.',
+      // Short reel shown beside the purchase card (compressed copy of the ad reel).
+      video: {
+        src: '/products/mammoth/video/mammoth-how-it-tastes.mp4',
+        poster: '/products/mammoth/video/mammoth-how-it-tastes-poster.jpg',
+        length: '19 sec',
+        title: 'See it in the bowl',
+        caption: 'One scoop, water or milk, stir. Ready in about a minute.',
+      },
       metrics: [
         { label: 'Carbs per serve', value: '22 g' },
         { label: 'Added sugar', value: '0 g' },

@@ -15,6 +15,30 @@ const INDIAN_STATES = [
   'Puducherry','Chandigarh','Andaman and Nicobar Islands','Dadra and Nagar Haveli and Daman and Diu','Lakshadweep'
 ]
 
+// India Post names a few states differently from the list above.
+const STATE_ALIASES = {
+  'jammu & kashmir': 'Jammu and Kashmir',
+  'andaman & nicobar islands': 'Andaman and Nicobar Islands',
+  'andaman & nicobar': 'Andaman and Nicobar Islands',
+  'dadra & nagar haveli': 'Dadra and Nagar Haveli and Daman and Diu',
+  'daman & diu': 'Dadra and Nagar Haveli and Daman and Diu',
+  'the dadra and nagar haveli and daman and diu': 'Dadra and Nagar Haveli and Daman and Diu',
+  'pondicherry': 'Puducherry',
+  'orissa': 'Odisha',
+  'chattisgarh': 'Chhattisgarh',
+  'uttaranchal': 'Uttarakhand',
+  'nct of delhi': 'Delhi',
+}
+const matchState = (raw) => {
+  const k = String(raw || '').trim().toLowerCase()
+  if (!k) return ''
+  return STATE_ALIASES[k] || INDIAN_STATES.find((s) => s.toLowerCase() === k) || ''
+}
+
+// Email is optional at checkout. The server keys customers on email, so an
+// order placed without one gets a per-phone placeholder on our own domain.
+const placeholderEmail = (phone) => `${phone}@noemail.primalnutrition.in`
+
 const initialForm = {
   name: '', email: '', phone: '',
   line1: '', line2: '', city: '', state: '', pincode: '',
@@ -31,7 +55,9 @@ export default function CartDrawer() {
   const [notice, setNotice] = useState(null)   // calm, non-error message (e.g. payment window closed)
   const [procStep, setProcStep] = useState(0)  // advances the "Processing…" label so it never looks frozen
   const [confirmedOrder, setConfirmedOrder] = useState(null)
-  const [paymentMethod, setPaymentMethod] = useState('online')  // 'online' | 'cod'
+  // COD is what most customers choose, so it is the default; online stays one tap away with its saving shown.
+  const [paymentMethod, setPaymentMethod] = useState('cod')  // 'online' | 'cod'
+  const [pinLookup, setPinLookup] = useState('idle')  // idle | loading | done | failed
 
   // Some variants (the Hydra Double Pack) can't ship COD — a two-unit BOGO that
   // comes back as an RTO costs both units plus round-trip freight. A single such
@@ -120,10 +146,35 @@ export default function CartDrawer() {
     return () => clearTimeout(t)
   }, [step, form.name, form.phone, form.email, form.pincode, lineItems])
 
+  // Pincode → city + state (India Post public lookup). Fills only empty fields'
+  // worth of typing: the customer can still edit either one, and a failed or
+  // slow lookup just leaves them to type as before.
+  useEffect(() => {
+    if (step !== 'form' || !/^\d{6}$/.test(form.pincode)) { setPinLookup('idle'); return }
+    const pin = form.pincode
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 5000)
+    setPinLookup('loading')
+    fetch(`https://api.postalpincode.in/pincode/${pin}`, { signal: ctrl.signal })
+      .then((r) => r.json())
+      .then((data) => {
+        const po = data?.[0]?.PostOffice?.[0]
+        if (!po) { setPinLookup('failed'); return }
+        const state = matchState(po.State)
+        const city = String(po.District || po.Block || '').trim()
+        setForm((f) => (f.pincode !== pin ? f : { ...f, city: city || f.city, state: state || f.state }))
+        setErrors((e) => ({ ...e, city: null, state: null }))
+        setPinLookup('done')
+      })
+      .catch(() => setPinLookup('failed'))
+      .finally(() => clearTimeout(timer))
+    return () => { clearTimeout(timer); ctrl.abort() }
+  }, [step, form.pincode])
+
   const validate = () => {
     const e = {}
     if (form.name.trim().length < 2) e.name = 'Full name required'
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = 'Valid email required'
+    if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) e.email = 'Check the email, or leave it blank'
     if (!/^[6-9]\d{9}$/.test(form.phone)) e.phone = '10-digit Indian mobile starting with 6-9'
     if (form.line1.trim().length < 5) e.line1 = 'Address line 1 required'
     if (form.city.trim().length < 2) e.city = 'City required'
@@ -139,7 +190,8 @@ export default function CartDrawer() {
     if (!validate()) return
     setSubmitting(true)
 
-    const customer = { name: form.name, email: form.email, phone: form.phone }
+    const realEmail = form.email.trim()
+    const customer = { name: form.name, email: realEmail || placeholderEmail(form.phone), phone: form.phone }
     const address = {
       fullName: form.name, phone: form.phone,
       line1: form.line1, line2: form.line2 || undefined,
@@ -159,7 +211,7 @@ export default function CartDrawer() {
     // the Pixel SDK) so Purchase/InitiateCheckout match to real Meta accounts.
     const [firstName, ...lastParts] = form.name.trim().split(/\s+/)
     identify({
-      email: form.email, phone: form.phone,
+      email: realEmail || undefined, phone: form.phone,
       firstName, lastName: lastParts.join(' '),
       city: form.city, state: form.state, zip: form.pincode,
     })
@@ -172,7 +224,7 @@ export default function CartDrawer() {
         // so allow generous time before aborting.
         const cod = await api.post('/api/checkout/create-cod-order', { customer, address, items, attribution, fbp, fbc, paymentMethod, adjustedPayable }, { timeout: 75000 })
         clientLog('cod_order_ok', { ms: Date.now() - tStart, orderNumber: cod.orderNumber })
-        setConfirmedOrder({ orderNumber: cod.orderNumber, total: cod.total, method: 'cod' })
+        setConfirmedOrder({ orderNumber: cod.orderNumber, total: cod.total, method: 'cod', hasEmail: Boolean(realEmail) })
         setStep('success')
         clearCart()
         // Meta Pixel — Purchase event. eventID is shared with the server-side
@@ -203,7 +255,7 @@ export default function CartDrawer() {
           amount: draft.amount,
           currency: draft.currency,
           description: `Order ${draft.orderNumber}`,
-          prefill: { name: form.name, email: form.email, contact: form.phone },
+          prefill: { name: form.name, email: customer.email, contact: form.phone },
           onEvent: (event, detail) => clientLog(`rzp_${event}`, { ...detail, orderNumber: draft.orderNumber }),
         })
       } catch (err) {
@@ -328,40 +380,47 @@ export default function CartDrawer() {
               {confirmedOrder?.pendingVerification
                 ? ' Your payment went through — we\'re finalizing the order now and will email confirmation shortly. Please do not pay again.'
                 : confirmedOrder?.method === 'cod'
-                  ? ' Pay on delivery in cash. You\'ll get an email and tracking link shortly.'
+                  ? (confirmedOrder?.hasEmail ? ' Pay on delivery in cash. You\'ll get an email and tracking link shortly.' : ' Pay on delivery in cash. We\'ll send your tracking link shortly.')
                   : ' You\'ll get an email shortly. Shipping update follows when it\'s dispatched.'}
             </p>
             <button onClick={closeCart} className="btn-primary text-sm">Done</button>
           </div>
         ) : step === 'form' ? (
           <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
-            <Field label="Full name" value={form.name} onChange={(v) => setField('name', v)} error={errors.name} />
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Email" type="email" inputMode="email" value={form.email} onChange={(v) => setField('email', v)} error={errors.email} />
-              <Field label="Phone" type="tel" inputMode="numeric" value={form.phone} onChange={(v) => {
+              <Field label="Full name" autoComplete="name" value={form.name} onChange={(v) => setField('name', v)} error={errors.name} />
+              <Field label="Phone" type="tel" inputMode="numeric" autoComplete="tel" value={form.phone} onChange={(v) => {
                 let d = v.replace(/\D/g, '')
                 if (d.length > 10 && d.startsWith('91')) d = d.slice(2)   // drop pasted +91 prefix
                 setField('phone', d.slice(0, 10))
               }} error={errors.phone} />
             </div>
-            <Field label="Address line 1" value={form.line1} onChange={(v) => setField('line1', v)} error={errors.line1} />
-            <Field label="Address line 2 (optional)" value={form.line2} onChange={(v) => setField('line2', v)} />
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="City" value={form.city} onChange={(v) => setField('city', v)} error={errors.city} />
-              <Field label="Pincode" type="tel" inputMode="numeric" value={form.pincode} onChange={(v) => setField('pincode', v.replace(/\D/g,'').slice(0,6))} error={errors.pincode} />
-            </div>
             <div>
-              <label className="text-[11px] uppercase tracking-widest text-bone/55 block mb-1">State</label>
-              <select
-                value={form.state}
-                onChange={(e) => setField('state', e.target.value)}
-                className="w-full bg-ink border border-bone/15 rounded-lg px-3 py-2.5 text-sm focus:border-amber focus:outline-none"
-              >
-                <option value="">Select state…</option>
-                {INDIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
-              </select>
-              {errors.state && <div className="text-[11px] text-rust mt-1">{errors.state}</div>}
+              <Field label="Pincode" type="tel" inputMode="numeric" autoComplete="postal-code" value={form.pincode} onChange={(v) => setField('pincode', v.replace(/\D/g,'').slice(0,6))} error={errors.pincode} />
+              {pinLookup === 'loading' && <div className="text-[11px] text-bone/50 mt-1">Finding your city…</div>}
+              {pinLookup === 'done' && form.city && form.state && (
+                <div className="text-[11px] text-amber mt-1">{form.city}, {form.state}</div>
+              )}
             </div>
+            <Field label="Address (house no., street, area)" autoComplete="address-line1" value={form.line1} onChange={(v) => setField('line1', v)} error={errors.line1} />
+            <Field label="Landmark (optional)" autoComplete="address-line2" value={form.line2} onChange={(v) => setField('line2', v)} />
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="City" autoComplete="address-level2" value={form.city} onChange={(v) => setField('city', v)} error={errors.city} />
+              <div>
+                <label className="text-[11px] uppercase tracking-widest text-bone/55 block mb-1">State</label>
+                <select
+                  value={form.state}
+                  onChange={(e) => setField('state', e.target.value)}
+                  autoComplete="address-level1"
+                  className="w-full bg-ink border border-bone/15 rounded-lg px-3 py-2.5 text-sm focus:border-amber focus:outline-none"
+                >
+                  <option value="">Select state…</option>
+                  {INDIAN_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+                {errors.state && <div className="text-[11px] text-rust mt-1">{errors.state}</div>}
+              </div>
+            </div>
+            <Field label="Email (optional, for your receipt)" type="email" inputMode="email" autoComplete="email" value={form.email} onChange={(v) => setField('email', v)} error={errors.email} />
             {submitError && (
               <div className="text-sm text-rust bg-rust/10 border border-rust/30 rounded-lg p-3">
                 {submitError}
@@ -376,22 +435,6 @@ export default function CartDrawer() {
               <div>
                 <label className="text-[11px] uppercase tracking-widest text-bone/55 block mb-2">Payment method</label>
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('online')}
-                    disabled={submitting}
-                    className={`text-left px-3 py-2.5 rounded-lg border text-sm transition ${
-                      paymentMethod === 'online'
-                        ? 'border-amber bg-amber/10 text-bone'
-                        : 'border-bone/15 text-bone/70 hover:border-bone/30'
-                    }`}
-                  >
-                    <div className="font-semibold">Pay online</div>
-                    <div className="text-[11px] text-bone/50">UPI · Card · Netbanking</div>
-                    {prepaidDiscount > 0 && (
-                      <div className="text-[10px] text-amber font-medium mt-1">Save ₹{prepaidDiscount}</div>
-                    )}
-                  </button>
                   <button
                     type="button"
                     onClick={() => setPaymentMethod('cod')}
@@ -410,6 +453,22 @@ export default function CartDrawer() {
                       <div className="text-[10px] text-bone/60 font-medium mt-1">
                         {COD_FEE > 0 ? `+₹${COD_FEE} charge` : 'No extra charge'}
                       </div>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('online')}
+                    disabled={submitting}
+                    className={`text-left px-3 py-2.5 rounded-lg border text-sm transition ${
+                      paymentMethod === 'online'
+                        ? 'border-amber bg-amber/10 text-bone'
+                        : 'border-bone/15 text-bone/70 hover:border-bone/30'
+                    }`}
+                  >
+                    <div className="font-semibold">Pay online</div>
+                    <div className="text-[11px] text-bone/50">UPI · Card · Netbanking</div>
+                    {prepaidDiscount > 0 && (
+                      <div className="text-[10px] text-amber font-medium mt-1">Save ₹{prepaidDiscount}</div>
                     )}
                   </button>
                 </div>
@@ -436,10 +495,16 @@ export default function CartDrawer() {
                   </div>
                 )
               ) : (
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-bone/55">COD convenience charge</span>
-                  <span className="font-semibold text-rust">+₹{COD_FEE.toLocaleString('en-IN')}</span>
-                </div>
+                COD_FEE > 0 ? (
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-bone/55">COD convenience charge</span>
+                    <span className="font-semibold text-rust">+₹{COD_FEE.toLocaleString('en-IN')}</span>
+                  </div>
+                ) : prepaidDiscount > 0 && (
+                  <button type="button" onClick={() => setPaymentMethod('online')} disabled={submitting} className="w-full text-left text-[12px] text-amber hover:underline">
+                    Pay online instead and save ₹{prepaidDiscount.toLocaleString('en-IN')} →
+                  </button>
+                )
               )}
               <div className="flex items-center justify-between">
                 <span className="text-bone/55 text-sm">Total</span>
@@ -578,13 +643,14 @@ function friendlyError(err) {
   return err?.message || 'Something went wrong. Please try again.'
 }
 
-function Field({ label, type = 'text', inputMode, value, onChange, error }) {
+function Field({ label, type = 'text', inputMode, autoComplete, value, onChange, error }) {
   return (
     <div>
       <label className="text-[11px] uppercase tracking-widest text-bone/55 block mb-1">{label}</label>
       <input
         type={type}
         inputMode={inputMode}
+        autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full bg-ink border border-bone/15 rounded-lg px-3 py-2.5 text-sm focus:border-amber focus:outline-none"

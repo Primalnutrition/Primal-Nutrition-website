@@ -291,6 +291,18 @@ export default function LightProductDetail({ productId }) {
                   {servings * (variant.units || 1)} servings · {price(Math.round(variant.price / (servings * (variant.units || 1))))} per serving
                 </div>
                 <div className="text-[12px] mt-0.5" style={{ color: C.muted }}>MRP inclusive of all taxes · {variant.sub}</div>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-semibold">
+                  <span>✓ Cash on delivery</span>
+                  <span>✓ Free shipping</span>
+                  <span>✓ Ships in 24 h</span>
+                </div>
+                {/* Phones: the full purchase card sits a few screens down, so offer the order button right here. */}
+                <button
+                  onClick={add}
+                  className="lg:hidden mt-4 w-full rounded-full bg-[#141414] text-white font-brand font-bold uppercase tracking-[0.15em] text-[15px] py-4 hover:bg-black transition"
+                >
+                  {adding ? '✓ Added' : `Add to cart · ${price(variant.price * qty)}`}
+                </button>
               </>
             )}
 
@@ -465,6 +477,24 @@ export default function LightProductDetail({ productId }) {
                   <div className="rounded-xl py-2.5" style={{ background: C.page }}>Free shipping</div>
                   <div className="rounded-xl py-2.5" style={{ background: C.page }}>Ships in 24 h</div>
                   <div className="rounded-xl py-2.5" style={{ background: C.page }}>COD available</div>
+                </div>
+              </div>
+            )}
+
+            {pdp.video && !comingSoon && (
+              <div className="mt-4 rounded-[24px] bg-white border p-3 flex items-center gap-4" style={{ borderColor: C.line }}>
+                <video
+                  src={pdp.video.src}
+                  poster={pdp.video.poster}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="w-[112px] sm:w-[132px] aspect-[9/16] rounded-2xl object-cover shrink-0 bg-black"
+                />
+                <div className="min-w-0">
+                  <div className="text-[12px] font-brand font-bold uppercase tracking-[0.2em]" style={{ color: C.coral }}>Watch · {pdp.video.length}</div>
+                  <div className="font-display text-[26px] leading-[0.95] mt-1">{pdp.video.title}</div>
+                  <p className="text-[14px] mt-1.5" style={{ color: C.muted }}>{pdp.video.caption}</p>
                 </div>
               </div>
             )}
